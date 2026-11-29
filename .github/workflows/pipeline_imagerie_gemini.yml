@@ -19,6 +19,10 @@ on:
         description: "patho_et_normal, normal, ou vide pour tous"
         required: false
         default: ""
+      relancer_vides:
+        description: "Reprendre aussi les pathologies restées sans candidat (true/false)"
+        required: false
+        default: "false"
       effort:
         description: "Niveau de réflexion de Gemini (low, medium, high)"
         required: true
@@ -63,13 +67,16 @@ jobs:
           python pipeline_imagerie_gemini/outils/lister_cliches.py
           git checkout -- conception/prototypes/paraclinique/donnees || true
           git clean -fdq conception/prototypes/paraclinique/donnees || true
+      - name: Auto-test Europe PMC (0 token)
+        continue-on-error: true
+        run: python pipeline_imagerie_gemini/outils/verifier_pmc.py PMC3405563 "Figure 1" /tmp/essai_pmc.jpg
       - name: Propositions Gemini et vérification Commons
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: >
           python pipeline_imagerie_gemini/outils/proposer_gemini.py
           --max-elements "${{ inputs.max_elements }}" --taille-lot "${{ inputs.taille_lot }}"
-          --max-usd "${{ inputs.max_usd }}" --effort "${{ inputs.effort }}" --besoin "${{ inputs.besoin }}"
+          --max-usd "${{ inputs.max_usd }}" --effort "${{ inputs.effort }}" --besoin "${{ inputs.besoin }}" ${{ inputs.relancer_vides == 'true' && '--relancer-vides' || '' }}
           2>&1 | tee pipeline_imagerie_gemini/derniere_passe.log; exit ${PIPESTATUS[0]}
       - name: Dépôt sur la branche du pipeline (même en cas d'échec)
         if: always()

@@ -16,6 +16,7 @@ import argparse, datetime, json, os, re, sys, time, urllib.error, urllib.request
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 import verifier_commons as vc  # noqa: E402
+import verifier_pmc as vp  # noqa: E402
 
 D = os.path.dirname(ICI)
 PRIX_ENTREE, PRIX_SORTIE = 3.00, 15.00  # $ par million de tokens (Gemini 4 Neon)
@@ -87,6 +88,19 @@ def verifier(e, prop, dossier_img):
                     origine = "repli_recherche_commons (non jugé par Gemini)"
                     break
         res.setdefault("verification", {})[role] = {t: fiches.get(t) for t in set(titres) | set(bons)}
+        if not bons:  # figures d'articles PMC en libre accès (CC BY, CC BY-SA, CC0), vérifiées par Europe PMC
+            for c in [c for c in (prop.get("pmc") or []) if (c.get("role") or "patho") == role][:3]:
+                chemin = os.path.join(dossier_img, f"{e['id']}_{role}.jpg")
+                try:
+                    v = vp.verifier(c.get("pmcid"), c.get("figure") or "", chemin)
+                except Exception as ex:
+                    v = {"statut": f"erreur : {ex}", "pmcid": c.get("pmcid")}
+                res["verification"].setdefault(role + "_pmc", []).append(v)
+                if v.get("statut") == "ok":
+                    res["retenus"][role] = {"titre": f"{v['pmcid']} {v['figure']}", "origine": "pmc (Europe PMC)", "licence": v["licence"],
+                                            "auteur": v["auteur"], "description": v["legende"], "page": v["page"], "vignette": v["image"],
+                                            "article": f"{v['titre_article']} — {v['journal']} {v['annee']}", "fichier": os.path.relpath(chemin, D)}
+                    break
         if bons:
             t = bons[0]; f = fiches[t]
             chemin = os.path.join(dossier_img, f"{e['id']}_{role}.jpg")
@@ -106,6 +120,7 @@ def main():
     a.add_argument("--max-elements", type=int, default=20); a.add_argument("--taille-lot", type=int, default=10)
     a.add_argument("--max-usd", type=float, default=3.0); a.add_argument("--modele", default="gemini-4-neon")
     a.add_argument("--effort", default="medium"); a.add_argument("--besoin", default="", help="patho_et_normal | normal | vide = tous")
+    a.add_argument("--relancer-vides", action="store_true", help="reprendre aussi les éléments restés sans candidat")
     o = a.parse_args()
     cle = os.environ.get("GEMINI_API_KEY")
     if not cle:
@@ -122,7 +137,7 @@ def main():
     exclus = {i: v.get("titres_rejetes", []) for i, v in audit["elements"].items() if v.get("verdict") == "rejeté"}
     a_faire = [e for e in file if (not o.besoin or e["besoin"] == o.besoin)
                and audit["elements"].get(e["id"], {}).get("verdict") != "validé"
-               and (e["id"] not in deja or e["id"] in exclus)]
+               and (e["id"] not in deja or e["id"] in exclus or (o.relancer_vides and deja[e["id"]] == "aucun candidat"))]
     a_faire = a_faire[:o.max_elements]
     print(f"{len(a_faire)} élément(s) dans cette passe ; lots de {o.taille_lot} ; plafond {o.max_usd} $", flush=True)
     systeme = open(os.path.join(D, "PROMPT_CLICHES.md")).read()
