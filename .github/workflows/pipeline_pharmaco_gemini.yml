@@ -1,0 +1,76 @@
+name: Pipeline Pharmacologie Gemini (ouvriers par système)
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_usd_par_ouvrier:
+        description: "Plafond de dépense de chaque ouvrier, en dollars"
+        required: true
+        default: "3"
+      max_organes:
+        description: "Organes traités au plus par ouvrier dans cette passe"
+        required: true
+        default: "99"
+      effort:
+        description: "Niveau de réflexion de Gemini (low, medium, high)"
+        required: true
+        default: "medium"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-pharmaco-gemini
+  cancel-in-progress: false
+
+jobs:
+  ouvrier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        systeme: ["Cardiovasculaire", "Respiratoire", "Neurologique", "Psyché", "Endocrinien et métabolique", "Digestif et hépatobiliaire",
+                  "Rénal et uro-génital", "Hématologique et oncologique", "Infectieux et immunitaire", "Locomoteur et rhumatologique",
+                  "Dermatologique", "Ophtalmologique et ORL", "Gynéco-obstétrical", "Pédiatrique"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Gemini de cet ouvrier (0 token)
+        uses: actions/cache@v4
+        with:
+          path: pipeline_pharmaco_gemini/.cache_gemini
+          key: pharmaco-${{ matrix.systeme }}-${{ github.run_id }}
+          restore-keys: pharmaco-${{ matrix.systeme }}-
+      - name: Sorties déjà produites, reprises de la branche (données seulement)
+        run: |
+          git config user.name "pipeline-pharmaco[bot]"
+          git config user.email "pipeline-pharmaco@users.noreply.github.com"
+          if git fetch -q origin pipeline/pharmaco-gemini; then git checkout FETCH_HEAD -- pipeline_pharmaco_gemini/sorties 2>/dev/null || true; git reset -q; fi
+      - name: Ouvrier Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >
+          python pipeline_pharmaco_gemini/produire.py --systeme "${{ matrix.systeme }}"
+          --max-usd "${{ inputs.max_usd_par_ouvrier }}" --max-organes "${{ inputs.max_organes }}" --effort "${{ inputs.effort }}"
+      - name: Dépôt sur la branche (données seulement, même en cas d'échec)
+        if: always()
+        run: |
+          rm -rf /tmp/b
+          if git fetch -q origin pipeline/pharmaco-gemini; then git worktree add -q /tmp/b FETCH_HEAD; else git worktree add -q /tmp/b HEAD; fi
+          mkdir -p /tmp/b/pipeline_pharmaco_gemini/sorties
+          cp -r pipeline_pharmaco_gemini/sorties/. /tmp/b/pipeline_pharmaco_gemini/sorties/ 2>/dev/null || true
+          cd /tmp/b
+          git add pipeline_pharmaco_gemini/sorties
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Pharmacologie : ouvrier ${{ matrix.systeme }}"
+          for i in 1 2 3 4 5 6 7 8; do git push -q origin HEAD:refs/heads/pipeline/pharmaco-gemini && exit 0; sleep $((RANDOM % 20 + 5)); git pull -q --rebase origin pipeline/pharmaco-gemini; done
+          exit 1
