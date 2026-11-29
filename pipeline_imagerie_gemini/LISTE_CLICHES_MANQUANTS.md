@@ -1,6 +1,6 @@
 # Clichés manquants — Imagerie (Paraclinique)
 
-Liste régénérée le 29.11.2026 par `pipeline_imagerie_gemini/outils/lister_cliches.py` (0 token). Elle compte **853** clichés à trouver : **769** pathologies n'ont aucun cliché, et **84** n'ont pas de cliché normal apparié.
+Liste régénérée le 29.11.2026 par `pipeline_imagerie_gemini/outils/lister_cliches.py` (0 token). Elle compte **846** clichés à trouver : **762** pathologies n'ont aucun cliché, et **84** n'ont pas de cliché normal apparié.
 
 Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque seulement le normal apparié (le dossier d'atlas est indiqué).
 
@@ -8,7 +8,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 
 | # | Région | 🟥 | 🟧 | Total |
 |---|---|---|---|---|
-| 1 | [Abdomen](#1) | 136 | 5 | 141 |
+| 1 | [Abdomen](#1) | 129 | 5 | 134 |
 | 2 | [Cou](#2) | 54 | 9 | 63 |
 | 3 | [Membres et appareil locomoteur](#3) | 101 | 15 | 116 |
 | 4 | [Peau et phanères](#4) | 8 | 1 | 9 |
@@ -21,7 +21,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 <a id="1"></a>
 ## 1. Abdomen
 
-### 1.1 Aorte abdominale et vaisseaux digestifs (19)
+### 1.1 Aorte abdominale et vaisseaux digestifs (17)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -37,27 +37,22 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | Angio-CT abdominal | Dissection aortique | Voile intimal |  | `0906e1c04f` |
 | 🟥 | Scanner | Angio-CT abdominal | Embolie mésentérique | Défect de l'artère mésentérique supérieure |  | `d83d69db6a` |
 | 🟧 | Scanner | Angio-CT abdominal | Ischémie mésentérique aiguë | Défect de l'artère mésentérique | IMG-193 | `ca390fb8f9` |
-| 🟥 | Scanner | Angio-CT abdominal | Rupture d'anévrisme aortique | Hématome rétropéritonéal |  | `abdbafcf36` |
 | 🟥 | Échographie et Doppler | Échodoppler des artères digestives et rénales | Ischémie mésentérique chronique | Sténose de l'artère mésentérique supérieure |  | `849f5d5cae` |
-| 🟥 | Échographie et Doppler | Échodoppler des artères digestives et rénales | Sténose de l'artère rénale | Rapport rénal/aortique augmenté |  | `6b6b828711` |
 | 🟥 | Échographie et Doppler | Échodoppler des artères digestives et rénales | Syndrome du ligament arqué médian | Compression cœliaque expiratoire |  | `4c0d391cc7` |
 | 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Aorte sous-anévrismale | Diamètre de 25 à 29 mm |  | `9d851851a6` |
 | 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Ectasie aortique | Diamètre de 25 à 29 mm |  | `9665b35bed` |
 | 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Rupture d'anévrisme | Hématome rétropéritonéal |  | `6c20b81de3` |
 
-### 1.2 Appendice (7)
+### 1.2 Appendice (4)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | IRM | IRM sans injection | Appendicite de l'enfant | Œdème péri-appendiculaire |  | `20c13f392e` |
 | 🟥 | IRM | IRM sans injection | Appendicite de la femme enceinte | Appendice épaissi en hypersignal T2 |  | `ed704036f2` |
-| 🟥 | Scanner | CT abdominal injecté | Abcès appendiculaire | Collection rehaussée |  | `7dd82046f1` |
-| 🟥 | Scanner | CT abdominal injecté | Appendicite aiguë | Appendice épaissi |  | `10ef17a02e` |
-| 🟥 | Scanner | CT abdominal injecté | Appendicite perforée | Air extradigestif |  | `744292fd61` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Abcès appendiculaire | Collection en fosse iliaque droite |  | `d58315eecd` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Appendicite gangréneuse | Perte de stratification |  | `4b3d35cd69` |
 
-### 1.3 Côlon, rectum et anus (12)
+### 1.3 Côlon, rectum et anus (10)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -69,8 +64,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Radiographie | Radiographie de l'abdomen sans préparation | Occlusion colique | Distension colique |  | `4258cc5325` |
 | 🟥 | Scanner | CT abdominal | Occlusion colique tumorale | Masse sténosante |  | `65bdaf1eb7` |
 | 🟥 | Scanner | CT abdominal | Strangulation | Anse fermée |  | `3bdf018293` |
-| 🟥 | Scanner | CT abdominal injecté | Diverticulite aiguë simple | Épaississement et infiltration |  | `e236dcd669` |
-| 🟥 | Scanner | CT abdominal injecté | Diverticulite perforée | Air extradigestif |  | `da3b13daa6` |
 | 🟥 | Scanner | Colo-CT | Adénome colorectal | Polype ≥ 6 mm |  | `3ae3e91cd4` |
 | 🟥 | Scanner | Colo-CT | Cancer colorectal | Masse sténosante |  | `a0b7604ba3` |
 

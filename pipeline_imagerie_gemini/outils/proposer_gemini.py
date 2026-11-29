@@ -76,7 +76,7 @@ def verifier(e, prop, dossier_img):
         origine = "gemini"
         fiches = vc.infos(titres) if titres else {}
         bons = [t for t in titres if fiches.get(t, {}).get("licence_ok")]
-        if not bons:  # repli : recherche Commons avec les requêtes anglaises proposées
+        if not bons and role == "normal":  # repli seulement pour le normal : en passe 4, 0 repli « patho » sur 9 n'était exploitable
             for q in (prop.get("requetes_commons") or [])[:2]:
                 q2 = q + (" normal" if role == "normal" and "normal" not in q.lower() else "")
                 tr = vc.chercher(q2)
