@@ -1,0 +1,30 @@
+name: Veille d'optimisation par cache haché (toutes les 30 min)
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille-optimisation
+  cancel-in-progress: true
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verdict 0 token
+        run: python3 projets/outils/veille_optimisation.py
+      - name: Dépôt du verdict s'il a changé
+        run: |
+          git config user.name "veille-optimisation[bot]"; git config user.email "veille@users.noreply.github.com"
+          git add projets/OPTIMISATION.md; git diff --cached --quiet && exit 0
+          git commit -q -m "Veille d'optimisation : verdict mis à jour"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done
