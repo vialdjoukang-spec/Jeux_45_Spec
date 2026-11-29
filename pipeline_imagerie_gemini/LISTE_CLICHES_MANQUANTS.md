@@ -273,7 +273,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | TEP-CT | PET-CT | Métastase de primitif caché | Foyer pharyngé hypermétabolique |  | `fc06c46780` |
 | 🟥 | TEP-CT | PET-CT | Métastase à distance | Foyer de FDG non physiologique |  | `b7c50a9147` |
 | 🟥 | TEP-CT | PET-CT | Reliquat tumoral après traitement | Fixation persistante à 12 semaines |  | `fb0d3bf144` |
-| 🟥 | TEP-CT | PET-CT | Récidive d'un cancer oto-rhino-laryngologie | Fixation au site traité |  | `6a4605689d` |
+| 🟥 | TEP-CT | PET-CT | Récidive d'un cancer ORL | Fixation au site traité |  | `6a4605689d` |
 
 ### 2.3 Masses cervicales et kystes (6)
 
@@ -825,7 +825,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Adénite réactionnelle | Ganglion ovale à hile conservé |  | `9df80820c5` |
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Adénite tuberculeuse | Ganglions confluents et nécrose |  | `75347d6f90` |
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Lymphome | Ganglion hypoéchogène réticulé |  | `22936eab58` |
-| 🟥 | Échographie et Doppler | Échographie ganglionnaire | Métastase d’un cancer oto-rhino-laryngologie | Ganglion arrondi nécrotique |  | `610aa3b0a5` |
+| 🟥 | Échographie et Doppler | Échographie ganglionnaire | Métastase d’un cancer ORL | Ganglion arrondi nécrotique |  | `610aa3b0a5` |
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Métastase d’un cancer papillaire | Microcalcifications ganglionnaires |  | `818ce81a32` |
 
 ### 7.6 Urgences et point-of-care (10)
