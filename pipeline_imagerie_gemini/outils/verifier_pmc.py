@@ -72,19 +72,19 @@ def choisir(figs, demande):
 
 
 def telecharger(pmcid, href, chemin):
-    noms = [href] if re.search(r"\.(jpe?g|png|gif|tif)$", href, re.I) else [href + ".jpg", href + ".png", href]
-    for nom in noms:
-        for base in (f"https://europepmc.org/articles/{pmcid}/bin/", f"https://www.ncbi.nlm.nih.gov/pmc/articles/{pmcid}/bin/"):
-            try:
-                d = _get(base + nom, binaire=True)
-                if d[:2] == b"\xff\xd8" or d[:4] == b"\x89PNG" or d[:3] == b"GIF":
-                    from PIL import Image
-                    import io
-                    im = Image.open(io.BytesIO(d)).convert("RGB"); im.thumbnail((1024, 1024)); im.save(chemin, quality=88)
-                    return base + nom
-            except Exception:
-                continue
-    raise RuntimeError(f"image introuvable pour {pmcid} {href}")
+    """Figure extraite de l'archive officielle Europe PMC (supplementaryFiles avec images intégrées).
+    Les pages HTML de PMC sont protégées contre les robots : on ne les utilise pas."""
+    import io, os, zipfile
+    from PIL import Image
+    url = f"{API}/{pmcid}/supplementaryFiles?includeInlineImage=true"
+    z = zipfile.ZipFile(io.BytesIO(_get(url, binaire=True)))
+    base = os.path.splitext(os.path.basename(href))[0].lower()
+    noms = [n for n in z.namelist() if os.path.splitext(os.path.basename(n))[0].lower() == base]
+    noms.sort(key=lambda n: (not n.lower().endswith((".jpg", ".jpeg")), not n.lower().endswith(".png")))  # JPEG d'abord, la GIF est une vignette
+    if not noms:
+        raise RuntimeError(f"figure {href} absente de l'archive Europe PMC ({len(z.namelist())} fichiers)")
+    im = Image.open(io.BytesIO(z.read(noms[0]))).convert("RGB"); im.thumbnail((1024, 1024)); im.save(chemin, quality=88)
+    return f"https://europepmc.org/article/PMC/{pmcid}#{os.path.basename(noms[0])}"
 
 
 def verifier(pmcid, demande, chemin):
