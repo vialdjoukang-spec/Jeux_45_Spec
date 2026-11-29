@@ -419,8 +419,10 @@ def cliches_atlas_un(lien, modalite):
             x, y, rx, ry = (min(xs) + max(xs)) / 2 * W, (min(ys) + max(ys)) / 2 * H, max(.02, (max(xs) - min(xs)) / 2) * W, max(.02, (max(ys) - min(ys)) / 2) * H
         else:
             x, y, rx, ry = a["tip"][0] * W, a["tip"][1] * H, .045 * W, .045 * W
+        fiche = {k: a[k] for k in ("lesion_elementaire", "aspect", "identifier", "syndrome", "diagnostics", "sources") if a.get(k)}
         ann.append({"n": j, "x": round(x), "y": round(y), "rx": round(rx), "ry": round(ry), "couleur": ROLE_C.get(a.get("role", ""), "#e0a400"),
-                    "texte": f"{a.get('label', '')} ({a.get('role', 'lésion')}) : {a.get('definition', '')}".strip()})
+                    "texte": f"{a.get('label', '')} ({a.get('role', 'lésion')}) : {a.get('definition', '')}".strip(),
+                    **({"label": a.get("label", ""), "fiche": fiche} if fiche else {})})
     c = {"titre": f"Preuve d'imagerie — {m['cliche']} : patient et normal", "annotations": ann, "img": "atlas/" + pa["file"].replace("images/", ""),
          "diagnostic": m["dx"] + ". " + (m.get("pair_match") or ""), "conduite": ("À vérifier : " + " ; ".join(m["a_verifier"])) if m.get("a_verifier") else "",
          "source": f"Cliché du patient : {pa.get('author', '?')}, {pa.get('license', '?')}, {pa.get('source_url', '')}"

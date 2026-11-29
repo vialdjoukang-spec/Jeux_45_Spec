@@ -3,6 +3,10 @@ name: Pipeline Imagerie Gemini (clichés libres)
 on:
   workflow_dispatch:
     inputs:
+      volet:
+        description: "cliches (trouver des clichés) ou lesions (décrire les lésions des dossiers d'atlas)"
+        required: true
+        default: "cliches"
       max_elements:
         description: "Nombre de pathologies traitées dans cette passe"
         required: true
@@ -64,7 +68,7 @@ jobs:
           git config user.name "pipeline-imagerie[bot]"
           git config user.email "pipeline-imagerie@users.noreply.github.com"
           if git fetch -q origin pipeline/imagerie-gemini; then
-            for d in propositions candidats couts.jsonl; do git checkout FETCH_HEAD -- "pipeline_imagerie_gemini/$d" 2>/dev/null || true; done
+            for d in propositions candidats descriptions couts.jsonl; do git checkout FETCH_HEAD -- "pipeline_imagerie_gemini/$d" 2>/dev/null || true; done
             git reset -q
           fi
       - name: File des clichés manquants (0 token)
@@ -76,7 +80,17 @@ jobs:
       - name: Auto-test Europe PMC (0 token)
         continue-on-error: true
         run: python pipeline_imagerie_gemini/outils/verifier_pmc.py PMC3405563 "Figure 1" /tmp/essai_pmc.jpg
+      - name: Descriptions des lésions par Gemini (volet lesions)
+        if: inputs.volet == 'lesions'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >
+          python pipeline_imagerie_gemini/outils/decrire_lesions_gemini.py
+          --max-dossiers "${{ inputs.max_elements }}" --taille-lot "${{ inputs.taille_lot }}"
+          --max-usd "${{ inputs.max_usd }}" --effort "${{ inputs.effort }}"
+          2>&1 | tee pipeline_imagerie_gemini/derniere_passe.log; exit ${PIPESTATUS[0]}
       - name: Propositions Gemini et vérification Commons
+        if: inputs.volet != 'lesions'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: >
@@ -91,11 +105,11 @@ jobs:
           rm -rf /tmp/branche
           if git fetch -q origin pipeline/imagerie-gemini; then git worktree add -q /tmp/branche FETCH_HEAD; else git worktree add -q --orphan -b tmp-pipeline /tmp/branche 2>/dev/null || git worktree add -q /tmp/branche HEAD; fi
           mkdir -p /tmp/branche/pipeline_imagerie_gemini
-          for d in propositions candidats couts.jsonl derniere_passe.log; do
+          for d in propositions candidats descriptions couts.jsonl derniere_passe.log; do
             [ -e "pipeline_imagerie_gemini/$d" ] && cp -r "pipeline_imagerie_gemini/$d" /tmp/branche/pipeline_imagerie_gemini/
           done
           cd /tmp/branche
-          for d in propositions candidats couts.jsonl derniere_passe.log; do [ -e "pipeline_imagerie_gemini/$d" ] && git add "pipeline_imagerie_gemini/$d"; done
+          for d in propositions candidats descriptions couts.jsonl derniere_passe.log; do [ -e "pipeline_imagerie_gemini/$d" ] && git add "pipeline_imagerie_gemini/$d"; done
           git diff --cached --quiet && exit 0
           git commit -q -m "Pipeline Imagerie : passe de ${{ inputs.max_elements }} pathologie(s)"
           for i in 1 2 3 4 5; do git push origin HEAD:refs/heads/pipeline/imagerie-gemini && exit 0; sleep 10; git pull -q --rebase origin pipeline/imagerie-gemini; done

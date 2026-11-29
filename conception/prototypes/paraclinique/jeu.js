@@ -297,6 +297,15 @@ async function ficheExamen(stem, exId, couleur) {
   const c = ouvrirFen(e.nom, couleur, gloser(h) + (o.a3d ? '<p><button class=btn id=voir3d>🧊 Tourner l\'organe en 3D</button></p>' : ''));
   const b3 = c.querySelector('#voir3d'); if (b3) b3.onclick = () => { fen.hidden = true; ouvrirFenetre('3d', o.nom, couleur, o.a3d); };
 }
+function lesion(a) {
+  /* Description énumérative d'une lésion (exigence de Vial du 29.11) : lésion élémentaire, aspect sur cet examen,
+     comment l'identifier, syndrome radiologique, diagnostics afférents, sources. Sans fiche, on garde le texte court. */
+  const f = a.fiche; if (!f) return '<li>' + esc(a.texte) + '</li>';
+  const l = (t, v) => v ? `<div class=lz><b>${t}</b><span>${esc(v)}</span></div>` : '';
+  return `<li class=lf><div class=lt>${esc(a.label || a.texte)}</div>${l('Lésion élémentaire', f.lesion_elementaire)}${l('Aspect sur cet examen', f.aspect)}${l("Comment l'identifier", f.identifier)}${l('Syndrome', f.syndrome)}`
+    + (f.diagnostics && f.diagnostics.length ? `<div class=lz><b>Diagnostics afférents</b><span>${f.diagnostics.map(esc).join(' · ')}</span></div>` : '')
+    + (f.sources && f.sources.length ? `<div class="lz mini"><b>Sources</b><span>${f.sources.map(u => /^https?:/.test(u) ? `<a href="${esc(u)}" target=_blank rel=noopener>${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48))}</a>` : esc(u)).join(' · ')}</span></div>` : '') + '</li>';
+}
 function fenetreCliches(n) {
   /* Fenêtre du pilote (conception/prototypes/paraclinique.png) : patient à gauche (lésions numérotées, bouton Annoté / Brut),
      radio-anatomie normale à droite (repères lettrés), puis la description énumérative des lésions et des repères. */
@@ -304,7 +313,7 @@ function fenetreCliches(n) {
   w.innerHTML = `<div class=ft>${esc(f.titre)}</div><div class=duo>
     <figure><figcaption><span>Cliché du patient</span><button class=basc title="Afficher ou masquer les lésions numérotées">Annoté</button></figcaption><div class=cadre><img class=ipat alt="Cliché du patient" src="${esc(f.img)}"><canvas class=cpat></canvas></div></figure>
     <figure><figcaption><span>${f.normal ? 'Cliché normal' + (f.normal.reperes.length ? ' (radio-anatomie)' : '') : 'Cliché normal'}</span></figcaption><div class=cadre>${f.normal ? `<img class=inor alt="Cliché normal de même technique" src="${esc(f.normal.img)}"><canvas class=cnor></canvas>` : '<p class=apx style="padding:40px 12px;text-align:center">Le cliché normal apparié reste à produire.</p>'}</div></figure></div>
-    <div class=duo><ol class=les>${f.annotations.map(a => '<li>' + esc(a.texte) + '</li>').join('')}</ol><ul class=rep>${((f.normal || {}).reperes || []).map(a => '<li><b>' + esc(a.n) + '.</b> ' + esc(a.texte) + '</li>').join('')}</ul></div>
+    <div class=duo><ol class=les>${f.annotations.map(lesion).join('')}</ol><ul class=rep>${((f.normal || {}).reperes || []).map(a => '<li><b>' + esc(a.n) + '.</b> ' + esc(a.texte) + '</li>').join('')}</ul></div>
     ${n.flash ? '<details open><summary>Fiche flash</summary>' + ficheFlash(n) + '</details>' : ''}<details><summary>Diagnostic, conduite et source</summary><p>${esc(f.diagnostic)}</p><p>${esc(f.conduite)}</p><p class=mini>${esc(f.source || '')}</p></details>`;
   const des = (img, cv, rep) => { const go = () => { cv.width = img.clientWidth; cv.height = img.clientHeight; const q = cv.getContext('2d'), k = img.clientWidth / img.naturalWidth;
       for (const a of rep) { q.strokeStyle = a.couleur || '#2a9d8f'; q.lineWidth = 2; q.setLineDash(a.pointille ? [5, 4] : []); q.beginPath(); q.ellipse(a.x * k, a.y * k, a.rx * k, a.ry * k, 0, 0, 7); q.stroke(); q.setLineDash([]);
