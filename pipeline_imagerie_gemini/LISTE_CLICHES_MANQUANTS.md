@@ -1,6 +1,6 @@
 # Clichés manquants — Imagerie (Paraclinique)
 
-Liste produite le 29.11.2026 par `pipeline_imagerie_gemini/outils/lister_cliches.py` (0 token). Elle compte **931** clichés à trouver : **769** pathologies n'ont aucun cliché (pathologique et normal), et **162** pathologies ont leur cliché pathologique mais pas de cliché normal apparié.
+Liste régénérée le 29.11.2026 par `pipeline_imagerie_gemini/outils/lister_cliches.py` (0 token). Elle compte **853** clichés à trouver : **769** pathologies n'ont aucun cliché, et **84** n'ont pas de cliché normal apparié.
 
 Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque seulement le normal apparié (le dossier d'atlas est indiqué).
 
@@ -8,15 +8,15 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 
 | # | Région | 🟥 | 🟧 | Total |
 |---|---|---|---|---|
-| 1 | [Abdomen](#1) | 136 | 20 | 156 |
-| 2 | [Cou](#2) | 54 | 13 | 67 |
-| 3 | [Membres et appareil locomoteur](#3) | 101 | 39 | 140 |
+| 1 | [Abdomen](#1) | 136 | 5 | 141 |
+| 2 | [Cou](#2) | 54 | 9 | 63 |
+| 3 | [Membres et appareil locomoteur](#3) | 101 | 15 | 116 |
 | 4 | [Peau et phanères](#4) | 8 | 1 | 9 |
-| 5 | [Pelvis](#5) | 65 | 7 | 72 |
-| 6 | [Rachis, moelle et racines](#6) | 45 | 24 | 69 |
-| 7 | [Systèmes transversaux](#7) | 68 | 4 | 72 |
-| 8 | [Thorax](#8) | 137 | 22 | 159 |
-| 9 | [Tête et encéphale](#9) | 155 | 32 | 187 |
+| 5 | [Pelvis](#5) | 65 | 5 | 70 |
+| 6 | [Rachis, moelle et racines](#6) | 45 | 22 | 67 |
+| 7 | [Systèmes transversaux](#7) | 68 | 2 | 70 |
+| 8 | [Thorax](#8) | 137 | 13 | 150 |
+| 9 | [Tête et encéphale](#9) | 155 | 12 | 167 |
 
 <a id="1"></a>
 ## 1. Abdomen
@@ -45,7 +45,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Ectasie aortique | Diamètre de 25 à 29 mm |  | `9665b35bed` |
 | 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Rupture d'anévrisme | Hématome rétropéritonéal |  | `6c20b81de3` |
 
-### 1.2 Appendice (8)
+### 1.2 Appendice (7)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -55,10 +55,9 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | CT abdominal injecté | Appendicite aiguë | Appendice épaissi |  | `10ef17a02e` |
 | 🟥 | Scanner | CT abdominal injecté | Appendicite perforée | Air extradigestif |  | `744292fd61` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Abcès appendiculaire | Collection en fosse iliaque droite |  | `d58315eecd` |
-| 🟧 | Échographie et Doppler | Échographie abdominale | Appendicite aiguë simple | Appendice épaissi incompressible | IMG-194 | `2cc6833ecb` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Appendicite gangréneuse | Perte de stratification |  | `4b3d35cd69` |
 
-### 1.3 Côlon, rectum et anus (15)
+### 1.3 Côlon, rectum et anus (12)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -67,18 +66,15 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Radiographie | Défécographie | Intussusception rectale | Invagination de la paroi rectale |  | `345b863e36` |
 | 🟥 | Radiographie | Défécographie | Rectocèle | Hernie rectale antérieure |  | `6f1a8c39a8` |
 | 🟥 | Radiographie | Radiographie de l'abdomen sans préparation | Ischémie colique avancée | Pneumatose pariétale |  | `4f5bdaae98` |
-| 🟧 | Radiographie | Radiographie de l'abdomen sans préparation | Mégacôlon toxique | Dilatation colique ≥ 5,5 cm | IMG-203 | `f7cb7803c1` |
 | 🟥 | Radiographie | Radiographie de l'abdomen sans préparation | Occlusion colique | Distension colique |  | `4258cc5325` |
 | 🟥 | Scanner | CT abdominal | Occlusion colique tumorale | Masse sténosante |  | `65bdaf1eb7` |
-| 🟧 | Scanner | CT abdominal | Occlusion du grêle sur brides | Zone de transition | IMG-200 | `a761f9230e` |
 | 🟥 | Scanner | CT abdominal | Strangulation | Anse fermée |  | `3bdf018293` |
-| 🟧 | Scanner | CT abdominal injecté | Diverticulite abcédée | Abcès péricolique | IMG-195 | `b63d8ea936` |
 | 🟥 | Scanner | CT abdominal injecté | Diverticulite aiguë simple | Épaississement et infiltration |  | `e236dcd669` |
 | 🟥 | Scanner | CT abdominal injecté | Diverticulite perforée | Air extradigestif |  | `da3b13daa6` |
 | 🟥 | Scanner | Colo-CT | Adénome colorectal | Polype ≥ 6 mm |  | `3ae3e91cd4` |
 | 🟥 | Scanner | Colo-CT | Cancer colorectal | Masse sténosante |  | `a0b7604ba3` |
 
-### 1.4 Estomac et duodénum (13)
+### 1.4 Estomac et duodénum (12)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -86,7 +82,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Radiographie | Transit œsogastroduodénal | Sténose ulcéreuse du pylore | Pylore rétréci |  | `e3d81a12cc` |
 | 🟥 | Radiographie | Transit œsogastroduodénal | Volvulus gastrique | Estomac retourné |  | `7e58ff31f1` |
 | 🟥 | Scanner | CT abdominal | Cancer gastrique | Épaississement pariétal |  | `0c9a2d632f` |
-| 🟧 | Scanner | CT abdominal | Carcinose péritonéale | Nodules péritonéaux | IMG-212 | `9798b68d0d` |
 | 🟥 | Scanner | CT abdominal | Perforation gastroduodénale | Pneumopéritoine |  | `054dd844a2` |
 | 🟥 | Scanner | CT abdominal injecté | Cancer gastrique perforé | Masse pariétale et air libre |  | `b0f9ae475a` |
 | 🟥 | Scanner | CT abdominal injecté | Ulcère duodénal perforé | Air libre et infiltration péri-duodénale |  | `a40728bdb3` |
@@ -126,15 +121,12 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie des anses | Maladie de Crohn iléale | Paroi épaissie > 3 mm |  | `397545886e` |
 | 🟥 | Échographie et Doppler | Échographie des anses | Sténose de Crohn | Anse dilatée en amont |  | `0ba50f5d67` |
 
-### 1.7 Pancréas (15)
+### 1.7 Pancréas (12)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | IRM | IRM pancréatique et cholangio-IRM | Adénocarcinome isodense au CT | Lésion en hyposignal T1 |  | `f2a34d25ad` |
 | 🟥 | IRM | IRM pancréatique et cholangio-IRM | Cystadénome séreux | Kyste microkystique en nid d'abeille |  | `65eb6fbdd9` |
-| 🟧 | IRM | IRM pancréatique et cholangio-IRM | TIPMP des canaux secondaires | Kystes communiquant avec le canal | IMG-187 | `d731c18615` |
-| 🟧 | Scanner | CT abdominal injecté | Adénocarcinome du pancréas | Masse hypodense infiltrante | IMG-186 | `35262bb378` |
-| 🟧 | Scanner | CT abdominal injecté | Pancréatite aiguë œdémateuse | Pancréas augmenté, rehaussement homogène | IMG-184 | `38a7260514` |
 | 🟥 | Scanner | CT abdominal injecté | Pancréatite nécrosante | Parenchyme non rehaussé |  | `44c4ca6ab1` |
 | 🟥 | TEP-CT | PET au Ga-68-DOTATATE | Gastrinome | Foyer duodéno-pancréatique fixant |  | `4a73bf2f65` |
 | 🟥 | TEP-CT | PET au Ga-68-DOTATATE | Insulinome | Fixation souvent faible ou absente |  | `2f2e722f3d` |
@@ -146,29 +138,26 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie abdominale | Pancréatite aiguë biliaire | Calculs vésiculaires |  | `5f192f0223` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Pseudokyste pancréatique | Collection anéchogène |  | `c9c30d1ae0` |
 
-### 1.8 Paroi abdominale et hernies (4)
+### 1.8 Paroi abdominale et hernies (3)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | Scanner | CT abdominal | Hernie inguinale occulte | Sac inguinal non palpable |  | `82b20dbdc4` |
 | 🟥 | Scanner | CT abdominal | Hernie étranglée | Anse non rehaussée dans le sac |  | `5efd6ba828` |
 | 🟥 | Scanner | CT abdominal | Éventration complexe | Large défaut de la paroi ventrale |  | `57ced31395` |
-| 🟧 | Échographie et Doppler | Échographie dynamique de la paroi | Hernie inguinale | Sac qui protrude au Valsalva | IMG-213 | `a69c4033bb` |
 
-### 1.9 Péritoine et ascite (8)
+### 1.9 Péritoine et ascite (6)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | Scanner | CT abdominopelvien | Abcès intra-abdominal | Collection à paroi rehaussée |  | `7a01c672ec` |
-| 🟧 | Scanner | CT abdominopelvien | Carcinose péritonéale | Gâteau épiploïque | IMG-212 | `b50fa7792b` |
 | 🟥 | Scanner | CT abdominopelvien | Perforation d'ulcère ou de côlon | Pneumopéritoine |  | `f078bc7282` |
 | 🟥 | Scanner | CT abdominopelvien | Péritonite bactérienne secondaire | Suspicion de péritonite secondaire |  | `987782f9c7` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Ascite minime | Ascite de grade 1 |  | `9ddfbb53b8` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Carcinose péritonéale | Ascite cloisonnée et nodules |  | `8b2453e7ae` |
-| 🟧 | Échographie et Doppler | Échographie abdominale | Cirrhose décompensée | Ascite anéchogène et foie dysmorphique | IMG-211 | `51deaeb450` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Hémopéritoine traumatique | Liquide libre échogène à l'E-FAST |  | `91713499a9` |
 
-### 1.10 Rate (15)
+### 1.10 Rate (13)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -176,8 +165,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM abdominale | Kyste splénique | Hypersignal T2 homogène |  | `dfe94e417f` |
 | 🟥 | IRM | IRM abdominale | Lymphome splénique | Nodules à diffusion restreinte |  | `08933cb914` |
 | 🟥 | Scanner | CT abdominal | Abcès splénique | Collection à paroi rehaussée |  | `b25062a52d` |
-| 🟧 | Scanner | CT abdominal | Infarctus splénique | Zone en coin non rehaussée | IMG-191 | `761970b4b8` |
-| 🟧 | Scanner | CT abdominal | Traumatisme de la rate | Lacération avec hémopéritoine | IMG-190 | `19ab97229d` |
 | 🟥 | Scintigraphie | Scintigraphie aux globules rouges dénaturés | Rate accessoire | Foyer fixant près du hile |  | `1dec60ca6b` |
 | 🟥 | Scintigraphie | Scintigraphie aux globules rouges dénaturés | Récidive d'une thrombopénie immune | Rate accessoire fixante |  | `2037eb0bda` |
 | 🟥 | Scintigraphie | Scintigraphie aux globules rouges dénaturés | Splénose post-traumatique | Foyers péritonéaux multiples |  | `56fac4acd2` |
@@ -242,7 +229,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | Angio-CT veineux abdominal | Thrombose splanchnique | Thrombose veineuse splanchnique |  | `043c5055d5` |
 | 🟥 | Échographie et Doppler | Échodoppler portal et sus-hépatique | Cirrhose décompensée | Ascite |  | `9d8de0391e` |
 
-### 1.16 Vésicule et voies biliaires (10)
+### 1.16 Vésicule et voies biliaires (8)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -250,17 +237,15 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | Cholangio-IRM | Cholangite sclérosante primitive | Aspect en chapelet |  | `7f45662f76` |
 | 🟥 | IRM | Cholangio-IRM | Lithiase de la voie biliaire principale | Lacune en hyposignal |  | `b3f360c5ed` |
 | 🟥 | Scanner | CT abdominal | Cancer de la vésicule biliaire | Masse pariétale infiltrante |  | `f347bd9f91` |
-| 🟧 | Scanner | CT abdominal | Cholangiocarcinome | Masse hilaire et dilatation | IMG-179 | `4bcd30f2b3` |
 | 🟥 | Scanner | CT abdominal | Cholécystite gangréneuse | Paroi non rehaussée |  | `9e4b8cd355` |
 | 🟥 | Scintigraphie | Scintigraphie hépatobiliaire | Cholécystite aiguë lithiasique | Vésicule non visualisée |  | `04c4d99557` |
 | 🟥 | Scintigraphie | Scintigraphie hépatobiliaire | Fuite biliaire après cholécystectomie | Traceur dans le péritoine |  | `577ff0f647` |
 | 🟥 | Scintigraphie | Scintigraphie hépatobiliaire | Obstruction cholédocienne | Pas de passage intestinal |  | `152bcd3bc2` |
-| 🟧 | Échographie et Doppler | Échographie abdominale | Lithiase de la voie biliaire principale | Cholédoque dilaté | IMG-178 | `51f4b5acab` |
 
 <a id="2"></a>
 ## 2. Cou
 
-### 2.1 Ganglions cervicaux (13)
+### 2.1 Ganglions cervicaux (11)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -274,8 +259,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Adénomégalie réactionnelle | Axe court supérieur à 8 mm |  | `75e3deeae9` |
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Lymphome | Ganglion rond sans hile |  | `946248816e` |
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Métastase de cancer papillaire | Microcalcifications ganglionnaires |  | `fc5e3a35ea` |
-| 🟧 | Échographie et Doppler | Échographie ganglionnaire | Métastase ganglionnaire | Nécrose kystique intraganglionnaire | IMG-071 | `73cf480d48` |
-| 🟧 | Échographie et Doppler | Échographie ganglionnaire | Métastase ganglionnaire cervicale | Nécrose centrale | IMG-071 | `e5827e93f1` |
 | 🟥 | Échographie et Doppler | Échographie ganglionnaire | Tuberculose ganglionnaire | Ganglions confluents avec œdème |  | `29bc993a17` |
 
 ### 2.2 Larynx et pharynx (9)
@@ -337,7 +320,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie thyroïdienne | Kyste thyroïdien | Kyste pur ou nodule spongiforme |  | `6a2a691307` |
 | 🟥 | Échographie et Doppler | Échographie thyroïdienne | Nodule colloïde bénin | Nodule ovale isoéchogène |  | `86f4b897f9` |
 
-### 2.6 Vaisseaux du cou et de la tête (15)
+### 2.6 Vaisseaux du cou et de la tête (13)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -351,8 +334,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | TEP-CT | PET-CT des gros vaisseaux | Artérite de Takayasu | Fixation de toute l’aorte |  | `6ed0f63093` |
 | 🟥 | TEP-CT | PET-CT des gros vaisseaux | Artérite à cellules géantes | Fixation de grade 3 |  | `ee2e8893a8` |
 | 🟥 | Échographie et Doppler | Échodoppler des troncs supra-aortiques | Occlusion carotidienne | Absence de flux dans l’ACI |  | `d77524f989` |
-| 🟧 | Échographie et Doppler | Échodoppler des troncs supra-aortiques | Sténose carotidienne athéromateuse | Sténose d'au moins 50 % (NASCET) | IMG-076 | `5f6518e935` |
-| 🟧 | Échographie et Doppler | Échodoppler des troncs supra-aortiques | Sténose carotidienne modérée | Vitesse de 125 à 230 cm/s | IMG-076 | `56d24110e0` |
 | 🟥 | Échographie et Doppler | Échodoppler des troncs supra-aortiques | Sténose carotidienne serrée | Vitesse au-delà de 230 cm/s |  | `bc077a2f35` |
 | 🟧 | Échographie et Doppler | Échographie des artères temporales | Artérite à cellules géantes | Signe du halo | IMG-080 | `c507b5098e` |
 | 🟥 | Échographie et Doppler | Échographie des artères temporales | Athérosclérose temporale | Paroi hétérogène et excentrée |  | `babb97c807` |
@@ -360,7 +341,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 <a id="3"></a>
 ## 3. Membres et appareil locomoteur
 
-### 3.1 Articulations et synoviale (10)
+### 3.1 Articulations et synoviale (7)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -368,9 +349,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM articulaire | Ostéomyélite | Ostéomyélite débutante |  | `93d83a4f9d` |
 | 🟧 | IRM | IRM articulaire | Ostéonécrose aseptique | Œdème intra-osseux | IMG-292 | `6f87e804b9` |
 | 🟥 | Radiographie | Radiographies | Arthropathie à pyrophosphate | Chondrocalcinose |  | `27118d784d` |
-| 🟧 | Radiographie | Radiographies | Goutte | Érosion à l'emporte-pièce | IMG-308 | `5972e0adec` |
-| 🟧 | Radiographie | Radiographies | Goutte avancée | Érosion à l'emporte-pièce | IMG-308 | `a19cbc6b8d` |
-| 🟧 | Radiographie | Radiographies | Polyarthrite rhumatoïde | Érosion de rhumatisme | IMG-280 | `6c9a83dfc4` |
 | 🟥 | Échographie et Doppler | Échographie articulaire | Arthrite à pyrophosphate | Dépôts de chondrocalcinose |  | `61b235ae1b` |
 | 🟥 | Échographie et Doppler | Échographie articulaire | Goutte | Signe du double contour |  | `f03d5d87de` |
 | 🟥 | Échographie et Doppler | Échographie articulaire | Polyarthrite rhumatoïde | Synovite |  | `2cff8cdc57` |
@@ -392,7 +370,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échodoppler artériel | Artériopathie oblitérante des membres inférieurs symptomatique | Sténose ou occlusion localisée |  | `881f801fb3` |
 | 🟥 | Échographie et Doppler | Échodoppler artériel | Ischémie aiguë de membre | Perte du signal artériel, membre menacé |  | `5d810d2824` |
 
-### 3.3 Cheville et pied (12)
+### 3.3 Cheville et pied (11)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -402,44 +380,37 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM du pied | Ostéite du pied diabétique | Œdème médullaire et destruction osseuse |  | `8d7cfede61` |
 | 🟥 | IRM | IRM du pied | Pied de Charcot | Œdème médullaire sans infection certaine |  | `16840ce582` |
 | 🟥 | Radiographie | Radiographies cheville et pied | Fracture de la base du cinquième métatarsien | Trait de la base du cinquième métatarsien |  | `ddc380c093` |
-| 🟧 | Radiographie | Radiographies cheville et pied | Fracture malléolaire | Trait malléolaire | IMG-304 | `4a0e37315d` |
 | 🟥 | Scanner | CT | Fracture du talus | Fracture occulte |  | `acab28a68a` |
 | 🟥 | Scanner | CT | Fracture du talus ou du calcanéus | Trait talaire ou calcanéen occulte |  | `5320cf572a` |
 | 🟥 | Échographie et Doppler | Échographie | Entorse de cheville | Atteinte ligamentaire |  | `9106bb3a2f` |
 | 🟥 | Échographie et Doppler | Échographie | Entorse latérale de cheville | Rupture du ligament latéral externe |  | `84541a3357` |
 | 🟧 | Échographie et Doppler | Échographie | Rupture du tendon d'Achille | Solution de continuité du tendon d'Achille | IMG-305 | `bbcc270f17` |
 
-### 3.4 Coude, poignet et main (11)
+### 3.4 Coude, poignet et main (9)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | IRM | IRM du poignet | Entorse scapholunaire | Lésion du ligament scapholunaire |  | `990d134465` |
 | 🟥 | IRM | IRM du poignet | Fracture du scaphoïde | Fracture du scaphoïde |  | `276001cdca` |
 | 🟥 | IRM | IRM du poignet | Fracture occulte du scaphoïde | Œdème du scaphoïde |  | `c85a92d2e7` |
-| 🟧 | Radiographie | Radiographie des mains | Polyarthrite rhumatoïde | Érosions marginales | IMG-280 | `5b57f81ee5` |
 | 🟧 | Radiographie | Radiographies du poignet et de la main | Fracture de l'extrémité distale du radius | Fracture de l'extrémité distale du radius | IMG-277 | `119f0e4f2b` |
-| 🟧 | Radiographie | Radiographies du poignet et de la main | Fracture du scaphoïde | Trait de fracture du scaphoïde | IMG-278 | `b380865b5a` |
 | 🟥 | Radiographie | Radiographies du poignet et de la main | Luxation des os du carpe | Rupture des lignes de Gilula |  | `b1d3417be5` |
 | 🟥 | Scanner | CT | Fracture du scaphoïde | Trait déplacé du scaphoïde |  | `c5e6e944f6` |
 | 🟥 | Échographie et Doppler | Échographie | Bursite ou arthrite | Épanchement ou bursite |  | `76dcf1e32a` |
 | 🟥 | Échographie et Doppler | Échographie | Rupture tendineuse de la main | Solution de continuité tendineuse |  | `94cbf08b5e` |
 | 🟥 | Échographie et Doppler | Échographie | Syndrome du canal carpien | Nerf médian élargi au canal |  | `59860c8512` |
 
-### 3.5 Genou (9)
+### 3.5 Genou (5)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
-| 🟧 | IRM | IRM du genou | Lésion méniscale | Trait méniscal à la surface | IMG-298 | `8eeda2e03e` |
-| 🟧 | IRM | IRM du genou | Rupture du ligament croisé antérieur | Solution de continuité du LCA | IMG-298 | `ad3e2bc015` |
-| 🟧 | Radiographie | Radiographie du genou | Fracture du plateau tibial | Trait de fracture du genou | IMG-299 | `7c243657a6` |
-| 🟧 | Radiographie | Radiographie du genou | Gonarthrose | Pincement fémorotibial en charge | IMG-300 | `8400ad50be` |
 | 🟥 | Scanner | Arthro-CT | Corps étranger intra-articulaire | Corps étranger intra-articulaire |  | `9289e14da0` |
 | 🟥 | Scanner | Arthro-CT | Lésion méniscale | Déchirure méniscale |  | `f481df26a7` |
 | 🟥 | Scanner | Arthro-CT | Lésion ostéochondrale du genou | Brèche chondrale opacifiée |  | `f8543502b6` |
 | 🟥 | Échographie et Doppler | Échographie | Arthrite du genou | Épanchement intra-articulaire |  | `b1e44c0466` |
 | 🟧 | Échographie et Doppler | Échographie | Kyste poplité | Kyste poplité | IMG-301 | `68e1dbac23` |
 
-### 3.6 Hanche et bassin (14)
+### 3.6 Hanche et bassin (8)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -448,14 +419,8 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM | Fracture de contrainte du col | Ligne de fracture de contrainte |  | `859fb55209` |
 | 🟧 | IRM | IRM | Ostéonécrose aseptique | Ostéonécrose | IMG-292 | `642b49e16e` |
 | 🟧 | IRM | IRM | Ostéonécrose de la tête fémorale | Liseré d'ostéonécrose | IMG-292 | `1a6866c033` |
-| 🟧 | Radiographie | Radiographie du bassin de l'enfant | Maladie de Legg-Calvé-Perthes | Tête aplatie ou fragmentée | IMG-295 | `5161e4c7f1` |
-| 🟧 | Radiographie | Radiographie du bassin de l'enfant | Épiphysiolyse de l'adolescent | Glissement de l'épiphyse fémorale | IMG-294 | `bf90e77b0f` |
-| 🟧 | Radiographie | Radiographie du bassin et de la hanche | Coxarthrose | Pincement coxal et ostéophytes | IMG-291 | `0653b7403a` |
-| 🟧 | Radiographie | Radiographie du bassin et de la hanche | Fracture du col du fémur | Fracture du fémur proximal | IMG-289 | `f432ec66cd` |
-| 🟧 | Radiographie | Radiographie du bassin et de la hanche | Fracture du col fémoral | Trait de fracture du col ou du bassin | IMG-289 | `565314ddbe` |
 | 🟥 | Scanner | CT | Fracture complexe de hanche ou du bassin | Trait comminutif du cotyle ou du col |  | `ad416c81df` |
 | 🟥 | Scanner | CT | Fracture du col du fémur | Fracture non déplacée |  | `a1e1d44ad7` |
-| 🟧 | Échographie et Doppler | Échographie de hanche | Arthrite septique de hanche | Épanchement antérieur | IMG-296 | `d0f7e4963e` |
 | 🟥 | Échographie et Doppler | Échographie de hanche | Dysplasie développementale de la hanche | Hanche instable ou mal couverte |  | `a01c8b870b` |
 
 ### 3.7 Muscles (5)
@@ -507,17 +472,14 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | TEP-CT | PET-CT | Myélome multiple | Lésion osseuse hypermétabolique |  | `1177d2c8ba` |
 | 🟥 | TEP-CT | PET-CT | Métastases ou tumeur primitive | Foyer osseux hypermétabolique |  | `c82dec6b45` |
 
-### 3.10 Tendons et ligaments (8)
+### 3.10 Tendons et ligaments (5)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | IRM | IRM | Entorse de cheville persistante | Œdème intra-osseux |  | `8729aef9ef` |
-| 🟧 | IRM | IRM | Lésion méniscale | Lésion méniscale associée | IMG-298 | `fe9575644d` |
-| 🟧 | IRM | IRM | Rupture du LCA | Rupture d'un ligament croisé | IMG-298 | `1b0fffc839` |
 | 🟥 | IRM | IRM | Rupture du LCP | Rupture d'un ligament croisé |  | `2b1d07315c` |
 | 🟥 | Échographie et Doppler | Échographie tendineuse | Luxation des tendons péroniers | Luxation des péroniers |  | `25b6456d92` |
 | 🟧 | Échographie et Doppler | Échographie tendineuse | Rupture du tendon d'Achille | Solution de continuité | IMG-305 | `afccbbeeb8` |
-| 🟧 | Échographie et Doppler | Échographie tendineuse | Rupture transfixiante de la coiffe | Solution de continuité | IMG-269 | `c3d85c9074` |
 | 🟥 | Échographie et Doppler | Échographie tendineuse | Tendinopathie rotulienne | Épaississement hypoéchogène |  | `013b1fb3f5` |
 
 ### 3.11 Veines des membres (12)
@@ -537,7 +499,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échodoppler veineux superficiel | Ulcère veineux | Perforante incontinente près de l'ulcère |  | `2fc73e2817` |
 | 🟧 | Échographie et Doppler | Échodoppler veineux superficiel | Varices des membres inférieurs | Reflux d'un tronc saphène | IMG-312 | `ead81e66bb` |
 
-### 3.12 Épaule (18)
+### 3.12 Épaule (13)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -547,17 +509,12 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM et arthro-IRM | Omarthrite | Synovite glénohumérale |  | `551d8bb29a` |
 | 🟥 | IRM | IRM et arthro-IRM | Rupture de la coiffe des rotateurs | Rupture transfixiante de coiffe |  | `cab5fd3de5` |
 | 🟥 | Radiographie | Radiographie de l'articulation… | Arthrose acromio-claviculaire | Pincement et ostéophytes AC |  | `c0c8aafd66` |
-| 🟧 | Radiographie | Radiographie de l'articulation… | Luxation acromio-claviculaire | Clavicule surélevée | IMG-271 | `b2eeb9539e` |
-| 🟧 | Radiographie | Radiographie de l'épaule | Fracture de l'humérus proximal | Trait de fracture | IMG-268 | `0dd43a01d8` |
-| 🟧 | Radiographie | Radiographie de l'épaule | Luxation glénohumérale | Tête humérale non centrée | IMG-267 | `fb71e3b894` |
 | 🟥 | Radiographie | Radiographie de l'épaule | Omarthrose | Arthrose gléno-humérale |  | `03354d33c5` |
 | 🟥 | Radiographie | Radiographie de l'épaule | Rupture de la coiffe des rotateurs | Espace sous-acromial < 6 mm |  | `e1717a659c` |
-| 🟧 | Radiographie | Radiographie de l'épaule | Tendinite calcifiante | Calcification de la coiffe | IMG-270 | `c3149f867a` |
 | 🟥 | Scanner | Arthro-CT | Fracture articulaire de l'épaule | Trait de fracture complexe |  | `0be5eb2d8f` |
 | 🟥 | Scanner | Arthro-CT | Fracture de la glène | Trait de fracture |  | `6166f73fbe` |
 | 🟥 | Scanner | Arthro-CT | Instabilité avec fragment osseux | Corps étranger intra-articulaire |  | `d3c5fe4c00` |
 | 🟥 | Échographie et Doppler | Échographie de l'épaule | Bursite sous-acromiale | Bourse liquidienne épaissie |  | `85a461453c` |
-| 🟧 | Échographie et Doppler | Échographie de l'épaule | Rupture de la coiffe des rotateurs | Solution de continuité tendineuse | IMG-269 | `2866a3dddf` |
 | 🟥 | Échographie et Doppler | Échographie de l'épaule | Tendinite calcifiante | Calcification intra-tendineuse |  | `b1d3cb3521` |
 
 <a id="4"></a>
@@ -585,7 +542,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 <a id="5"></a>
 ## 5. Pelvis
 
-### 5.1 Grossesse, fœtus et placenta (10)
+### 5.1 Grossesse, fœtus et placenta (8)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -596,9 +553,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Doppler ombilical et cérébral fœtal | Retard de croissance intra-utérin | Index ombilical élevé |  | `159f77e760` |
 | 🟥 | Échographie et Doppler | Échographie de la longueur cervicale | Faux travail | Col de plus de 15 mm |  | `509af76d3d` |
 | 🟥 | Échographie et Doppler | Échographie de la longueur cervicale | Travail prématuré | Col de 15 mm au plus |  | `e1f43340e3` |
-| 🟧 | Échographie et Doppler | Échographie endovaginale précoce | Grossesse non évolutive | Embryon sans activité cardiaque | IMG-259 | `f90dd61d36` |
 | 🟥 | Échographie et Doppler | Échographie obstétricale | Malformation fœtale | Anomalie morphologique |  | `3cac429db7` |
-| 🟧 | Échographie et Doppler | Échographie obstétricale | Trisomie 21 | Clarté nucale augmentée | IMG-260 | `e92826f92d` |
 
 ### 5.2 Plancher pelvien (10)
 
@@ -723,20 +678,18 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | Myélo-CT | Hématome extradural rachidien | Rétrécissement du sac dural |  | `f2bad0a866` |
 | 🟥 | Scanner | Myélo-CT | Sténose du canal rachidien | Rétrécissement du sac dural avec bloc partiel. |  | `9a31c9c24b` |
 
-### 6.2 Queue de cheval et cône terminal (2)
+### 6.2 Queue de cheval et cône terminal (1)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | IRM | IRM lombosacrée en urgence | Hernie discale lombaire | Hernie discale massive |  | `452ae80447` |
-| 🟧 | IRM | IRM lombosacrée en urgence | Syndrome de la queue de cheval | Compression de la queue de cheval | IMG-104 | `83dd43a50e` |
 
-### 6.3 Rachis osseux (33)
+### 6.3 Rachis osseux (32)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | IRM | IRM des sacro-iliaques | Sacro-iliite ancienne | Érosions et sclérose |  | `ce5ae88384` |
 | 🟧 | IRM | IRM des sacro-iliaques | Spondyloarthrite axiale | Œdème osseux sous-chondral | IMG-092 | `04977ac21b` |
-| 🟧 | IRM | IRM du rachis | Abcès épidural | Collection épidurale | IMG-091 | `9e2c328359` |
 | 🟧 | IRM | IRM du rachis | Compression médullaire métastatique | Compression médullaire en T2 | IMG-088 | `205cc6b634` |
 | 🟥 | IRM | IRM du rachis | Hernie discale | Protrusion ou extrusion discale comprimant une racine. |  | `1c9208aa5c` |
 | 🟧 | IRM | IRM du rachis | Métastase vertébrale | Lésion focale de la moelle osseuse | IMG-088 | `88ab6d3ffe` |
@@ -792,7 +745,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 <a id="7"></a>
 ## 7. Systèmes transversaux
 
-### 7.1 Corps entier (26)
+### 7.1 Corps entier (24)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -802,8 +755,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM corps entier | Syndrome de Li-Fraumeni | Tumeur découverte en surveillance |  | `39079c76cd` |
 | 🟥 | Scanner | CT corps entier | Fracture de côtes | Trait de fracture costal |  | `746deb9d5f` |
 | 🟧 | Scanner | CT corps entier | Fracture du bassin | Fracture de l’anneau pelvien | IMG-290 | `c444f5eb4f` |
-| 🟧 | Scanner | CT corps entier | Hématome sous-dural | Collection hyperdense en croissant | IMG-025 | `897e223885` |
-| 🟧 | Scanner | CT corps entier | Lésion de la rate | Lacération splénique et hémopéritoine | IMG-190 | `c04c412cd3` |
 | 🟥 | Scanner | CT corps entier | Rupture traumatique de l’aorte | Hématome médiastinal et faux anévrisme |  | `74ae95920f` |
 | 🟥 | Scintigraphie | Scintigraphie aux leucocytes marqués | Fièvre d’origine inconnue | Foyer infectieux croissant |  | `afec882161` |
 | 🟥 | Scintigraphie | Scintigraphie aux leucocytes marqués | Infection de prothèse articulaire | Fixation périprothétique croissante |  | `e7265f68da` |
@@ -927,7 +878,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échocardiographie transœsophagienne | Embolie pulmonaire proximale | Thrombus dans l'artère pulmonaire |  | `a13daca226` |
 | 🟥 | Échographie et Doppler | Échocardiographie transœsophagienne | Tamponnade sur dissection | Épanchement péricardique |  | `1743567639` |
 
-### 8.2 Cœur et péricarde (45)
+### 8.2 Cœur et péricarde (43)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -950,8 +901,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟧 | Scanner | CT coronaire | Syndrome coronarien chronique | Sténose significative | IMG-142 | `1d8d97a7eb` |
 | 🟥 | Scintigraphie | Scintigraphie aux diphosphonates | Amylose AL | Fixation faible ou absente |  | `fcf2e573c9` |
 | 🟥 | Scintigraphie | Scintigraphie aux diphosphonates | Amylose AL cardiaque | Protéine monoclonale associée |  | `7b3518a1bf` |
-| 🟧 | Scintigraphie | Scintigraphie aux diphosphonates | Amylose cardiaque à transthyrétine | Fixation de grade 2 ou 3 | IMG-150 | `932cf71cca` |
-| 🟧 | Scintigraphie | Scintigraphie aux diphosphonates | Amylose à transthyrétine | Fixation myocardique de grade 2 ou 3 | IMG-150 | `d3f73cd919` |
 | 🟥 | Scintigraphie | Scintigraphie aux diphosphonates | Cardiomyopathie hypertrophique | Absence de fixation |  | `b39b52eb50` |
 | 🟥 | Scintigraphie | Scintigraphie de perfusion myocardique | Atteinte de trois vaisseaux | Dilatation ischémique transitoire |  | `b163267bba` |
 | 🟥 | Scintigraphie | Scintigraphie de perfusion myocardique | Maladie coronarienne | Déficit réversible |  | `017b9cc128` |
@@ -1024,14 +973,13 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie | Fracture du cartilage costal | Interruption chondrale |  | `ab35db99e8` |
 | 🟥 | Échographie et Doppler | Échographie | Syndrome de Tietze | Tuméfaction chondrocostale |  | `f4747582c3` |
 
-### 8.6 Plèvre (12)
+### 8.6 Plèvre (11)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | Radiographie | Radiographie thoracique | Exposition à l'amiante | Plaques pleurales calcifiées |  | `343a87873b` |
 | 🟥 | Radiographie | Radiographie thoracique | Hydropneumothorax | Niveau hydroaérique pleural |  | `2f2c6f1840` |
 | 🟥 | Radiographie | Radiographie thoracique | Pleurésie | Épanchement pleural visible |  | `538c6fe982` |
-| 🟧 | Scanner | CT thoracique injecté | Exposition à l'amiante | Plaques pleurales calcifiées | IMG-137 | `61827191eb` |
 | 🟥 | Scanner | CT thoracique injecté | Métastases pleurales | Nodules pleuraux |  | `8074d8b001` |
 | 🟥 | TEP-CT | PET-CT | Mésothéliome pleural | Hyperfixation pleurale |  | `5a23ab9627` |
 | 🟥 | TEP-CT | PET-CT | Métastases pleurales | Foyers pleuraux multiples |  | `c8471d740f` |
@@ -1041,19 +989,13 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie pleurale | Épanchement parapneumonique compliqué | Cloisons dans l'épanchement |  | `569012bd36` |
 | 🟥 | Échographie et Doppler | Échographie pleurale | Épanchement pleural malin | Épaississement pleural nodulaire |  | `9464bb8200` |
 
-### 8.7 Poumons et voies aériennes (21)
+### 8.7 Poumons et voies aériennes (15)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | Radiographie | Radiographie thoracique | Cancer bronchique | Nodule ou masse |  | `9bde3f466f` |
 | 🟥 | Scanner | CT thoracique basse dose | Adénocarcinome peu invasif | Verre dépoli persistant |  | `e3ff090e35` |
-| 🟧 | Scanner | CT thoracique basse dose | Cancer bronchique précoce | Nodule solide qui grossit | IMG-112 | `6334c7018d` |
-| 🟧 | Scanner | CT thoracique basse dose | Nodule inflammatoire | Régression au contrôle | IMG-110 | `1bb5205192` |
-| 🟧 | Scanner | CT thoracique haute résolution | Fibrose pulmonaire idiopathique | Aspect de PIC typique | IMG-115 | `22fe053dfc` |
-| 🟧 | Scanner | CT thoracique haute résolution | Pneumopathie d'hypersensibilité | Mosaïque avec piégeage expiratoire | IMG-120 | `83c3f5b377` |
-| 🟧 | Scanner | CT thoracique haute résolution | Pneumopathie interstitielle non spécifique d'une connectivite | Verre dépoli et réticulations basales | IMG-119 | `a300c88859` |
 | 🟥 | Scanner | CT thoracique haute résolution | Sarcoïdose | Micronodules périlymphatiques |  | `95d174b277` |
-| 🟧 | Scanner | CT thoracique natif | Bronchectasies | Bronche plus large que l'artère | IMG-117 | `ee6bbe84ef` |
 | 🟥 | Scanner | CT thoracique natif | Bronchopneumopathie chronique obstructive avec emphysème | Zones hypodenses sans paroi |  | `0d98b6fb63` |
 | 🟧 | Scanner | CT thoracique natif | Cancer bronchique | Masse à contours spiculés | IMG-111 | `39c4ce026f` |
 | 🟥 | Scanner | CT thoracique natif | Tuberculose pulmonaire | Nodules et cavité apicale |  | `d6cd49c43e` |
@@ -1153,7 +1095,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Échographie des glandes salivaires | Syndrome de Sjögren | Parenchyme hétérogène de grade 2 ou plus |  | `0226b9b803` |
 | 🟧 | Échographie et Doppler | Échographie des glandes salivaires | Tumeur des glandes salivaires | Hypoéchogénicité focale | IMG-072 | `376c783541` |
 
-### 9.3 Encéphale (73)
+### 9.3 Encéphale (64)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -1171,8 +1113,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM cérébrale | Accident vasculaire cérébral du réveil | Discordance diffusion-FLAIR |  | `b39bcfcd19` |
 | 🟥 | IRM | IRM cérébrale | Accident vasculaire cérébral ischémique | Restriction de diffusion |  | `bd258fd2dd` |
 | 🟥 | IRM | IRM cérébrale | Maladie d'Alzheimer | Atrophie corticale ou hippocampique |  | `a9ed2217ad` |
-| 🟧 | IRM | IRM cérébrale | Maladie des petits vaisseaux cérébraux | Hypersignal T2/FLAIR de la substance blanche | IMG-006 | `f808f18215` |
-| 🟧 | IRM | IRM cérébrale | Sclérose en plaques | Hypersignal T2/FLAIR de la substance blanche | IMG-032 | `df49438918` |
 | 🟥 | IRM | IRM fonctionnelle | Gliome en zone éloquente | Aire du langage contre la tumeur |  | `6769647a4e` |
 | 🟥 | IRM | IRM fonctionnelle | Gliome péri-rolandique | Aire motrice déplacée |  | `63b8f5ebed` |
 | 🟥 | IRM | IRM fonctionnelle | Tumeur cérébrale | Déplacement des aires fonctionnelles |  | `994a3abc87` |
@@ -1194,10 +1134,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | CT cérébral injecté | Thrombose veineuse cérébrale | Défaut de remplissage d'un sinus veineux |  | `f484ef9727` |
 | 🟥 | Scanner | CT cérébral injecté | Tumeur cérébrale | Rehaussement pathologique |  | `ce6ed2dfe4` |
 | 🟥 | Scanner | CT cérébral natif | Hydrocéphalie | Dilatation ventriculaire |  | `a83f6ea351` |
-| 🟧 | Scanner | CT cérébral natif | Hématome intracérébral | Hyperdensité spontanée | IMG-002 | `9df2f9ac8e` |
-| 🟧 | Scanner | CT cérébral natif | Hématome sous-dural | Effet de masse | IMG-025 | `be9ded9467` |
-| 🟧 | Scanner | CT cérébral natif | Hémorragie intracérébrale | Hyperdensité spontanée intracrânienne | IMG-002 | `2c71d00da6` |
-| 🟧 | Scanner | CT cérébral natif | Hémorragie sous-arachnoïdienne | Sang dans les espaces sous-arachnoïdiens | IMG-003 | `f3caaa5706` |
 | 🟧 | Scanner | CT cérébral natif | Infarctus cérébral ischémique | Hypodensité parenchymateuse | IMG-001 | `c70b991653` |
 | 🟥 | Scanner | CT de perfusion | Accident vasculaire cérébral en fenêtre tardive | Cœur ischémique < 70 ml et discordance ≥ 1,8 |  | `ec3cd13e43` |
 | 🟥 | Scanner | CT de perfusion | Accident vasculaire cérébral ischémique | Discordance ≥ 1,8 |  | `72ca73de5e` |
@@ -1226,9 +1162,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Échographie et Doppler | Doppler transcrânien | Vasospasme modéré | Vitesse ACM 120 à 200 cm/s |  | `94303b55bf` |
 | 🟥 | Échographie et Doppler | Échographie transfontanellaire | Hydrocéphalie | Dilatation ventriculaire |  | `bf58a5c07b` |
 | 🟥 | Échographie et Doppler | Échographie transfontanellaire | Hydrocéphalie post-hémorragique | Dilatation ventriculaire |  | `1d406d8391` |
-| 🟧 | Échographie et Doppler | Échographie transfontanellaire | Hémorragie de la matrice germinale | Hyperéchogénicité germinale | IMG-031 | `4ec84ed9da` |
-| 🟧 | Échographie et Doppler | Échographie transfontanellaire | Hémorragie intraventriculaire | Hyperéchogénicité germinale | IMG-031 | `bdb4a545b8` |
-| 🟧 | Échographie et Doppler | Échographie transfontanellaire | Hémorragie intraventriculaire du prématuré | Hémorragie intraventriculaire | IMG-031 | `55ed26a3d7` |
 | 🟥 | Échographie et Doppler | Échographie transfontanellaire | Leucomalacie périventriculaire | Leucomalacie périventriculaire |  | `02183b324c` |
 
 ### 9.4 Hypophyse et hypothalamus (4)
@@ -1253,15 +1186,13 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | Cisternographie | Hypotension intracrânienne spontanée | Traceur hors des espaces du LCR |  | `beb47f732d` |
 | 🟥 | Scanner | Cisternographie | Rhinorrhée de liquide céphalorachidien | Traceur dans les tampons nasaux |  | `6ba0188f3e` |
 
-### 9.6 Nerfs crâniens (6)
+### 9.6 Nerfs crâniens (4)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | IRM | IRM cérébrale avec coupes fines du tronc et… | Accident vasculaire cérébral du tronc cérébral | Infarctus du tronc cérébral |  | `ad1d3d3b11` |
 | 🟥 | IRM | IRM cérébrale avec coupes fines du tronc et… | Schwannome du nerf facial | Masse de l'angle pontocérébelleux |  | `01ce41a29d` |
 | 🟥 | IRM | IRM cérébrale avec coupes fines du tronc et… | Tumeur de la parotide | Lésion parotidienne |  | `5ab159598d` |
-| 🟧 | Scanner | CT de la base du crâne | Cholestéatome | Érosion du canal facial | IMG-056 | `1df6ad1a90` |
-| 🟧 | Scanner | CT de la base du crâne | Fracture du rocher | Fracture du canal facial | IMG-059 | `d312571c4c` |
 | 🟥 | Scanner | CT de la base du crâne | Schwannome du nerf facial | Foramen élargi |  | `8c23ad5c10` |
 
 ### 9.7 Nez, sinus et cavum (11)
@@ -1280,7 +1211,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟧 | Scanner | CT des sinus | Rhinosinusite chronique | Comblement muqueux des sinus | IMG-054 | `6585bf4dc2` |
 | 🟧 | Scanner | CT des sinus | Sinusite aiguë ou chronique | Opacité muqueuse ou comblement sinusal | IMG-054 | `690d871344` |
 
-### 9.8 Oreille et équilibre (11)
+### 9.8 Oreille et équilibre (7)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -1288,15 +1219,11 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | IRM de l'oreille interne | Maladie de Ménière | Hydrops vestibulaire significatif |  | `09a91c44bc` |
 | 🟥 | IRM | IRM de l'oreille interne | Névrite vestibulaire | Rehaussement de la périlymphe |  | `845e4efc70` |
 | 🟥 | IRM | IRM des angles pontocérébelleux | Méningiome de l'angle | Masse de l'APC à base durale |  | `24d9c8496b` |
-| 🟧 | IRM | IRM des angles pontocérébelleux | Neurinome de l'acoustique | Masse de l'angle pontocérébelleux | IMG-019 | `745c1b7288` |
-| 🟧 | IRM | IRM des angles pontocérébelleux | Schwannome vestibulaire | Masse rehaussée du CAI | IMG-019 | `8864641c3e` |
-| 🟧 | Scanner | CT des rochers | Cholestéatome | Érosion osseuse de l'osselet | IMG-056 | `2af9af5b93` |
-| 🟧 | Scanner | CT des rochers | Fracture du rocher | Trait de fracture du rocher | IMG-059 | `26add03310` |
 | 🟥 | Scanner | CT des rochers | Malformation de l'oreille | Anomalie de la capsule labyrinthique |  | `b18456c4ce` |
 | 🟥 | Scanner | CT des rochers | Neurinome de l'acoustique | Élargissement du conduit auditif interne |  | `b4c6249e9b` |
 | 🟥 | Scanner | CT des rochers | Schwannome vestibulaire | Élargissement du conduit auditif interne |  | `4047982581` |
 
-### 9.9 Os du crâne et de la face (20)
+### 9.9 Os du crâne et de la face (19)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -1315,13 +1242,12 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | CT 3D craniofacial | Traumatisme crânien infligé | Fracture complexe croisant une suture |  | `b5f4fd3705` |
 | 🟥 | Scanner | CT du massif facial | Fracture de Le Fort | Comminution d'un pilier |  | `d8ffbba401` |
 | 🟥 | Scanner | CT du massif facial | Fracture de la mandibule | Trait de fracture déplacé |  | `c494363f3a` |
-| 🟧 | Scanner | CT du massif facial | Fracture du plancher orbitaire | Fracture du massif facial | IMG-047 | `e7188d86fb` |
 | 🟥 | Scanner | CT du massif facial | Fracture du zygoma | Trait de fracture |  | `ca34a59de1` |
 | 🟥 | Scanner | CT du massif facial | Tumeur osseuse de la face | Lyse osseuse |  | `3dd4ea4852` |
 | 🟥 | Scintigraphie | Scintigraphie osseuse | Dysplasie fibreuse | Fixation intense et homogène d'un os |  | `710bf39a67` |
 | 🟥 | Scintigraphie | Scintigraphie osseuse | Maladie de Paget | Fixation intense et homogène d'un os |  | `aa1b198915` |
 
-### 9.10 Œil et orbite (20)
+### 9.10 Œil et orbite (16)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
@@ -1330,7 +1256,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | IRM | CT et IRM orbitaires | Corps étranger intraorbitaire | Corps étranger hyperdense |  | `9d6ba2558f` |
 | 🟥 | IRM | CT et IRM orbitaires | Fracture du plancher de l'orbite | Fracture d'une paroi orbitaire |  | `37b69e5926` |
 | 🟥 | IRM | CT et IRM orbitaires | Méningiome de l'orbite | Masse orbitaire |  | `410cebf8fd` |
-| 🟧 | IRM | CT et IRM orbitaires | Névrite optique | Élargissement du nerf optique | IMG-050 | `f63bd3f341` |
 | 🟥 | IRM | CT et IRM orbitaires | Orbitopathie de Basedow | Élargissement d'un muscle extraoculaire |  | `74c67f284e` |
 | 🟥 | Scanner | CT et IRM orbitaires | Abcès sous-périosté de l'orbite | Collection orbitaire |  | `e763c3e076` |
 | 🟥 | Scanner | CT et IRM orbitaires | Cellulite orbitaire | Collection orbitaire |  | `17b540c04e` |
@@ -1339,9 +1264,6 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 | 🟥 | Scanner | CT et IRM orbitaires | Méningiome de l'orbite | Masse orbitaire |  | `2ec274d37c` |
 | 🟥 | Scanner | CT et IRM orbitaires | Névrite optique | Élargissement du nerf optique |  | `8406371508` |
 | 🟥 | Scanner | CT et IRM orbitaires | Orbitopathie de Basedow | Élargissement d'un muscle extraoculaire |  | `bb2ac503a0` |
-| 🟧 | Échographie et Doppler | Échographie oculaire | Décollement de la rétine | Décollement de la rétine | IMG-052 | `cd80efce41` |
-| 🟧 | Échographie et Doppler | Échographie oculaire | Décollement de rétine | Membrane attachée à la papille | IMG-052 | `bc2da5186c` |
-| 🟧 | Échographie et Doppler | Échographie oculaire | Décollement de rétine rhegmatogène | Membrane attachée à la papille | IMG-052 | `5cb19bea64` |
 | 🟥 | Échographie et Doppler | Échographie oculaire | Hémorragie du vitré | Échos mobiles dans le vitré |  | `c57d748379` |
 | 🟥 | Échographie et Doppler | Échographie oculaire | Mélanome choroïdien | Masse intraoculaire ou choroïdienne |  | `c413ea1d6a` |
 | 🟥 | Échographie et Doppler | Échographie oculaire | Rétinopathie diabétique proliférante | Bande de traction vitréorétinienne |  | `4d6edfeb99` |

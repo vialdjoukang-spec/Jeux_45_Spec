@@ -52,6 +52,30 @@ def main():
                          "producteur": "pipeline_imagerie_gemini/outils/lister_cliches.py"}, "resume": resume, "elements": file},
               open(OUT, "w"), ensure_ascii=False, indent=1)
     print("File des clichés :", resume)
+    ecrire_md(file, resume)
+
+
+def ecrire_md(file, resume):
+    """Écrit LISTE_CLICHES_MANQUANTS.md (région → organe → modalité → examen → pathologie)."""
+    import collections, datetime
+    g = collections.OrderedDict()
+    for e in sorted(file, key=lambda x: (x["region"] or "", x["organe"] or "", x["modalite"] or "", x["examen"] or "", x["pathologie"] or "")):
+        g.setdefault(e["region"], collections.OrderedDict()).setdefault(e["organe"], []).append(e)
+    c = lambda t: (t or "").replace("|", "/")
+    L = ["# Clichés manquants — Imagerie (Paraclinique)", "",
+         f"Liste régénérée le {datetime.date.today().strftime('%d.%m.%Y')} par `pipeline_imagerie_gemini/outils/lister_cliches.py` (0 token). "
+         f"Elle compte **{resume['total']}** clichés à trouver : **{resume['patho_et_normal']}** pathologies n'ont aucun cliché, et **{resume['normal']}** n'ont pas de cliché normal apparié.", "",
+         "Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque seulement le normal apparié (le dossier d'atlas est indiqué).", "",
+         "## Sommaire", "", "| # | Région | 🟥 | 🟧 | Total |", "|---|---|---|---|---|"]
+    for i, (reg, orgs) in enumerate(g.items(), 1):
+        a = sum(e["besoin"] == "patho_et_normal" for o in orgs.values() for e in o); b = sum(e["besoin"] == "normal" for o in orgs.values() for e in o)
+        L.append(f"| {i} | [{reg}](#{i}) | {a} | {b} | {a + b} |")
+    for i, (reg, orgs) in enumerate(g.items(), 1):
+        L += ["", f'<a id="{i}"></a>', f"## {i}. {reg}"]
+        for j, (org, el) in enumerate(orgs.items(), 1):
+            L += ["", f"### {i}.{j} {org} ({len(el)})", "", "| | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |", "|---|---|---|---|---|---|---|"]
+            L += [f"| {'🟥' if e['besoin'] == 'patho_et_normal' else '🟧'} | {c(e['modalite'])} | {c(e['examen'])} | {c(e['pathologie'])} | {c(e['signe'])} | {e['atlas'] or ''} | `{e['id']}` |" for e in el]
+    open(os.path.join(R, "pipeline_imagerie_gemini/LISTE_CLICHES_MANQUANTS.md"), "w").write("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
