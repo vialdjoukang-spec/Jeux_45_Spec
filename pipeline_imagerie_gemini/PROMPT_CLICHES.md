@@ -6,6 +6,8 @@ Règles absolues :
 3. Licences acceptées : CC0, domaine public, CC BY, CC BY-SA. Tout « NC », « ND », « tous droits réservés » ou licence inconnue est exclu. Radiopaedia, sites d'atlas commerciaux et banques d'images payantes sont exclus.
 4. Le cliché doit avoir la MÊME modalité que l'examen demandé (et, si possible, la même séquence et le même plan), et la pathologie doit y être visible.
 5. Pour un besoin « normal » : le cliché normal doit être APPARIÉ au cliché pathologique décrit (même modalité, même séquence ou fenêtre, même plan, même région), sans lésion.
+5 bis. Pour un scanner ou une IRM, la coupe normale doit passer par l'ORGANE de la pathologie, au même niveau que la coupe pathologique (exemple : pour le pancréas, une coupe au niveau du pancréas, jamais au dôme hépatique), et dans la même fenêtre (tissus mous, poumon ou os). Pour une échographie, même mode (mode B ou Doppler) que le cliché pathologique. Un fichier tiré d'une série de coupes (« axial plane 47 ») doit être choisi au bon numéro de coupe.
+5 ter. Un « normal » ne porte aucune flèche ni annotation de lésion, et ne vient pas d'un particulier qui montre son propre examen.
 6. Pour un besoin « patho_et_normal » : tu proposes des candidats pathologiques ET des candidats normaux appariés.
 7. Jamais d'organes génitaux externes visibles ; jamais de photo identifiant un patient ; jamais de dessin, de schéma ou de SVG.
 8. Si tu ne trouves rien de sûr, tu le dis (liste vide) et tu donnes les requêtes essayées : une absence honnête vaut mieux qu'un candidat douteux.
