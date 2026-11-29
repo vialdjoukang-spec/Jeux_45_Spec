@@ -390,6 +390,16 @@ ROLE_C = {"principale": "#e0a400", "associée": "#0891b2", "associee": "#0891b2"
 
 def cliches_atlas(stem, patho, modalite):
     lien = (ATLAS_LIEN.get(stem) or {}).get(patho)
+    if isinstance(lien, list):  # une pathologie peut avoir un dossier par modalité : on prend celui de l'examen
+        for l_ in lien:
+            c_ = cliches_atlas_un(l_, modalite)
+            if c_:
+                return c_
+        return None
+    return cliches_atlas_un(lien, modalite)
+
+
+def cliches_atlas_un(lien, modalite):
     i = lien.get("atlas") if isinstance(lien, dict) else lien
     nor_aj = lien.get("normal") if isinstance(lien, dict) else None
     f = os.path.join(ATL_D, f"{i}.json") if i else None

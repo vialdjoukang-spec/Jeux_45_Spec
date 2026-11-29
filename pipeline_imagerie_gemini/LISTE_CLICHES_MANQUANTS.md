@@ -1,6 +1,6 @@
 # Clichés manquants — Imagerie (Paraclinique)
 
-Liste régénérée le 29.11.2026 par `pipeline_imagerie_gemini/outils/lister_cliches.py` (0 token). Elle compte **846** clichés à trouver : **762** pathologies n'ont aucun cliché, et **84** n'ont pas de cliché normal apparié.
+Liste régénérée le 29.11.2026 par `pipeline_imagerie_gemini/outils/lister_cliches.py` (0 token). Elle compte **836** clichés à trouver : **741** pathologies n'ont aucun cliché, et **95** n'ont pas de cliché normal apparié.
 
 Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque seulement le normal apparié (le dossier d'atlas est indiqué).
 
@@ -8,7 +8,7 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 
 | # | Région | 🟥 | 🟧 | Total |
 |---|---|---|---|---|
-| 1 | [Abdomen](#1) | 129 | 5 | 134 |
+| 1 | [Abdomen](#1) | 108 | 16 | 124 |
 | 2 | [Cou](#2) | 54 | 9 | 63 |
 | 3 | [Membres et appareil locomoteur](#3) | 101 | 15 | 116 |
 | 4 | [Peau et phanères](#4) | 8 | 1 | 9 |
@@ -21,67 +21,57 @@ Légende : 🟥 il manque le cliché pathologique et le normal · 🟧 il manque
 <a id="1"></a>
 ## 1. Abdomen
 
-### 1.1 Aorte abdominale et vaisseaux digestifs (17)
+### 1.1 Aorte abdominale et vaisseaux digestifs (14)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
 | 🟥 | Angiographie | Artériographie | Embolie mésentérique | Arrêt cupuliforme |  | `e58c598959` |
-| 🟥 | Angiographie | Artériographie | Hémorragie digestive artérielle | Extravasation de contraste |  | `19073807a7` |
-| 🟥 | Angiographie | Artériographie | Ischémie mésentérique aiguë occlusive | Occlusion de l'artère mésentérique |  | `51969dbd7a` |
+| 🟧 | Angiographie | Artériographie | Hémorragie digestive artérielle | Extravasation de contraste | IMG-357 | `19073807a7` |
+| 🟧 | Angiographie | Artériographie | Ischémie mésentérique aiguë occlusive | Occlusion de l'artère mésentérique | IMG-356 | `51969dbd7a` |
 | 🟥 | Angiographie | Artériographie | Ischémie mésentérique non occlusive | Ischémie mésentérique non occlusive |  | `a37ece9c18` |
-| 🟥 | Angiographie | Artériographie | Ischémie non occlusive | Spasme diffus des branches |  | `a9aa58567a` |
+| 🟧 | Angiographie | Artériographie | Ischémie non occlusive | Spasme diffus des branches | IMG-358 | `a9aa58567a` |
 | 🟥 | IRM | Angio-IRM | Dysplasie fibromusculaire | Aspect en collier de perles |  | `53982cc9a4` |
 | 🟥 | IRM | Angio-IRM | Ischémie mésentérique chronique | Sténoses de deux artères digestives |  | `d67b5f073b` |
-| 🟥 | IRM | Angio-IRM | Sténose athéromateuse rénale | Sténose ostiale |  | `3ce77cd991` |
-| 🟥 | IRM | Angio-IRM | Sténose de l'artère rénale | Sténose d'une artère rénale |  | `5715a6141a` |
-| 🟥 | Scanner | Angio-CT abdominal | Dissection aortique | Voile intimal |  | `0906e1c04f` |
+| 🟧 | IRM | Angio-IRM | Sténose athéromateuse rénale | Sténose ostiale | IMG-360 | `3ce77cd991` |
+| 🟧 | IRM | Angio-IRM | Sténose de l'artère rénale | Sténose d'une artère rénale | IMG-372 | `5715a6141a` |
 | 🟥 | Scanner | Angio-CT abdominal | Embolie mésentérique | Défect de l'artère mésentérique supérieure |  | `d83d69db6a` |
 | 🟧 | Scanner | Angio-CT abdominal | Ischémie mésentérique aiguë | Défect de l'artère mésentérique | IMG-193 | `ca390fb8f9` |
 | 🟥 | Échographie et Doppler | Échodoppler des artères digestives et rénales | Ischémie mésentérique chronique | Sténose de l'artère mésentérique supérieure |  | `849f5d5cae` |
-| 🟥 | Échographie et Doppler | Échodoppler des artères digestives et rénales | Syndrome du ligament arqué médian | Compression cœliaque expiratoire |  | `4c0d391cc7` |
+| 🟧 | Échographie et Doppler | Échodoppler des artères digestives et rénales | Syndrome du ligament arqué médian | Compression cœliaque expiratoire | IMG-361 | `4c0d391cc7` |
 | 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Aorte sous-anévrismale | Diamètre de 25 à 29 mm |  | `9d851851a6` |
-| 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Ectasie aortique | Diamètre de 25 à 29 mm |  | `9665b35bed` |
-| 🟥 | Échographie et Doppler | Échographie de l'aorte abdominale | Rupture d'anévrisme | Hématome rétropéritonéal |  | `6c20b81de3` |
 
-### 1.2 Appendice (4)
+### 1.2 Appendice (2)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
-| 🟥 | IRM | IRM sans injection | Appendicite de l'enfant | Œdème péri-appendiculaire |  | `20c13f392e` |
-| 🟥 | IRM | IRM sans injection | Appendicite de la femme enceinte | Appendice épaissi en hypersignal T2 |  | `ed704036f2` |
-| 🟥 | Échographie et Doppler | Échographie abdominale | Abcès appendiculaire | Collection en fosse iliaque droite |  | `d58315eecd` |
+| 🟧 | IRM | IRM sans injection | Appendicite de l'enfant | Œdème péri-appendiculaire | IMG-362 | `20c13f392e` |
 | 🟥 | Échographie et Doppler | Échographie abdominale | Appendicite gangréneuse | Perte de stratification |  | `4b3d35cd69` |
 
-### 1.3 Côlon, rectum et anus (10)
+### 1.3 Côlon, rectum et anus (7)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
-| 🟥 | IRM | IRM pelvienne | Cancer du rectum | Tumeur de la paroi rectale |  | `efc47d1aa3` |
-| 🟥 | IRM | IRM pelvienne | Fistule périanale de Crohn | Trajet fistuleux |  | `79cf5ede29` |
 | 🟥 | Radiographie | Défécographie | Intussusception rectale | Invagination de la paroi rectale |  | `345b863e36` |
 | 🟥 | Radiographie | Défécographie | Rectocèle | Hernie rectale antérieure |  | `6f1a8c39a8` |
 | 🟥 | Radiographie | Radiographie de l'abdomen sans préparation | Ischémie colique avancée | Pneumatose pariétale |  | `4f5bdaae98` |
-| 🟥 | Radiographie | Radiographie de l'abdomen sans préparation | Occlusion colique | Distension colique |  | `4258cc5325` |
 | 🟥 | Scanner | CT abdominal | Occlusion colique tumorale | Masse sténosante |  | `65bdaf1eb7` |
 | 🟥 | Scanner | CT abdominal | Strangulation | Anse fermée |  | `3bdf018293` |
-| 🟥 | Scanner | Colo-CT | Adénome colorectal | Polype ≥ 6 mm |  | `3ae3e91cd4` |
-| 🟥 | Scanner | Colo-CT | Cancer colorectal | Masse sténosante |  | `a0b7604ba3` |
+| 🟧 | Scanner | Colo-CT | Adénome colorectal | Polype ≥ 6 mm | IMG-364 | `3ae3e91cd4` |
+| 🟧 | Scanner | Colo-CT | Cancer colorectal | Masse sténosante | IMG-365 | `a0b7604ba3` |
 
-### 1.4 Estomac et duodénum (12)
+### 1.4 Estomac et duodénum (10)
 
 | | Modalité | Examen | Pathologie | Signe attendu | Atlas | id |
 |---|---|---|---|---|---|---|
-| 🟥 | Radiographie | Transit œsogastroduodénal | Fuite après chirurgie gastrique | Contraste hors du tube digestif |  | `06a98de060` |
-| 🟥 | Radiographie | Transit œsogastroduodénal | Sténose ulcéreuse du pylore | Pylore rétréci |  | `e3d81a12cc` |
+| 🟧 | Radiographie | Transit œsogastroduodénal | Fuite après chirurgie gastrique | Contraste hors du tube digestif | IMG-368 | `06a98de060` |
 | 🟥 | Radiographie | Transit œsogastroduodénal | Volvulus gastrique | Estomac retourné |  | `7e58ff31f1` |
 | 🟥 | Scanner | CT abdominal | Cancer gastrique | Épaississement pariétal |  | `0c9a2d632f` |
-| 🟥 | Scanner | CT abdominal | Perforation gastroduodénale | Pneumopéritoine |  | `054dd844a2` |
 | 🟥 | Scanner | CT abdominal injecté | Cancer gastrique perforé | Masse pariétale et air libre |  | `b0f9ae475a` |
 | 🟥 | Scanner | CT abdominal injecté | Ulcère duodénal perforé | Air libre et infiltration péri-duodénale |  | `a40728bdb3` |
 | 🟥 | Scanner | CT abdominal injecté | Ulcère gastrique perforé | Air libre et épaississement pariétal |  | `7cc7579aee` |
 | 🟥 | Scanner | Radiographie de l'abdomen debout | Perforation colique | Air libre abondant |  | `dac0fc636f` |
 | 🟥 | Scanner | Radiographie de l'abdomen debout | Ulcère gastroduodénal perforé | Croissant d'air sous les coupoles |  | `dcce0cccd2` |
-| 🟥 | Scintigraphie | Scintigraphie de vidange gastrique | Gastroparésie diabétique | Rétention prolongée à 4 h |  | `83efb082c9` |
+| 🟧 | Scintigraphie | Scintigraphie de vidange gastrique | Gastroparésie diabétique | Rétention prolongée à 4 h | IMG-369 | `83efb082c9` |
 | 🟥 | Scintigraphie | Scintigraphie de vidange gastrique | Syndrome de dumping | Vidange trop rapide |  | `ed9bf80bf9` |
 
 ### 1.5 Foie (11)
