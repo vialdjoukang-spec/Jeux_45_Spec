@@ -1,0 +1,74 @@
+# Couloir 3 (Imagerie) par l'API Anthropic : reprend les clichés au lot suivant sur la branche paraclinique-imagerie-cliches.
+# Lancement manuel seulement ; plafond de dépense par passage (--max-budget-usd) ; coût ajouté à projets/ouvrier/depense.json sur main.
+# Recherche des images à 0 token (outil_cliches.py, Wikimedia) ; l'API ne sert qu'à regarder les planches et choisir.
+# Skills : pipeline-autonomous-builder, optimisation-par-cache-hache-autorun. Signature : AAI (Anthropic AI)
+name: Imagerie par l'API (couloir 3)
+on:
+  workflow_dispatch:
+    inputs:
+      budget: { description: "Plafond de dépense de ce passage (USD)", default: "15" }
+      modele: { description: "Modèle", default: "claude-sonnet-5-5" }
+permissions: { contents: write }
+concurrency: { group: imagerie-api, cancel-in-progress: false }
+env:
+  BRANCHE: paraclinique-imagerie-cliches
+jobs:
+  imagerie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: socle }
+      - uses: actions/checkout@v4
+        with: { ref: paraclinique-imagerie-cliches, fetch-depth: 0, path: depot }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Reprendre les clichés avec Claude
+        working-directory: depot
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WS: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+        run: |
+          pip install -q pillow
+          [ -z "$WS" ] && WS=$(tr -d ' \r\n' < ../socle/projets/ouvrier/workspace_id.txt 2>/dev/null)
+          if [ -n "$WS" ]; then export ANTHROPIC_CUSTOM_HEADERS="anthropic-workspace-id: $WS"; fi
+          git config user.name "imagerie-api"; git config user.email "imagerie-api@users.noreply.github.com"
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+          claude -p "$(cat ../socle/projets/ouvrier/PROMPT_IMAGERIE_API.md)" --model "${{ inputs.modele }}" \
+            --max-budget-usd "${{ inputs.budget }}" --output-format json --dangerously-skip-permissions \
+            > /tmp/resultat.json 2> /tmp/erreurs.txt || true
+          tail -c 1500 /tmp/erreurs.txt || true
+          python3 -c "import json;r=json.load(open('/tmp/resultat.json'));print('coût USD',r.get('total_cost_usd'));print(str(r.get('result'))[:1500])" || head -c 1500 /tmp/resultat.json
+      - name: Publier le reste du travail (sans push forcé)
+        working-directory: depot
+        if: always()
+        run: |
+          git add -A projets/2_Jeux_Paraclinique conception/donnees/paraclinique conception/prototypes/paraclinique/atlas
+          git diff --cached --quiet || git commit -qm "Imagerie (API) : reste du passage [skip ci]"
+          for i in 1 2 3 4; do
+            git pull -q --no-rebase --no-edit origin "$BRANCHE" && git push -q origin "HEAD:$BRANCHE" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: Comptabiliser le coût sur main
+        working-directory: socle
+        if: always()
+        run: |
+          C=$(python3 -c "import json;print(json.load(open('/tmp/resultat.json')).get('total_cost_usd') or 0)" 2>/dev/null || echo 0)
+          git config user.name "imagerie-api"; git config user.email "imagerie-api@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 - "$C" <<'PY'
+          import datetime, json, sys
+          f = "projets/ouvrier/depense.json"; D = json.load(open(f, encoding="utf-8"))
+          m = datetime.datetime.now(datetime.timezone.utc)
+          D.append({"jour": m.astimezone(datetime.timezone(datetime.timedelta(hours=1))).date().isoformat(), "date": m.isoformat(timespec="seconds"),
+                    "tache": "imagerie_api", "modele": "${{ inputs.modele }}", "cout": round(float(sys.argv[1]), 4)})
+          json.dump(D, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+            git commit -qam "Dépense API : passage Imagerie [skip ci]" && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
