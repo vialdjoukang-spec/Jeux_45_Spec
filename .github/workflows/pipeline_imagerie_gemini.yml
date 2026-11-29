@@ -109,6 +109,22 @@ jobs:
             [ -e "pipeline_imagerie_gemini/$d" ] && cp -r "pipeline_imagerie_gemini/$d" /tmp/branche/pipeline_imagerie_gemini/
           done
           cd /tmp/branche
+          # Garde-fou taille : toute image > 8 Mo est réduite à 2048 px (JPEG q90) ; au-delà de 40 Mo après réduction, elle est retirée et journalisée.
+          python3 - <<'PY'
+          import os, glob
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS = None
+          for f in glob.glob("pipeline_imagerie_gemini/candidats/*"):
+              if os.path.getsize(f) <= 8_000_000: continue
+              try:
+                  im = Image.open(f); im.thumbnail((2048, 2048)); im.convert("RGB").save(f, "JPEG", quality=90)
+              except Exception as e:
+                  print("illisible", f, e)
+              if os.path.getsize(f) > 40_000_000:
+                  os.remove(f); print("retiré (trop lourd)", f)
+              else:
+                  print("réduit", f, os.path.getsize(f))
+          PY
           for d in propositions candidats descriptions couts.jsonl derniere_passe.log; do [ -e "pipeline_imagerie_gemini/$d" ] && git add "pipeline_imagerie_gemini/$d"; done
           git diff --cached --quiet && exit 0
           git commit -q -m "Pipeline Imagerie : passe de ${{ inputs.max_elements }} pathologie(s)"
