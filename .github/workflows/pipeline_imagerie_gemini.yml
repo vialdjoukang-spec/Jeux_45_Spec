@@ -1,0 +1,78 @@
+name: Pipeline Imagerie Gemini (clichés libres)
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_elements:
+        description: "Nombre de pathologies traitées dans cette passe"
+        required: true
+        default: "20"
+      taille_lot:
+        description: "Pathologies envoyées à Gemini par appel"
+        required: true
+        default: "10"
+      max_usd:
+        description: "Plafond de dépense de cette passe, en dollars"
+        required: true
+        default: "3"
+      besoin:
+        description: "patho_et_normal, normal, ou vide pour tous"
+        required: false
+        default: ""
+      effort:
+        description: "Niveau de réflexion de Gemini (low, medium, high)"
+        required: true
+        default: "medium"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-imagerie-gemini
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Branche du pipeline, à jour de main
+        run: |
+          git config user.name "pipeline-imagerie[bot]"
+          git config user.email "pipeline-imagerie@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin pipeline/imagerie-gemini; then
+            git checkout -B pipeline/imagerie-gemini origin/pipeline/imagerie-gemini
+            git merge --no-edit -X theirs origin/main
+          else
+            git checkout -b pipeline/imagerie-gemini
+          fi
+      - name: File des clichés manquants (0 token)
+        run: |
+          python conception/outils/paraclinique/construire_jeu_paraclinique.py > /dev/null
+          python pipeline_imagerie_gemini/outils/lister_cliches.py
+          git checkout -- conception/prototypes/paraclinique/donnees || true
+          git clean -fdq conception/prototypes/paraclinique/donnees || true
+      - name: Propositions Gemini et vérification Commons
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >
+          python pipeline_imagerie_gemini/outils/proposer_gemini.py
+          --max-elements "${{ inputs.max_elements }}" --taille-lot "${{ inputs.taille_lot }}"
+          --max-usd "${{ inputs.max_usd }}" --effort "${{ inputs.effort }}" --besoin "${{ inputs.besoin }}"
+          2>&1 | tee pipeline_imagerie_gemini/derniere_passe.log; exit ${PIPESTATUS[0]}
+      - name: Dépôt sur la branche du pipeline (même en cas d'échec)
+        if: always()
+        run: |
+          git add pipeline_imagerie_gemini
+          git diff --cached --quiet && exit 0
+          git commit -m "Pipeline Imagerie Gemini : passe de ${{ inputs.max_elements }} pathologie(s)"
+          for i in 1 2 3 4 5; do git push origin HEAD:pipeline/imagerie-gemini && break; sleep 10; git pull --rebase origin pipeline/imagerie-gemini; done
