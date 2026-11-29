@@ -6,7 +6,7 @@ passent), le texte intégral JATS donne les figures (étiquette, légende, nom d
 est retrouvée par son étiquette (« Figure 2 », « Fig. 2 »), sinon par les mots de la légende, puis téléchargée.
 Test autonome : python verifier_pmc.py PMC3405563 "Figure 1" /tmp/essai.jpg
 """
-import html, json, re, sys, time, urllib.request
+import html, json, re, sys, time, urllib.error, urllib.request
 
 UA = "Jeux45Spec-pipeline/1.0 (https://github.com/vialdjoukang-spec/Jeux_45_Spec)"
 API = "https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -15,13 +15,18 @@ LIC_OK = re.compile(r"^cc0$|^cc[ -]by$|^cc[ -]by[ -]sa$|^cc[ -]by[ -]\d|^cc[ -]b
 
 def _get(url, binaire=False):
     err = None
-    for essai in range(4):
+    for essai in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=40) as r:
                 d = r.read()
                 time.sleep(0.5)
                 return d if binaire else d.decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:  # 4xx : inutile de réessayer (fichier absent, accès refusé)
+            err = e
+            if e.code < 500 and e.code != 429:
+                break
+            time.sleep(4 * (essai + 1))
         except Exception as e:
             err = e; time.sleep(4 * (essai + 1))
     raise RuntimeError(f"{url} : {err}")
