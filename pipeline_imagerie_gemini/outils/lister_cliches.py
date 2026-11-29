@@ -14,7 +14,21 @@ SRC = os.path.join(R, "conception/prototypes/paraclinique/donnees/reseau_imageri
 OUT = os.path.join(R, "pipeline_imagerie_gemini/FILE_CLICHES.json")
 
 
+def modalites_du_constructeur():
+    """Reprend la table MODALITES du constructeur, pour classer un examen exactement comme le jeu le fait."""
+    src = open(os.path.join(R, "conception/outils/paraclinique/construire_jeu_paraclinique.py"), encoding="utf-8").read()
+    debut = src.index("MODALITES = ["); fin = src.index("]\n", debut) + 1
+    ns = {}; exec(src[debut:fin], ns)
+    return ns["MODALITES"]
+
+
 def main():
+    mods = modalites_du_constructeur()
+
+    def modalite_de(nom):
+        for m, rx in mods:
+            if re.search(rx, nom or "", flags=re.I):
+                return m
     N = json.load(open(SRC))["noeuds"]
     par_id = {n["id"]: n for n in N}
 
@@ -42,7 +56,7 @@ def main():
             continue
         c = chaine(n)
         file.append({"id": hashlib.sha1(n["id"].encode()).hexdigest()[:10], "noeud": n["id"], "besoin": besoin,
-                     "region": c.get("Région"), "organe": c.get("Organe"), "modalite": c.get("Modalité"),
+                     "region": c.get("Région"), "organe": c.get("Organe"), "modalite": modalite_de(c.get("Examen")) or c.get("Modalité"),
                      "examen": c.get("Examen"), "pathologie": n.get("texte"), "signe": n.get("signe"),
                      "organe_stem": (n.get("exRef") or "").split("__")[0], "atlas": atlas, "cliche_patho": cliche_patho})
     file.sort(key=lambda x: (x["besoin"] != "patho_et_normal", x["region"] or "", x["organe"] or "", x["pathologie"] or ""))
