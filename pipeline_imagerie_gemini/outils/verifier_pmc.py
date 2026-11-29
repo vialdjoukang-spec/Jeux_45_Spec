@@ -7,6 +7,7 @@ est retrouvée par son étiquette (« Figure 2 », « Fig. 2 »), sinon par les 
 Test autonome : python verifier_pmc.py PMC3405563 "Figure 1" /tmp/essai.jpg
 """
 import html, json, re, sys, time, urllib.error, urllib.request
+import cache_http as ch
 
 UA = "Jeux45Spec-pipeline/1.0 (https://github.com/vialdjoukang-spec/Jeux_45_Spec)"
 API = "https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -17,11 +18,11 @@ def _get(url, binaire=False):
     err = None
     for essai in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=40) as r:
-                d = r.read()
+            miss = ch.STATS["miss"]
+            d = ch.get(url, 30 * ch.JOUR, UA, timeout=40)  # licence, texte intégral et figures : stables, 30 jours
+            if ch.STATS["miss"] > miss:
                 time.sleep(0.5)
-                return d if binaire else d.decode("utf-8", "replace")
+            return d if binaire else d.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:  # 4xx : inutile de réessayer (fichier absent, accès refusé)
             err = e
             if e.code < 500 and e.code != 429:

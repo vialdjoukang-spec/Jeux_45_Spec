@@ -11,7 +11,7 @@ Rien ne touche au jeu : Claude ouvre chaque image, valide ou rejette dans AUDIT_
 il écrit l'atlas (manifest IMG-xxx) et atlas_liens sur main.
 La clé vient UNIQUEMENT de la variable d'environnement GEMINI_API_KEY (secret GitHub).
 """
-import argparse, datetime, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
@@ -148,7 +148,15 @@ def main():
         lot = a_faire[i:i + o.taille_lot]
         nom = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
         t0 = time.time()
-        rep = appeler(o.modele, cle, systeme, message(lot, exclus), o.effort)
+        texte = message(lot, exclus)
+        emp = hashlib.sha256("\x00".join([o.modele, o.effort, systeme, texte]).encode()).hexdigest()
+        cg = os.path.join(D, ".cache_gemini", emp + ".json")
+        if os.path.exists(cg):  # même prompt, même modèle, même gabarit : on ne repaie pas
+            rep = json.load(open(cg)); rep["usageMetadata"] = {}; print(f"lot {nom} : réponse Gemini reprise du cache ({emp[:10]})", flush=True)
+        else:
+            rep = appeler(o.modele, cle, systeme, texte, o.effort)
+            if (rep.get("candidates") or [{}])[0].get("content"):  # jamais une réponse vide en cache
+                os.makedirs(os.path.dirname(cg), exist_ok=True); json.dump(rep, open(cg, "w"))
         u = rep.get("usageMetadata", {})
         tin = u.get("promptTokenCount", 0); tout = u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
         cout = tin / 1e6 * PRIX_ENTREE + tout / 1e6 * PRIX_SORTIE; total += cout
@@ -170,7 +178,7 @@ def main():
                  "duree_s": round(time.time() - t0), "statut": statut}
         open(os.path.join(D, "couts.jsonl"), "a").write(json.dumps(ligne, ensure_ascii=False) + "\n")
         print(json.dumps(ligne, ensure_ascii=False), flush=True)
-    print(f"Total de la passe : {round(total, 3)} $")
+    print(f"Total de la passe : {round(total, 3)} $ ; cache HTTP : {vc.ch.STATS['hits']} réutilisées, {vc.ch.STATS['miss']} téléchargées")
 
 
 if __name__ == "__main__":

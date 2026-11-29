@@ -7,6 +7,7 @@ absente), puis télécharge la vignette de 1024 px du meilleur candidat. Le juge
 bon plan, lésion visible) reste à Claude, qui ouvre chaque image avant de la valider.
 """
 import html, json, os, re, time, urllib.parse, urllib.request
+import cache_http as ch
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "Jeux45Spec-pipeline/1.0 (https://github.com/vialdjoukang-spec/Jeux_45_Spec)"
@@ -17,11 +18,10 @@ NOIRE = re.compile(r"\b(nc|nd)\b|non-?commercial|no-?deriv", re.I)
 def _get(params):
     params = dict(params, format="json", formatversion="2")
     url = API + "?" + urllib.parse.urlencode(params)
+    ttl = ch.JOUR if params.get("list") == "search" else 7 * ch.JOUR  # recherche : 1 jour ; métadonnées : 7 jours
     for essai in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.loads(r.read())
+            return json.loads(ch.get(url, ttl, UA))
         except Exception as e:  # 429 ou réseau : pause croissante, puis abandon propre
             time.sleep(5 * (essai + 1))
             err = e
@@ -53,7 +53,7 @@ def infos(titres):
                       "categories": _texte(m, "Categories")[:400], "mime": ii.get("mime"),
                       "largeur": ii.get("width"), "hauteur": ii.get("height"),
                       "page": ii.get("descriptionurl"), "vignette": ii.get("thumburl") or ii.get("url")}
-        time.sleep(1)
+        time.sleep(0.2)
     return out
 
 
@@ -66,10 +66,11 @@ def chercher(requete, n=5):
 
 def telecharger(url, chemin):
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as r, open(chemin, "wb") as f:
-        f.write(r.read())
-    time.sleep(1)
+    miss = ch.STATS["miss"]
+    corps = ch.get(url, 365 * ch.JOUR, UA, timeout=120)  # une vignette Commons ne change pas : cache long
+    open(chemin, "wb").write(corps)
+    if ch.STATS["miss"] > miss:
+        time.sleep(1)
     return os.path.getsize(chemin)
 
 

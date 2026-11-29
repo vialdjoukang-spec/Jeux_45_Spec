@@ -49,6 +49,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Caches HTTP et Gemini repris de la passe précédente (0 token)
+        uses: actions/cache@v4
+        with:
+          path: |
+            pipeline_imagerie_gemini/.cache_http
+            pipeline_imagerie_gemini/.cache_gemini
+          key: pipeline-imagerie-${{ github.run_id }}
+          restore-keys: pipeline-imagerie-
       - name: Dépendances
         run: pip install -q pillow
       - name: Branche du pipeline, à jour de main
@@ -81,6 +89,7 @@ jobs:
       - name: Dépôt sur la branche du pipeline (même en cas d'échec)
         if: always()
         run: |
+          python pipeline_imagerie_gemini/outils/cache_http.py --etat || true
           git add pipeline_imagerie_gemini
           git diff --cached --quiet && exit 0
           git commit -m "Pipeline Imagerie Gemini : passe de ${{ inputs.max_elements }} pathologie(s)"
