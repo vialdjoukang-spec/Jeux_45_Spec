@@ -1,0 +1,28 @@
+# Vérifie la clé ANTHROPIC_API_KEY (un appel Haiku de 5 jetons, < 0,01 USD) ; si elle répond, relance l'Imagerie par l'API.
+# À lancer après avoir enregistré la nouvelle clé dans Settings → Secrets and variables → Actions. Signature : AAI (Anthropic AI)
+name: Vérifier la clé API
+on:
+  workflow_dispatch:
+    inputs:
+      relancer_imagerie: { description: "Relancer l'Imagerie si la clé répond (oui/non)", default: "oui" }
+      budget: { description: "Plafond du passage Imagerie (USD)", default: "15" }
+permissions: { contents: read, actions: write }
+jobs:
+  cle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Appeler l'API
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error::Secret ANTHROPIC_API_KEY absent"; exit 1; }
+          R=$(curl -s https://api.anthropic.com/v1/messages -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" \
+            -H "content-type: application/json" -d '{"model":"claude-haiku-5-5","max_tokens":5,"messages":[{"role":"user","content":"Réponds OK"}]}')
+          echo "$R" | head -c 400; echo
+          if echo "$R" | grep -q '"type":"error"'; then echo "::error::La clé ne répond pas : $(echo "$R" | grep -o '"message":"[^"]*"')"; exit 1; fi
+          echo "::notice::Clé API valide, crédit disponible."
+      - name: Relancer l'Imagerie
+        if: inputs.relancer_imagerie == 'oui'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run imagerie_api.yml -R "${{ github.repository }}" -f budget="${{ inputs.budget }}" -f modele=claude-sonnet-5-5

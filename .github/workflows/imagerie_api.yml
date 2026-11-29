@@ -27,7 +27,6 @@ jobs:
         with: { node-version: "22" }
       - name: Reprendre les clichés avec Claude
         working-directory: depot
-        continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WS: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
@@ -42,6 +41,9 @@ jobs:
             > /tmp/resultat.json 2> /tmp/erreurs.txt || true
           tail -c 1500 /tmp/erreurs.txt || true
           python3 -c "import json;r=json.load(open('/tmp/resultat.json'));print('coût USD',r.get('total_cost_usd'));print(str(r.get('result'))[:1500])" || head -c 1500 /tmp/resultat.json
+          if grep -qiE "credit balance is too low|invalid x-api-key|authentication_error" /tmp/resultat.json /tmp/erreurs.txt; then
+            echo "::error::Refus de l'API (crédit ou clé) : rien n'a été produit."; exit 1
+          fi
       - name: Publier le reste du travail (sans push forcé)
         working-directory: depot
         if: always()
