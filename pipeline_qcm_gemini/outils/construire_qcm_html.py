@@ -37,7 +37,11 @@ def main():
                 if audit.get(it.get("id"), {}).get("verdict") != "validé": continue
                 p = it.get("_plan", {}); c = p.get("cible", {}); m = (it.get("media") or [None])[0]
                 if p.get("support") in ("image", "courbe", "video") and not m: continue
-                if m and m.get("fichier") and os.path.exists(os.path.join(s, m["fichier"])):
+                R = os.path.dirname(D)
+                if m and m.get("fichier_atlas") and os.path.exists(os.path.join(R, m["fichier_atlas"])):
+                    os.makedirs(os.path.join(o.out, "medias"), exist_ok=True); ext = os.path.splitext(m["fichier_atlas"])[1]
+                    shutil.copy(os.path.join(R, m["fichier_atlas"]), os.path.join(o.out, "medias", it["id"] + ext)); m = dict(m, fichier="medias/" + it["id"] + ext)
+                elif m and m.get("fichier") and os.path.exists(os.path.join(s, m["fichier"])):
                     os.makedirs(os.path.join(o.out, "medias"), exist_ok=True); shutil.copy(os.path.join(s, m["fichier"]), os.path.join(o.out, "medias"))
                 lm = it.get("longmenu") or {}
                 pool |= {x for x in [lm.get("reponse")] + (lm.get("synonymes") or []) + (lm.get("pieges") or []) if x}
