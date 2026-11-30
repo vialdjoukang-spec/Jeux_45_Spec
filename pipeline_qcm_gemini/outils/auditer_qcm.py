@@ -9,7 +9,7 @@ import argparse, collections, glob, json, os, re
 MOTS_ABSOLUS = re.compile(r"\b(toujours|jamais|exclusivement|systématiquement|uniquement|aucun cas)\b", re.I)
 FOURRE_TOUT = re.compile(r"toutes les réponses|aucune des réponses|aucune réponse|[A-E] et [A-E] sont", re.I)
 NEGATION_Q = re.compile(r"\b(ne|n')\b[^.]*\b(pas|jamais|aucun|aucune)\b|\bsauf\b|\bexception\b|\bfausse?\b", re.I)
-SUPERLATIF = re.compile(r"plus (fortement|évocateur|évocatrice|probable|appropriée?|adaptée?|indiquée?|urgente?|pertinente?|utile|fréquente?)|prochaine étape|première intention|prioritaire|en premier|meilleure?", re.I)
+SUPERLATIF = re.compile(r"plus (directement|fortement|évocateur|évocatrice|probable|appropriée?|adaptée?|indiquée?|urgente?|pertinente?|utile|fréquente?)|prochaine étape|première intention|prioritaire|en premier|meilleure?", re.I)
 MARQUES = re.compile(r"\b(Dafalgan|Panadol|Voltaren|Ponstan|Irfen|Brufen|Aspirine|Plavix|Xarelto|Eliquis|Lixiana|Marcoumar|Sintrom|Augmentin|Co-Amoxi|Ciproxine|Tamiflu|Concor|Beloc|Zestril|Seroquel|Zyprexa|Temesta|Xanax|Cipralex|Deroxat|Trittico|Lyrica|Tramal|Oxycontin|Novalgin|Pantozol|Nexium|Euthyrox|Glucophage|Januvia|Ozempic|Lasix|Torem|Aldactone)\b")
 
 
