@@ -16,3 +16,6 @@ Règles :
 
 Réponds uniquement par un bloc ```json :
 {"dossiers": [{"id": "IMG-xxx", "lesions": [{"n": 0, "lesion_elementaire": "…", "aspect": "…", "identifier": "…", "syndrome": "…", "diagnostics": ["…"], "sources": ["https://…"], "alerte": ""}]}]}
+
+## Règle 9 — Adresse à l'apprenant
+Tutoie l'apprenant dans « identifier » (« Tu repères… »), jamais « vous » ni « l'étudiant ».
