@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Construit l'application HTML des QCM à partir des seuls items validés par l'audit de Claude (0 token).
+
+Entrées : dossiers de sorties (lot_*.json), AUDIT_QCM.json ({id: {"verdict": "validé"|…}}), CARACTERISTIQUES_75.md,
+pool_diagnostics.json (liste longue du menu long, pour qu'il n'y ait aucun effet d'indice).
+Sortie : DOSSIER/QCM_EFMH.html + DOSSIER/donnees/qcm.js
+Usage : python construire_qcm_html.py SORTIES_DIR [SORTIES_DIR…] --out DOSSIER
+"""
+import argparse, glob, json, os, re, shutil
+
+ICI = os.path.dirname(os.path.abspath(__file__)); D = os.path.dirname(ICI)
+AXES = {"presumptionRedFlags": "présomption et drapeaux rouges", "anamnesis": "anamnèse", "clinicalExam": "examen clinique",
+        "workupGoldStandard": "examens de 1re intention et gold standard", "workupAlternatives": "examens alternatifs", "positiveDiagnosis": "diagnostic positif",
+        "acuteManagement": "prise en charge aiguë", "chronicManagement": "prise en charge chronique", "hospitalizationComplications": "complications",
+        "basicSciences": "sciences fondamentales", "epidemiology": "épidémiologie", "surveillance": "surveillance", "prognosisDischarge": "pronostic et sortie",
+        "followUpNetwork": "suivi et réseau", "definition": "définition"}
+
+
+def caracteristiques():
+    out = {}
+    for l in open(os.path.join(D, "CARACTERISTIQUES_75.md"), encoding="utf-8"):
+        m = re.match(r"^(\d+)\.\s+\*\*(.+?)\*\*\s*:?\s*(.*)$", l.strip())
+        if m: out[int(m.group(1))] = {"t": m.group(2).rstrip(" :").replace("*", ""), "d": m.group(3).replace("*", "")}
+    assert len(out) == 75
+    return out
+
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument("sorties", nargs="+"); a.add_argument("--out", required=True)
+    a.add_argument("--lien-catalogue", default="../01_Cours_SSP_Raisonnement/SSPs_001_à_248/Catalogue_didactique_SSPs_v2.html")
+    o = a.parse_args()
+    audit = json.load(open(os.path.join(D, "AUDIT_QCM.json"), encoding="utf-8"))
+    items, pool = [], set(json.load(open(os.path.join(D, "pool_diagnostics.json"), encoding="utf-8")))
+    for s in o.sorties:
+        for f in sorted(glob.glob(os.path.join(s, "lot_*.json"))):
+            for it in json.load(open(f, encoding="utf-8")).get("items", []):
+                if audit.get(it.get("id"), {}).get("verdict") != "validé": continue
+                p = it.get("_plan", {}); c = p.get("cible", {}); m = (it.get("media") or [None])[0]
+                if p.get("support") in ("image", "courbe", "video") and not m: continue
+                if m and m.get("fichier") and os.path.exists(os.path.join(s, m["fichier"])):
+                    os.makedirs(os.path.join(o.out, "medias"), exist_ok=True); shutil.copy(os.path.join(s, m["fichier"]), os.path.join(o.out, "medias"))
+                lm = it.get("longmenu") or {}
+                pool |= {x for x in [lm.get("reponse")] + (lm.get("synonymes") or []) + (lm.get("pieges") or []) if x}
+                items.append({"id": it["id"], "branche": it["id"][0], "format": it.get("format"), "ssp": (p.get("ssp") or {}).get("code", ""),
+                              "diagnostic": c.get("diagnostic", ""), "axe": c.get("axe", ""), "ref_dx": (c.get("cle", "||").split("|")[1]),
+                              "sequence": p.get("sequence"), "vignette": it.get("vignette", ""), "question": it.get("question", ""),
+                              "options": it.get("options") or [], "reponse": it.get("reponse", ""), "kprime": it.get("kprime") or [],
+                              "longmenu": lm, "media": ({"titre": m["titre"], "url": ("medias/" + os.path.basename(m["fichier"])) if m.get("fichier") else m.get("vignette"), "page": m.get("page"), "licence": m.get("licence"),
+                                                         "auteur": re.sub(r"<[^>]+>", "", m.get("auteur") or "")[:80], "mime": m.get("mime")} if m else None),
+                              "caracteristiques": sorted(set(it.get("caracteristiques_mobilisees") or []) | set(p.get("caracteristiques_focus") or [])),
+                              "explication": it.get("explication", ""), "distracteurs": it.get("distracteurs") or {}, "piege": it.get("piege", ""),
+                              "a_retenir": it.get("a_retenir", ""), "sources": it.get("sources") or []})
+    ordre = {"G": 0, "S": 1, "F": 2, "O": 3}
+    items.sort(key=lambda q: (ordre.get(q["branche"], 9), q["id"]))
+    os.makedirs(os.path.join(o.out, "donnees"), exist_ok=True)
+    data = {"items": items, "caracteristiques": caracteristiques(), "pool_longmenu": sorted(pool, key=str.lower), "axes": AXES, "lien_catalogue": o.lien_catalogue}
+    open(os.path.join(o.out, "donnees", "qcm.js"), "w", encoding="utf-8").write("window.QCM=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    shutil.copy(os.path.join(D, "app", "QCM_EFMH.html"), o.out)
+    from collections import Counter
+    print(f"{len(items)} QCM publiés · {Counter(q['branche'] for q in items)} · {Counter(q['format'] for q in items)} · menu long : {len(pool)} termes → {o.out}")
+
+
+if __name__ == "__main__":
+    main()

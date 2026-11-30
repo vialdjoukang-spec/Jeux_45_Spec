@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM EFMH — entraînement et correction</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#f3f8fc;--carte:#fff;--encre:#1b2430;--doux:#5a6778;--trait:#dbe3ec;--ok:#15803d;--okc:#dcfce7;--ko:#b91c1c;--koc:#fee2e2;--mi:#b45309;--mic:#fef3c7;
+  --G:#0f766e;--S:#1d4ed8;--F:#b45309;--O:#7c3aed;--txt:'Atkinson Hyperlegible',system-ui,sans-serif;--titre:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--txt);font-size:15px;line-height:1.65}
+button{font-family:var(--txt);cursor:pointer}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;background:#ffffffee;backdrop-filter:blur(6px);border-bottom:1px solid var(--trait)}
+header .marque{font-family:var(--titre);font-weight:700;font-size:17px;margin-right:10px;white-space:nowrap}
+.tab{border:1px solid var(--trait);background:#fff;border-radius:8px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.tab.actif{background:#1e293b;color:#fff;border-color:#1e293b}
+header .esp{flex:1}
+.petit{border:1px solid var(--trait);background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px;color:var(--doux);white-space:nowrap}
+.bandeau{background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;font-size:12.5px;padding:5px 16px}
+.page{display:grid;grid-template-columns:250px minmax(0,780px);gap:28px;justify-content:center;padding:24px 20px 60px}
+aside.som{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}
+aside.som h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 6px}
+.filtres{display:flex;flex-wrap:wrap;gap:5px}
+.filtres button{border:1px solid var(--trait);background:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
+.filtres button.actif{color:#fff;border-color:transparent}
+.liste a{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:7px;color:var(--encre);text-decoration:none;cursor:pointer}
+.liste a:hover{background:#e8f0fb}.liste a.cour{background:#1e293b;color:#fff}
+.pt{width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:none}.pt.ok{background:var(--ok)}.pt.mi{background:#f59e0b}.pt.ko{background:var(--ko)}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:22px 26px;margin-bottom:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--doux);margin-bottom:14px}
+.puce{border-radius:999px;padding:1px 9px;font-weight:700;font-size:11.5px;background:#eef2f7;color:#334155}
+.vignette{font-size:15.5px;margin:0 0 16px}
+.question{font-weight:700;font-size:15.5px;margin:0 0 16px}
+figure{margin:0 0 18px}
+figure img,figure video{max-width:100%;border-radius:10px;border:1px solid var(--trait);display:block;margin:0 auto}
+figcaption{font-size:11.5px;color:var(--doux);margin-top:5px;text-align:center}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--trait);border-radius:12px;padding:10px 14px;margin-bottom:9px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#94a3b8}.opt.choisie{border-color:#1e293b;background:#f8fafc}
+.opt b{flex:none;width:22px}
+.opt.juste{border-color:var(--ok);background:var(--okc)}.opt.fausse{border-color:var(--ko);background:var(--koc)}
+.kp{display:grid;grid-template-columns:1fr 58px 58px;gap:8px;align-items:center;border-bottom:1px solid #eef2f6;padding:9px 0}
+.kp:last-child{border-bottom:0}
+.kp button{border:1.5px solid var(--trait);background:#fff;border-radius:9px;padding:5px 0;font-weight:700}
+.kp button.on{background:#1e293b;color:#fff;border-color:#1e293b}
+.kp .ju{outline:3px solid var(--ok)}.kp .fx{outline:3px solid var(--ko)}
+.kentete{display:grid;grid-template-columns:1fr 58px 58px;gap:8px;font-size:12px;color:var(--doux);text-align:center}
+.lm input{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:10px 12px;font-family:var(--txt);font-size:15px}
+.lm .sugg{border:1px solid var(--trait);border-radius:10px;margin-top:6px;max-height:240px;overflow:auto;background:#fff}
+.lm .sugg div{padding:7px 12px;cursor:pointer;border-bottom:1px solid #f1f4f8}.lm .sugg div:hover{background:#eef4ff}
+.lm .choix{margin-top:8px;font-weight:700}
+.actions{display:flex;gap:10px;margin-top:18px;align-items:center}
+.btn{border:0;background:#1e293b;color:#fff;border-radius:10px;padding:9px 18px;font-size:14px}
+.btn.sec{background:#fff;color:var(--encre);border:1px solid var(--trait)}
+.verdict{border-radius:12px;padding:12px 16px;margin-top:16px;font-weight:700}
+.verdict.ok{background:var(--okc);color:var(--ok)}.verdict.ko{background:var(--koc);color:var(--ko)}.verdict.mi{background:var(--mic);color:var(--mi)}
+.corr h3{font-family:var(--titre);font-size:16px;margin:16px 0 6px}
+.corr p{margin:6px 0}
+.corr .dis p{margin:6px 0;padding-left:12px;border-left:3px solid #e2e8f0}
+.retenir{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 14px;margin-top:12px}
+.piege{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin-top:12px}
+.cars{display:flex;flex-wrap:wrap;gap:5px}.cars span{background:#eef2ff;color:#3730a3;border-radius:999px;padding:1px 9px;font-size:12px;cursor:help}
+.src a{color:#1d4ed8;word-break:break-all;font-size:13px}
+.vide{color:var(--doux);text-align:center;padding:40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats div{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--doux)}
+table.prog{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}table.prog td,table.prog th{padding:7px 8px;border-bottom:1px solid #eef2f6;text-align:left}
+@media (max-width:860px){.page{grid-template-columns:1fr;padding:14px 10px}aside.som{position:static;max-height:none}.carte{padding:16px}.stats{grid-template-columns:1fr 1fr}header{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marque">QCM EFMH</div>
+  <button class="tab" data-v="entrainement" onclick="vue('entrainement')">Entraînement</button>
+  <button class="tab" data-v="correction" onclick="vue('correction')">Correction</button>
+  <button class="tab" data-v="progression" onclick="vue('progression')">Progression</button>
+  <span class="esp"></span>
+  <button class="petit" onclick="exporter()" title="Enregistrer mes réponses">⬇</button>
+  <button class="petit" onclick="document.getElementById('fic').click()" title="Recharger mes réponses">⬆</button>
+  <input type="file" id="fic" hidden accept=".json" onchange="importer(this)">
+</header>
+<div class="bandeau" id="bandeau"></div>
+<div class="page"><aside class="som" id="som"></aside><main id="vue"></main></div>
+<script src="donnees/qcm.js"></script>
+<script>
+"use strict";
+const Q = window.QCM.items, G75 = window.QCM.caracteristiques, POOL = window.QCM.pool_longmenu, CAT = window.QCM.lien_catalogue;
+const BR = {G:"Signes généraux", S:"Symptômes", F:"Résultats anormaux", O:"Situations"}, COUL = {G:"var(--G)",S:"var(--S)",F:"var(--F)",O:"var(--O)"};
+const FMT = {A:"Type A", Kprime:"Type K'", LongMenu:"Menu long"}, AXE = window.QCM.axes;
+let REP = {}, V = "entrainement", FB = "G", FF = "", COUR = 0;
+try { REP = JSON.parse(localStorage.getItem("qcm_efmh") || "{}"); } catch (e) {}
+const sauver = () => { try { localStorage.setItem("qcm_efmh", JSON.stringify(REP)); } catch (e) {} };
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+document.getElementById("bandeau").innerHTML = `${Q.length} QCM originaux, audités par Claude (fond et forme), conformes aux 75 caractéristiques et à PROFILES 2023. Les médias viennent de Wikimedia Commons sous licence libre.`;
+function liste(){ return Q.filter(q => q.branche === FB && (!FF || q.format === FF)); }
+function score(q){ const r = REP[q.id]; return r ? r.score : null; }
+function etat(q){ const s = score(q); return s === null ? "" : s === 1 ? "ok" : s > 0 ? "mi" : "ko"; }
+function vue(v){ V = v; document.querySelectorAll(".tab").forEach(b => b.classList.toggle("actif", b.dataset.v === v)); rendre(); }
+function sommaire(){
+  const l = liste();
+  let h = `<h3>Catégorie</h3><div class="filtres">${Object.keys(BR).map(b => { const n = Q.filter(q=>q.branche===b).length;
+    return `<button class="${b===FB?"actif":""}" style="${b===FB?`background:${COUL[b]}`:""}" onclick="FB='${b}';COUR=0;rendre()" ${n?"":"disabled"}>${b} · ${n}</button>`; }).join("")}</div>
+    <h3>Format</h3><div class="filtres"><button class="${!FF?"actif":""}" style="${!FF?"background:#1e293b":""}" onclick="FF='';COUR=0;rendre()">Tous</button>${Object.keys(FMT).map(f => `<button class="${f===FF?"actif":""}" style="${f===FF?"background:#1e293b":""}" onclick="FF='${f}';COUR=0;rendre()">${FMT[f]}</button>`).join("")}</div>
+    <h3>Items (${l.length})</h3><div class="liste">`;
+  l.forEach((q, k) => h += `<a class="${k===COUR&&V==="entrainement"?"cour":""}" onclick="COUR=${k};vue('entrainement')"><span class="pt ${etat(q)}"></span>${String(k+1).padStart(3,"0")} · ${esc(q.ssp)} ${q.sequence?"⛓":""}</a>`);
+  document.getElementById("som").innerHTML = h + "</div>";
+}
+function media(q){
+  if (!q.media) return "";
+  const m = q.media, v = /video|webm|ogg/.test(m.mime || "");
+  return `<figure>${v ? `<video src="${esc(m.url)}" controls preload="metadata"></video>` : `<img src="${esc(m.url)}" alt="Document de la question" loading="lazy">`}
+    <figcaption>${esc(m.titre.replace(/^File:/,""))} · ${esc(m.auteur)} · <a href="${esc(m.page)}" target="_blank" rel="noopener">${esc(m.licence)}</a></figcaption></figure>`;
+}
+function verrouille(q){ // séquence : l'item n'est ouvert qu'après la réponse à l'item précédent du même groupe
+  if (!q.sequence) return false;
+  const prec = Q.find(x => x.sequence && x.sequence.groupe === q.sequence.groupe && x.sequence.rang === q.sequence.rang - 1);
+  return prec && !REP[prec.id];
+}
+function entrainement(){
+  const l = liste(); if (!l.length) return `<div class="vide">Aucun QCM dans cette catégorie pour l'instant.</div>`;
+  COUR = Math.min(COUR, l.length - 1); const q = l[COUR], r = REP[q.id];
+  if (verrouille(q)) return `<div class="carte"><p>Cet item appartient à une séquence évolutive : tu réponds d'abord à l'item précédent, comme à l'examen.</p><button class="btn" onclick="COUR--;rendre()">← Item précédent</button></div>`;
+  let h = `<div class="carte"><div class="meta"><span class="puce" style="background:${COUL[q.branche]};color:#fff">${q.branche}</span><span>${String(COUR+1).padStart(3,"0")} / ${l.length}</span><span class="puce">${FMT[q.format]}</span>${q.sequence?`<span class="puce">Séquence · ${q.sequence.rang}</span>`:""}</div>
+    <p class="vignette">${esc(q.vignette)}</p>${media(q)}<p class="question">${esc(q.question)}</p><div id="zone">`;
+  if (q.format === "A") h += q.options.map(o => `<div class="opt ${r ? (o.lettre===q.reponse?"juste":(r.choix===o.lettre?"fausse":"")) : ""}" data-l="${o.lettre}" onclick="choisirA(this)"><b>${o.lettre}</b><span>${esc(o.texte)}</span></div>`).join("");
+  if (q.format === "Kprime") h += `<div class="kentete"><span></span><span>Vrai</span><span>Faux</span></div>` + q.kprime.map((k,i) => { const c = r ? r.choix[i] : null;
+    const cl = v => r ? ((v === k.vrai) ? "ju" : (c === v ? "fx" : "")) : ""; return `<div class="kp"><span>${esc(k.affirmation)}</span><button data-i="${i}" data-v="1" class="${c===true?"on":""} ${cl(true)}" onclick="choisirK(this)">+</button><button data-i="${i}" data-v="0" class="${c===false?"on":""} ${cl(false)}" onclick="choisirK(this)">−</button></div>`; }).join("");
+  if (q.format === "LongMenu") h += `<div class="lm"><input id="lmq" placeholder="Tape au moins 3 lettres…" autocomplete="off" ${r?"disabled":""} oninput="filtrer(this.value)"><div class="sugg" id="sugg" style="display:none"></div><div class="choix" id="lmc">${r?"Ta réponse : "+esc(r.choix):""}</div></div>`;
+  h += `</div><div class="actions">${r ? "" : `<button class="btn" onclick="valider()">Valider</button>`}<button class="btn sec" onclick="COUR=Math.max(0,COUR-1);rendre()">←</button><button class="btn sec" onclick="COUR=Math.min(${l.length-1},COUR+1);rendre()">→</button>${r?`<button class="btn sec" onclick="delete REP['${q.id}'];sauver();rendre()">Recommencer</button>`:""}</div>`;
+  if (r) h += `<div class="verdict ${r.score===1?"ok":r.score>0?"mi":"ko"}">${r.score===1?"Juste : 1 point.":r.score>0?"Partiellement juste : ½ point (règle IML du K').":"Faux : 0 point."}</div>` + correction(q);
+  return h + "</div>";
+}
+let BROUILLON = {};
+function choisirA(el){ const q = liste()[COUR]; if (REP[q.id]) return; document.querySelectorAll(".opt").forEach(o => o.classList.remove("choisie")); el.classList.add("choisie"); BROUILLON = {choix: el.dataset.l}; }
+function choisirK(el){ const q = liste()[COUR]; if (REP[q.id]) return; const i = +el.dataset.i; BROUILLON.choix = BROUILLON.choix || [null,null,null,null];
+  BROUILLON.choix[i] = el.dataset.v === "1"; el.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === el)); }
+function filtrer(t){ const s = document.getElementById("sugg"), n = norm(t); if (n.length < 3) { s.style.display = "none"; return; }
+  const out = POOL.filter(p => norm(p).includes(n)).slice(0, 30); s.innerHTML = out.map(p => `<div onclick="prendre(this)">${esc(p)}</div>`).join("") || "<div>Aucun terme</div>"; s.style.display = "block"; }
+function prendre(el){ BROUILLON = {choix: el.textContent}; document.getElementById("lmc").textContent = "Ta réponse : " + el.textContent; document.getElementById("sugg").style.display = "none"; }
+function valider(){
+  const q = liste()[COUR], b = BROUILLON; let sc = 0;
+  if (q.format === "A") { if (!b.choix) return alerteDouce("Choisis une option."); sc = b.choix === q.reponse ? 1 : 0; }
+  if (q.format === "Kprime") { if (!b.choix || b.choix.includes(null)) return alerteDouce("Réponds aux 4 affirmations."); const j = q.kprime.filter((k,i) => k.vrai === b.choix[i]).length; sc = j === 4 ? 1 : j === 3 ? .5 : 0; }
+  if (q.format === "LongMenu") { if (!b.choix) return alerteDouce("Choisis un terme dans la liste."); const ok = [q.longmenu.reponse, ...(q.longmenu.synonymes||[])].map(norm); sc = ok.includes(norm(b.choix)) ? 1 : 0; }
+  REP[q.id] = {choix: b.choix, score: sc, date: new Date().toISOString()}; BROUILLON = {}; sauver(); rendre();
+}
+function alerteDouce(t){ const z = document.querySelector(".actions"); if (z && !z.querySelector(".nb")) z.insertAdjacentHTML("beforeend", `<span class="nb" style="color:var(--ko);font-size:13px">${t}</span>`); }
+function correction(q){
+  const bonne = q.format === "A" ? q.options.find(o => o.lettre === q.reponse) : null;
+  let h = `<div class="corr"><h3>Correction</h3>`;
+  if (q.format === "A") h += `<p><b>Bonne réponse : ${q.reponse}.</b> ${esc(bonne ? bonne.texte : "")}</p>`;
+  if (q.format === "Kprime") h += `<p><b>Clé :</b> ${q.kprime.map((k,i) => `${i+1} ${k.vrai?"+":"−"}`).join(" · ")}</p>`;
+  if (q.format === "LongMenu") h += `<p><b>Réponse attendue :</b> ${esc(q.longmenu.reponse)}${q.longmenu.synonymes && q.longmenu.synonymes.length ? ` <span style="color:var(--doux)">(acceptés : ${esc(q.longmenu.synonymes.join(", "))})</span>` : ""}</p>`;
+  h += `<p>${esc(q.explication)}</p>`;
+  if (q.distracteurs && Object.keys(q.distracteurs).length) h += `<h3>Pourquoi les autres options sont moins bonnes</h3><div class="dis">${Object.entries(q.distracteurs).map(([l,t]) => `<p><b>${esc(l)}.</b> ${esc(t)}</p>`).join("")}</div>`;
+  if (q.piege) h += `<div class="piege"><b>Piège :</b> ${esc(q.piege)}</div>`;
+  if (q.a_retenir) h += `<div class="retenir"><b>À retenir :</b> ${esc(q.a_retenir)}</div>`;
+  h += `<h3>Ce que l'item teste</h3><p>SSP <b>${esc(q.ssp)}</b> · ${esc(q.diagnostic)} · ${esc(AXE[q.axe] || q.axe)} · <a href="${CAT}#${esc(q.ssp)}/${esc(q.ref_dx)}" target="_blank">ouvrir dans le catalogue</a></p>
+    <div class="cars">${(q.caracteristiques||[]).map(n => `<span title="${esc((G75[n]||{}).t||"")}">${n}</span>`).join("")}</div>
+    <h3>Sources</h3><div class="src">${(q.sources||[]).map(s => `<div><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a></div>`).join("")}</div></div>`;
+  return h;
+}
+function correctionListe(){
+  const l = liste().filter(q => REP[q.id]); if (!l.length) return `<div class="vide">Tu n'as encore répondu à aucun item de cette catégorie : la correction apparaît ici après chaque réponse.</div>`;
+  return l.map(q => `<div class="carte"><div class="meta"><span class="pt ${etat(q)}"></span><span class="puce">${FMT[q.format]}</span><span>${esc(q.ssp)} · ${esc(q.diagnostic)}</span></div><p class="question">${esc(q.question)}</p>${correction(q)}</div>`).join("");
+}
+function progression(){
+  const fait = Q.filter(q => REP[q.id]), pts = fait.reduce((a,q) => a + REP[q.id].score, 0);
+  let h = `<div class="stats"><div><b>${fait.length}</b><span>items faits sur ${Q.length}</span></div><div><b>${fait.length?Math.round(pts/fait.length*100):0} %</b><span>score moyen</span></div>
+    <div><b>${fait.filter(q=>REP[q.id].score===1).length}</b><span>justes</span></div><div><b>${fait.filter(q=>REP[q.id].score===0).length}</b><span>faux, à revoir</span></div></div>
+    <table class="prog"><tr><th>Catégorie</th><th>Faits</th><th>Score</th></tr>`;
+  for (const b of Object.keys(BR)) { const x = Q.filter(q => q.branche === b), f = x.filter(q => REP[q.id]);
+    h += `<tr><td>${b} · ${BR[b]}</td><td>${f.length} / ${x.length}</td><td>${f.length ? Math.round(f.reduce((a,q)=>a+REP[q.id].score,0)/f.length*100) + " %" : "—"}</td></tr>`; }
+  return h + "</table>";
+}
+function rendre(){ sommaire(); document.getElementById("vue").innerHTML = V === "entrainement" ? entrainement() : V === "correction" ? correctionListe() : progression(); }
+function exporter(){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(REP,null,1)],{type:"application/json"})); a.download = "reponses_QCM_EFMH_" + new Date().toISOString().slice(0,10) + ".json"; a.click(); }
+function importer(i){ const f = i.files[0]; if (f) f.text().then(t => { REP = JSON.parse(t); sauver(); rendre(); }); }
+vue("entrainement");
+</script>
+</body>
+</html>

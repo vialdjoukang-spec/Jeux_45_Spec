@@ -69,6 +69,19 @@ def main():
         ligne = {"date": datetime.datetime.now().isoformat(timespec="seconds"), "vague": o.vague, "lot": os.path.basename(f), "items": len(lot["items"]),
                  "recherches_web": nrech, "cout_usd": round(cout, 4), "duree_s": round(time.time() - t0), "statut": statut}
         open(os.path.join(sortie, "_couts.jsonl"), "a").write(json.dumps(ligne, ensure_ascii=False) + "\n"); print(json.dumps(ligne, ensure_ascii=False), flush=True)
+    # Copie locale de chaque média retenu (la page doit marcher hors ligne) : sorties/<vague>/medias/<id>.<ext>
+    for f in sorted(glob.glob(os.path.join(sortie, "lot_*.json"))):
+        doc = json.load(open(f, encoding="utf-8")); change = False
+        for it in doc.get("items", []):
+            for m in it.get("media") or []:
+                if m.get("fichier") or not m.get("vignette"): continue
+                ext = ".webm" if "video" in (m.get("mime") or "") else ".jpg" if "jpeg" in (m.get("mime") or "") else ".png"
+                rel = os.path.join("medias", it["id"] + ext)
+                try:
+                    vc.telecharger(m["vignette"], os.path.join(sortie, rel)); m["fichier"] = rel; change = True
+                except Exception as ex:
+                    print("média non téléchargé", it["id"], ex, flush=True)
+        if change: json.dump(doc, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Total {o.vague} : {round(total, 3)} $")
 
 
