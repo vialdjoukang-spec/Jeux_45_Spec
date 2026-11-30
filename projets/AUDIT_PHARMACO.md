@@ -28,3 +28,6 @@ Index : export officiel Refdata du 08.10.2026 (dépôt organigramme-examen-feder
 
 Prioritaires (« à vérifier » ou pathologie avec alerte) : 932, dont 221 « doses à relire » et 33 introuvables.
 Limite : une dose « retrouvée » n'est qu'un indice (même nombre présent dans la fiche) ; une dose « à relire » peut venir d'une autre indication ou d'une autre unité. Relecture médicale à faire en commençant par les 221 prioritaires.
+
+
+Mise à jour du 30.11.2026 (11:30) : index réaligné sur l'export Refdata du jour (téléchargé par Claude avec l'accord de Vial) : 50 fiches retirées, 57 nouvelles, 4 653 fiches au total. Résultats ci-dessous recalculés dans projets/AUDIT_AIPS.json.

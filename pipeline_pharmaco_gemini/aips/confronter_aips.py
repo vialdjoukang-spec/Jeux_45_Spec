@@ -44,7 +44,7 @@ for fn in sorted(glob.glob(os.path.join(S, "*", "*.json"))):
                             "a_verifier": "vérifier" in txt.lower(), "alerte_pathologie": bool(p.get("alerte")),
                             "verdict": verdict, "doses_absentes_aips": manquantes[:6],
                             "fiches_aips": [{"produit": f["produit"], "url": f["url"], "date": f["date"]} for f in hits[:3]]})
-json.dump({"date_index": "AIPS export Refdata 2026-10-08", "stats": stats, "molecules": res}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump({"date_index": "AIPS export Refdata 2026-11-30 (index 08.10 + delta)", "stats": stats, "molecules": res}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(res), dict(stats))
 p = [x for x in res if x["a_verifier"] or x["alerte_pathologie"]]
 print("prioritaires", len(p), dict(collections.Counter(x["verdict"] for x in p)))
