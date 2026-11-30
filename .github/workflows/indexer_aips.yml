@@ -1,0 +1,29 @@
+name: indexer_aips
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger l'export AIPS officiel (Refdata) depuis le dépôt organigramme
+        run: |
+          mkdir -p /tmp/aips && cd /tmp/aips
+          curl -sSfL -o aips.zip "https://raw.githubusercontent.com/vialdjoukang-spec/organigramme-examen-federal/HEAD/Claude/_harnais/donnees/AipsDownload_20261008.zip"
+          unzip -o -q aips.zip
+      - name: Indexer les informations professionnelles FR
+        run: |
+          python3 pipeline_pharmaco_gemini/aips/indexer_aips.py /tmp/aips/AipsDownload_20261008.xml /tmp/aips/index_aips.jsonl
+          gzip -9 -k /tmp/aips/index_aips.jsonl
+      - name: Déposer l'index sur la branche de données
+        if: always()
+        run: |
+          git config user.name "aips-bot"; git config user.email "aips-bot@users.noreply.github.com"
+          git fetch origin pipeline/pharmaco-gemini || true
+          git worktree add /tmp/wt origin/pipeline/pharmaco-gemini 2>/dev/null || git worktree add -b pipeline/pharmaco-gemini /tmp/wt
+          mkdir -p /tmp/wt/aips && cp /tmp/aips/index_aips.jsonl.gz /tmp/wt/aips/ 2>/dev/null || true
+          cd /tmp/wt && git add aips && git commit -m "Index AIPS FR (export Refdata 2026-10-08)" || exit 0
+          git push origin HEAD:pipeline/pharmaco-gemini
