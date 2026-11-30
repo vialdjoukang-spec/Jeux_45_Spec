@@ -63,6 +63,10 @@ def main():
     items.sort(key=lambda q: (ordre.get(q["branche"], 9), q["id"]))
     os.makedirs(os.path.join(o.out, "donnees"), exist_ok=True)
     data = {"items": items, "caracteristiques": caracteristiques(), "pool_longmenu": sorted(pool, key=str.lower), "axes": AXES}
+    # dédoublonnage : un id présent dans un dossier plus tardif remplace la version antérieure
+    vus = {}
+    for x in items: vus[x["id"]] = x
+    items[:] = list(vus.values())
     js = "window.QCM=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     assert not re.search(r"\bSSPs?\b", js), "fuite de la nomenclature SSP dans qcm.js"
     open(os.path.join(o.out, "donnees", "qcm.js"), "w", encoding="utf-8").write(js)
