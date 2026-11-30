@@ -19,7 +19,7 @@ def verifier(it):
     plan = it.get("_plan", {})
     if plan.get("format") and f != plan.get("format"): d.append((40, f"format {f} au lieu de {plan.get('format')}"))
     if not re.match(r"^(Un|Une|Le|La|L')?\s*(homme|femme|garçon|fille|nourrisson|patient|patiente|enfant|adolescent|adolescente|nouveau-né)?.{0,40}\d+\s*(ans|mois|semaines|jours)", v, re.I): d.append((2, "la vignette n'ouvre pas par l'âge et le sexe"))
-    if not re.search(r"cabinet|urgences|service|EMS|hôpital|policlinique|maternité|garde|domicile|consultation|pédiatre|médecin de famille|soins intensifs|centre", v, re.I): d.append((9, "lieu de soins absent"))
+    if not re.search(r"cabinet|urgences|déchocage|service|EMS|hôpital|policlinique|maternité|garde|domicile|consultation|pédiatre|médecin de famille|soins intensifs|centre", v, re.I): d.append((9, "lieu de soins absent"))
     if "?" in v + q or "!" in v + q: d.append((4, "point d'interrogation ou d'exclamation"))
     if re.search(r"\*\*|__|<b>|<strong>", v): d.append((7, "mise en relief typographique"))
     if f != "Kprime" and NEGATION_Q.search(q): d.append((22, "question négative"))
