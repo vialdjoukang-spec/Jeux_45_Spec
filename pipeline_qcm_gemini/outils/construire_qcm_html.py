@@ -16,11 +16,17 @@ AXES = {"presumptionRedFlags": "présomption et drapeaux rouges", "anamnesis": "
         "followUpNetwork": "suivi et réseau", "definition": "définition"}
 
 
+def sans_ssp(x):
+    """Le produit final ne nomme jamais la nomenclature SSP (consigne de Vial)."""
+    x = re.sub(r"\s*\((?:SSP|SSPs)\)", "", x)
+    return re.sub(r"\bSSPs?\b", "situation de départ", x)
+
+
 def caracteristiques():
     out = {}
     for l in open(os.path.join(D, "CARACTERISTIQUES_75.md"), encoding="utf-8"):
         m = re.match(r"^(\d+)\.\s+\*\*(.+?)\*\*\s*:?\s*(.*)$", l.strip())
-        if m: out[int(m.group(1))] = {"t": m.group(2).rstrip(" :").replace("*", ""), "d": m.group(3).replace("*", "")}
+        if m: out[int(m.group(1))] = {"t": sans_ssp(m.group(2).rstrip(" :").replace("*", "")), "d": sans_ssp(m.group(3).replace("*", ""))}
     assert len(out) == 75
     return out
 
@@ -57,7 +63,9 @@ def main():
     items.sort(key=lambda q: (ordre.get(q["branche"], 9), q["id"]))
     os.makedirs(os.path.join(o.out, "donnees"), exist_ok=True)
     data = {"items": items, "caracteristiques": caracteristiques(), "pool_longmenu": sorted(pool, key=str.lower), "axes": AXES}
-    open(os.path.join(o.out, "donnees", "qcm.js"), "w", encoding="utf-8").write("window.QCM=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    js = "window.QCM=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    assert not re.search(r"\bSSPs?\b", js), "fuite de la nomenclature SSP dans qcm.js"
+    open(os.path.join(o.out, "donnees", "qcm.js"), "w", encoding="utf-8").write(js)
     shutil.copy(os.path.join(D, "app", "QCM_EFMH.html"), o.out)
     from collections import Counter
     print(f"{len(items)} QCM publiés · {Counter(q['branche'] for q in items)} · {Counter(q['format'] for q in items)} · menu long : {len(pool)} termes → {o.out}")
