@@ -76,7 +76,7 @@ def main():
             if alertes or vides:
                 audit[dos["id"]] = {"verdict": "à revoir", "raison": ("Alerte Gemini : " + alertes[0][:300]) if alertes else f"Champs vides : {sorted(set(vides))}", "date": o.date}; n_rev += 1
             else:
-                audit[dos["id"]] = {"verdict": "validé", "raison": "Audit mécanique : champs complets, sources réelles sur Europe PMC ; pertinence des titres contrôlée par Claude.", "date": o.date}; n_val += 1
+                audit[dos["id"]] = {"verdict": "validé" if any(t != "non vérifiable" for t in titres) else "à revoir", "raison": "Audit mécanique : champs complets, sources réelles sur Europe PMC ; pertinence des titres contrôlée par Claude.", "date": o.date}; n_val += 1
             print(dos["id"], dx.get(dos["id"], "")[:40], "::", " || ".join(sorted(set(titres))))
         json.dump(doc, open(f, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(audit, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
