@@ -1,0 +1,73 @@
+name: Pipeline QCM Gemini (vagues G, S, F, O)
+
+on:
+  workflow_dispatch:
+    inputs:
+      vague:
+        description: "Vague planifiée à rédiger (ex. G_v01)"
+        required: true
+        default: "G_v01"
+      max_usd:
+        description: "Plafond de dépense de la passe, en dollars"
+        required: true
+        default: "3"
+      max_lots:
+        description: "Lots rédigés au plus dans cette passe (5 items par lot)"
+        required: true
+        default: "999"
+      effort:
+        description: "Niveau de réflexion de Gemini (low, medium, high)"
+        required: true
+        default: "medium"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-qcm-gemini
+  cancel-in-progress: false
+
+jobs:
+  rediger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Gemini (0 token)
+        uses: actions/cache@v4
+        with:
+          path: pipeline_qcm_gemini/.cache_gemini
+          key: qcm-${{ inputs.vague }}-${{ github.run_id }}
+          restore-keys: qcm-${{ inputs.vague }}-
+      - name: Sorties déjà produites, reprises de la branche (données seulement)
+        run: |
+          git config user.name "pipeline-qcm[bot]"
+          git config user.email "pipeline-qcm@users.noreply.github.com"
+          if git fetch -q origin pipeline/qcm-gemini; then git checkout FETCH_HEAD -- pipeline_qcm_gemini/sorties 2>/dev/null || true; git reset -q; fi
+      - name: Rédaction Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >
+          python pipeline_qcm_gemini/outils/produire_qcm.py --vague "${{ inputs.vague }}"
+          --max-usd "${{ inputs.max_usd }}" --max-lots "${{ inputs.max_lots }}" --effort "${{ inputs.effort }}"
+      - name: Dépôt sur la branche (données seulement, même en cas d'échec)
+        if: always()
+        run: |
+          rm -rf /tmp/b
+          if git fetch -q origin pipeline/qcm-gemini; then git worktree add -q /tmp/b FETCH_HEAD; else git worktree add -q --orphan -b tmp-qcm /tmp/b 2>/dev/null || git worktree add -q /tmp/b HEAD; fi
+          mkdir -p /tmp/b/pipeline_qcm_gemini/sorties
+          cp -r pipeline_qcm_gemini/sorties/. /tmp/b/pipeline_qcm_gemini/sorties/ 2>/dev/null || true
+          cd /tmp/b
+          git add pipeline_qcm_gemini/sorties
+          git diff --cached --quiet && exit 0
+          git commit -q -m "QCM : passe ${{ inputs.vague }}"
+          for i in 1 2 3 4 5 6; do git push -q origin HEAD:refs/heads/pipeline/qcm-gemini && exit 0; sleep $((RANDOM % 20 + 5)); git pull -q --rebase origin pipeline/qcm-gemini; done
+          exit 1
