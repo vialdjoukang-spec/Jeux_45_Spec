@@ -62,9 +62,20 @@ def main():
     if not restant:
         raise SystemExit(f"Branche {o.branche} : toutes les notions de tous les diagnostics sont couvertes.")
     # 2. Répartition des N items entre SSP : au moins 1 chacune, puis au prorata des cibles restantes
-    actives = [c for c in ssps if reservoir[c["code"]]]; quota = {c["code"]: 1 for c in actives}
+    deja = {}
+    for cle in reg["couvert"]: deja[cle.split("|")[0]] = deja.get(cle.split("|")[0], 0) + 1
+    actives = [c for c in ssps if reservoir[c["code"]]]
+    # Branche plus large que la vague (S : 113 SSP) : les SSP les moins couvertes passent d'abord, les autres à la vague suivante
+    actives = sorted(actives, key=lambda c: (deja.get(c["code"], 0), -len(reservoir[c["code"]])))[:max(1, o.n - 4)]
+    quota = {c["code"]: 1 for c in actives}
     for _ in range(max(0, o.n - len(actives))):
         k = max(actives, key=lambda c: len(reservoir[c["code"]]) / (quota[c["code"]] + 1)); quota[k["code"]] += 1
+    # Deux SSP reçoivent au moins 3 items, pour porter les séquences évolutives (caractéristique 13)
+    for c in sorted(actives, key=lambda c: -len(reservoir[c["code"]]))[:2]:
+        while quota[c["code"]] < 3 and len(reservoir[c["code"]]) >= 3:
+            donneur = max((x for x in actives if x is not c and quota[x["code"]] > 1), key=lambda x: quota[x["code"]], default=None)
+            if not donneur: break
+            quota[donneur["code"]] -= 1; quota[c["code"]] += 1
     cibles = []
     for c in actives:
         for t in reservoir[c["code"]][:quota[c["code"]]]:
