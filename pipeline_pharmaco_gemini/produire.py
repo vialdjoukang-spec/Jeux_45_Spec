@@ -37,7 +37,10 @@ def main():
         if os.path.exists(cg):
             rep = json.load(open(cg)); rep["usageMetadata"] = {}
         else:
-            rep = appeler(o.modele, cle, systeme, texte, o.effort)
+            try:
+                rep = appeler(o.modele, cle, systeme, texte, o.effort)
+            except SystemExit as ex:
+                print(f"Organe {org['organe_id']} sauté : {ex}", flush=True); continue
             if (rep.get("candidates") or [{}])[0].get("content"):
                 os.makedirs(os.path.dirname(cg), exist_ok=True); json.dump(rep, open(cg, "w"))
         u = rep.get("usageMetadata", {}); tin = u.get("promptTokenCount", 0); tout = u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)

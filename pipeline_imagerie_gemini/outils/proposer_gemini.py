@@ -11,7 +11,7 @@ Rien ne touche au jeu : Claude ouvre chaque image, valide ou rejette dans AUDIT_
 il écrit l'atlas (manifest IMG-xxx) et atlas_liens sur main.
 La clé vient UNIQUEMENT de la variable d'environnement GEMINI_API_KEY (secret GitHub).
 """
-import argparse, datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, datetime, http.client, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
@@ -29,19 +29,23 @@ def appeler(modele, cle, systeme, texte, effort):
              "tools": [{"google_search": {}}],
              "generationConfig": {"temperature": 0.2, "thinkingConfig": {"thinkingLevel": effort}}}
     req = urllib.request.Request(url, data=json.dumps(corps).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": cle})
-    for essai in range(3):
+    # 429 « spend-based rate limit » : on attend de plus en plus longtemps (1, 2, 4, 8, 8 min) au lieu d'abandonner.
+    attentes = [60, 120, 240, 480, 480]
+    for essai in range(len(attentes) + 1):
         try:
             with urllib.request.urlopen(req, timeout=1800) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             detail = e.read().decode()[:600]
-            print(f"HTTP {e.code} : {detail}", flush=True)
-            if e.code in (429, 500, 503, 504) and essai < 2:
-                time.sleep(30 * (essai + 1)); continue
+            print(f"HTTP {e.code} : {detail[:200]}", flush=True)
+            if e.code in (429, 500, 503, 504) and essai < len(attentes):
+                time.sleep(attentes[essai]); continue
             raise SystemExit(f"API Gemini : HTTP {e.code} — {detail}")
-        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
-            print(f"Pas de réponse ({e}) ; essai {essai + 1}/3", flush=True)
-    raise SystemExit("API Gemini : aucune réponse après 3 essais")
+        except (TimeoutError, urllib.error.URLError, ConnectionError, http.client.IncompleteRead, json.JSONDecodeError) as e:
+            print(f"Réponse interrompue ({type(e).__name__}) ; essai {essai + 1}", flush=True)
+            if essai < len(attentes):
+                time.sleep(30); continue
+    raise SystemExit("API Gemini : aucune réponse complète après plusieurs essais")
 
 
 def extraire(rep):
