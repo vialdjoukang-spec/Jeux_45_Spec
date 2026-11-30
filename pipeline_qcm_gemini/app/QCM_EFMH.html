@@ -84,7 +84,7 @@ table.prog{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
 <script src="donnees/qcm.js"></script>
 <script>
 "use strict";
-const Q = window.QCM.items, G75 = window.QCM.caracteristiques, POOL = window.QCM.pool_longmenu, CAT = window.QCM.lien_catalogue;
+const Q = window.QCM.items, G75 = window.QCM.caracteristiques, POOL = window.QCM.pool_longmenu;
 const BR = {G:"Signes généraux", S:"Symptômes", F:"Résultats anormaux", O:"Situations"}, COUL = {G:"var(--G)",S:"var(--S)",F:"var(--F)",O:"var(--O)"};
 const FMT = {A:"Type A", Kprime:"Type K'", LongMenu:"Menu long"}, AXE = window.QCM.axes;
 let REP = {}, V = "entrainement", FB = "G", FF = "", COUR = 0;
@@ -103,7 +103,7 @@ function sommaire(){
     return `<button class="${b===FB?"actif":""}" style="${b===FB?`background:${COUL[b]}`:""}" onclick="FB='${b}';COUR=0;rendre()" ${n?"":"disabled"}>${b} · ${n}</button>`; }).join("")}</div>
     <h3>Format</h3><div class="filtres"><button class="${!FF?"actif":""}" style="${!FF?"background:#1e293b":""}" onclick="FF='';COUR=0;rendre()">Tous</button>${Object.keys(FMT).map(f => `<button class="${f===FF?"actif":""}" style="${f===FF?"background:#1e293b":""}" onclick="FF='${f}';COUR=0;rendre()">${FMT[f]}</button>`).join("")}</div>
     <h3>Items (${l.length})</h3><div class="liste">`;
-  l.forEach((q, k) => h += `<a class="${k===COUR&&V==="entrainement"?"cour":""}" onclick="COUR=${k};vue('entrainement')"><span class="pt ${etat(q)}"></span>${String(k+1).padStart(3,"0")} · ${esc(q.ssp)} ${q.sequence?"⛓":""}</a>`);
+  l.forEach((q, k) => h += `<a class="${k===COUR&&V==="entrainement"?"cour":""}" onclick="COUR=${k};vue('entrainement')"><span class="pt ${etat(q)}"></span>Question ${String(k+1).padStart(3,"0")} <span style="margin-left:auto;font-size:11px;opacity:.7">${FMT[q.format]}${q.sequence?" ⛓":""}</span></a>`);
   document.getElementById("som").innerHTML = h + "</div>";
 }
 function media(q){
@@ -156,14 +156,14 @@ function correction(q){
   if (q.distracteurs && Object.keys(q.distracteurs).length) h += `<h3>Pourquoi les autres options sont moins bonnes</h3><div class="dis">${Object.entries(q.distracteurs).map(([l,t]) => `<p><b>${esc(l)}.</b> ${esc(t)}</p>`).join("")}</div>`;
   if (q.piege) h += `<div class="piege"><b>Piège :</b> ${esc(q.piege)}</div>`;
   if (q.a_retenir) h += `<div class="retenir"><b>À retenir :</b> ${esc(q.a_retenir)}</div>`;
-  h += `<h3>Ce que l'item teste</h3><p>SSP <b>${esc(q.ssp)}</b> · ${esc(q.diagnostic)} · ${esc(AXE[q.axe] || q.axe)} · <a href="${CAT}#${esc(q.ssp)}/${esc(q.ref_dx)}" target="_blank">ouvrir dans le catalogue</a></p>
+  h += `<h3>Ce que l'item teste</h3><p>Notion : ${esc(AXE[q.axe] || q.axe)}</p>
     <div class="cars">${(q.caracteristiques||[]).map(n => `<span title="${esc((G75[n]||{}).t||"")}">${n}</span>`).join("")}</div>
     <h3>Sources</h3><div class="src">${(q.sources||[]).map(s => `<div><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a></div>`).join("")}</div></div>`;
   return h;
 }
 function correctionListe(){
   const l = liste().filter(q => REP[q.id]); if (!l.length) return `<div class="vide">Tu n'as encore répondu à aucun item de cette catégorie : la correction apparaît ici après chaque réponse.</div>`;
-  return l.map(q => `<div class="carte"><div class="meta"><span class="pt ${etat(q)}"></span><span class="puce">${FMT[q.format]}</span><span>${esc(q.ssp)} · ${esc(q.diagnostic)}</span></div><p class="question">${esc(q.question)}</p>${correction(q)}</div>`).join("");
+  return l.map(q => `<div class="carte"><div class="meta"><span class="pt ${etat(q)}"></span><span class="puce">${FMT[q.format]}</span><span>Question ${String(liste().indexOf(q)+1).padStart(3,"0")}</span></div><p class="question">${esc(q.question)}</p>${correction(q)}</div>`).join("");
 }
 function progression(){
   const fait = Q.filter(q => REP[q.id]), pts = fait.reduce((a,q) => a + REP[q.id].score, 0);

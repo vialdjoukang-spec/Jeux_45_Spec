@@ -41,8 +41,7 @@ def main():
                     os.makedirs(os.path.join(o.out, "medias"), exist_ok=True); shutil.copy(os.path.join(s, m["fichier"]), os.path.join(o.out, "medias"))
                 lm = it.get("longmenu") or {}
                 pool |= {x for x in [lm.get("reponse")] + (lm.get("synonymes") or []) + (lm.get("pieges") or []) if x}
-                items.append({"id": it["id"], "branche": it["id"][0], "format": it.get("format"), "ssp": (p.get("ssp") or {}).get("code", ""),
-                              "diagnostic": c.get("diagnostic", ""), "axe": c.get("axe", ""), "ref_dx": (c.get("cle", "||").split("|")[1]),
+                items.append({"id": it["id"], "branche": it["id"][0], "format": it.get("format"), "axe": c.get("axe", ""),
                               "sequence": p.get("sequence"), "vignette": it.get("vignette", ""), "question": it.get("question", ""),
                               "options": it.get("options") or [], "reponse": it.get("reponse", ""), "kprime": it.get("kprime") or [],
                               "longmenu": lm, "media": ({"titre": m["titre"], "url": ("medias/" + os.path.basename(m["fichier"])) if m.get("fichier") else m.get("vignette"), "page": m.get("page"), "licence": m.get("licence"),
@@ -53,7 +52,7 @@ def main():
     ordre = {"G": 0, "S": 1, "F": 2, "O": 3}
     items.sort(key=lambda q: (ordre.get(q["branche"], 9), q["id"]))
     os.makedirs(os.path.join(o.out, "donnees"), exist_ok=True)
-    data = {"items": items, "caracteristiques": caracteristiques(), "pool_longmenu": sorted(pool, key=str.lower), "axes": AXES, "lien_catalogue": o.lien_catalogue}
+    data = {"items": items, "caracteristiques": caracteristiques(), "pool_longmenu": sorted(pool, key=str.lower), "axes": AXES}
     open(os.path.join(o.out, "donnees", "qcm.js"), "w", encoding="utf-8").write("window.QCM=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
     shutil.copy(os.path.join(D, "app", "QCM_EFMH.html"), o.out)
     from collections import Counter

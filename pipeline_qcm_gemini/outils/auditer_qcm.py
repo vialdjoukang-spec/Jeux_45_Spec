@@ -9,7 +9,7 @@ import argparse, collections, glob, json, os, re
 MOTS_ABSOLUS = re.compile(r"\b(toujours|jamais|exclusivement|systématiquement|uniquement|aucun cas)\b", re.I)
 FOURRE_TOUT = re.compile(r"toutes les réponses|aucune des réponses|aucune réponse|[A-E] et [A-E] sont", re.I)
 NEGATION_Q = re.compile(r"\b(ne|n')\b[^.]*\b(pas|jamais|aucun|aucune)\b|\bsauf\b|\bexception\b|\bfausse?\b", re.I)
-SUPERLATIF = re.compile(r"plus (probable|appropriée?|adaptée?|indiquée?|urgente?|pertinente?|utile|fréquente?)|prochaine étape|première intention|prioritaire|en premier|meilleure?", re.I)
+SUPERLATIF = re.compile(r"plus (fortement|évocateur|évocatrice|probable|appropriée?|adaptée?|indiquée?|urgente?|pertinente?|utile|fréquente?)|prochaine étape|première intention|prioritaire|en premier|meilleure?", re.I)
 MARQUES = re.compile(r"\b(Dafalgan|Panadol|Voltaren|Ponstan|Irfen|Brufen|Aspirine|Plavix|Xarelto|Eliquis|Lixiana|Marcoumar|Sintrom|Augmentin|Co-Amoxi|Ciproxine|Tamiflu|Concor|Beloc|Zestril|Seroquel|Zyprexa|Temesta|Xanax|Cipralex|Deroxat|Trittico|Lyrica|Tramal|Oxycontin|Novalgin|Pantozol|Nexium|Euthyrox|Glucophage|Januvia|Ozempic|Lasix|Torem|Aldactone)\b")
 
 
@@ -22,7 +22,7 @@ def verifier(it):
     if not re.search(r"cabinet|urgences|service|EMS|hôpital|policlinique|maternité|garde|domicile|consultation|pédiatre|médecin de famille|soins intensifs|centre", v, re.I): d.append((9, "lieu de soins absent"))
     if "?" in v + q or "!" in v + q: d.append((4, "point d'interrogation ou d'exclamation"))
     if re.search(r"\*\*|__|<b>|<strong>", v): d.append((7, "mise en relief typographique"))
-    if NEGATION_Q.search(q): d.append((22, "question négative"))
+    if f != "Kprime" and NEGATION_Q.search(q): d.append((22, "question négative"))
     if not SUPERLATIF.search(q) and f != "Kprime": d.append((18, "pas de superlatif relatif dans la question"))
     if MARQUES.search(json.dumps(it, ensure_ascii=False)): d.append((67, "nom commercial au lieu de la DCI : " + MARQUES.search(json.dumps(it, ensure_ascii=False)).group(0)))
     if f == "A":
