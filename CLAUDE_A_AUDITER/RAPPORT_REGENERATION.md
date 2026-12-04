@@ -1,13 +1,9 @@
-# Régénération automatique — 2026-12-04 20:30 UTC
+# Régénération automatique — 2026-12-04 21:53 UTC
 
 noeuds : 4050 | organes : 124 | à produire : 0
 {"tetrade": 493, "pharmaco": 46, "paraclinique": 308, "pratique": 704, "recherche": 1, "schemas": 4} total 1556
 {'corrections': 0, 'acceptees': 508, 'ouvertes': 6, 'fiables': 816, 'examens': 820, 'aCompleter': 27}
 27 examens à compléter, lots dans Production_XAi/Lots_a_produire/complement_presentation
-RÉUSSI 34/34
-RÉUSSI {'regions': 9, 'organes': 82, 'prelevements': 23, 'Imagerie': 292, 'Biologie': 280, 'Exploration fonctionnelle': 151, 'Endoscopie': 35, 'Anatomopathologie / biopsie': 62}
-🟥 conception/donnees/paraclinique/topographie/2_cou/ganglions_cervicaux.json : 1 valeur(s) perdue(s), ex. ['/examens[ganglions_cervicaux__test_de_liberation_de_l_interferon_gamma]/analysesRef[1]']
-🟥 conception/donnees/recherche/index.json : 1 valeur(s) perdue(s), ex. ['/examens[753]/cles[6]']
-non-perte : ÉCHEC (4 fichier(s) en perte)
+ ❌ Chaque fichier théorique a son jumeau pratique (705 fichiers) → pharmaco/cardiovasculaire/classes.json
 
 Signature : AAI (Anthropic AI)
