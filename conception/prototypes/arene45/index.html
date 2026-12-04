@@ -98,6 +98,7 @@ function valider(q,opts){if($('#vue').classList.contains('corrige'))return;clear
  else if(q.format==='Kprim'){const n=opts.filter(o=>choix[o.key]===o.correct).length;pts=n===4?1:n===3?.5:0;}
  else{const b=opts.filter(o=>o.correct),m=b.filter(o=>!choix[o.key]).length,f=opts.filter(o=>!o.correct&&choix[o.key]).length;pts=Math.max(0,(b.length-m-f)/b.length);}
  try{const ss=serie.correction&&serie.correction.ssp;window.Suivi&&Suivi.enregistrer({jeu:'45 Spec',specialite:cur.code,ssp:ss?(ss.code+' '+(ss.nom||'')).trim():'',notion:`Série ${serie.id} · étape ${k+1}`,serie:serie.id,format:q.format,juste:pts>=1,points:pts,max:1,temps:(Date.now()-t0)/1000,qid:cur.code+'/'+serie.id+'/'+k});}catch(e){}
+ try{window.VialProg&&VialProg.score('arene45',cur.code+'/'+serie.id+'/'+k,serie.correction&&serie.correction.ssp&&serie.correction.ssp.code,pts>=1);}catch(e){}
  score+=pts;$('#dScore').textContent=score.toFixed(1).replace('.0','').replace('.',',');
  $('#res').innerHTML=`<p class="q" style="color:${pts>=1?'var(--ok)':'var(--ko)'}">${pts>=1?'Juste':'À revoir'} : ${String(pts).replace('.',',')} point</p><div class="actions"><button class="btn" id="suite"><span class="ms">arrow_forward</span>${k+1<serie.questions.length?'Étape suivante':'Révéler le diagnostic'}</button></div>`;
  $('#suite').onclick=()=>{k++;k<serie.questions.length?etape():fin();};}
