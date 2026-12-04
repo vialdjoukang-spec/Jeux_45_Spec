@@ -1,0 +1,430 @@
+{
+ "_meta": {
+  "fichier": "pharmaco/cardiovasculaire/pathologies.json",
+  "role": "Pathologies cardiovasculaires → axes fonctionnels → classes ; la vue biochimique se déduit du groupe de chaque classe",
+  "date": "2026-12-04",
+  "parent": "[structure, famille] : slugs du squelette (r_<région>__<structure>__<famille>)",
+  "regles": [
+   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+   "Toute posologie provient de l'AIPS Swissmedic (information professionnelle) lue et datée ; sinon la case porte « À vérifier (AIPS) ».",
+   "Chaque affirmation de posologie, d'adaptation, de contre-indication, d'effet indésirable ou d'interaction porte « preuveAIPS », un extrait exact de l'AIPS contrôlé par conception/outils/pharmaco/verifier_aips_cardio.py."
+  ]
+ },
+ "elements": [
+  {
+   "id": "cardiopathie_ischemique",
+   "nom": "Cardiopathie ischémique (syndrome coronarien chronique)",
+   "structure": "coeur_circulation_coronaire",
+   "famille": "vasculaire",
+   "bulle": {
+    "def": "La cardiopathie ischémique survient quand une plaque d'athérome rétrécit une coronaire et prive le myocarde d'oxygène à l'effort.",
+    "pourquoi": "Elle se range en « Vasculaire » parce qu'un défaut d'apport sanguin lèse le myocarde.",
+    "confusion": "La péricardite et le reflux gastro-œsophagien imitent la douleur, mais ils ne dépendent pas de l'effort.",
+    "retenir": "Le traitement combine toujours un axe symptomatique (angor) et un axe pronostique (antithrombotique et hypolipémiant)."
+   },
+   "recommandation": "ESC 2024, syndromes coronariens chroniques (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Soulager l'angor (anti-angineux)",
+     "def": "Cet axe réduit la consommation d'oxygène du myocarde ou augmente son apport.",
+     "classes": [
+      "bb",
+      "dhp",
+      "nondhp",
+      "nitres",
+      "ivab",
+      "rano"
+     ]
+    },
+    {
+     "nom": "Prévenir la thrombose (antithrombotiques)",
+     "def": "Cet axe empêche la plaque de se compliquer d'un thrombus.",
+     "classes": [
+      "aas",
+      "p2y12",
+      "riva_vasc"
+     ]
+    },
+    {
+     "nom": "Stabiliser la plaque (hypolipémiants)",
+     "def": "Cet axe abaisse le LDL-cholestérol et stabilise la plaque.",
+     "classes": [
+      "statines",
+      "ezet",
+      "pcsk9"
+     ]
+    },
+    {
+     "nom": "Freiner le remodelage (bloqueurs du SRAA)",
+     "def": "Cet axe protège le myocarde et les artères de l'angiotensine II.",
+     "classes": [
+      "iec",
+      "ara"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sca",
+   "nom": "Syndrome coronarien aigu",
+   "structure": "coeur_circulation_coronaire",
+   "famille": "vasculaire",
+   "bulle": {
+    "def": "Le syndrome coronarien aigu survient quand une plaque se rompt et qu'un thrombus obstrue brutalement une coronaire.",
+    "pourquoi": "Il se range en « Vasculaire » parce qu'une thrombose coupe l'apport sanguin du myocarde.",
+    "confusion": "La dissection aortique et l'embolie pulmonaire imitent le SCA ; une antiagrégation à l'aveugle aggrave la dissection.",
+    "retenir": "Le traitement associe une double antiagrégation, une anticoagulation de phase aiguë et une reperfusion rapide."
+   },
+   "recommandation": "ESC 2023, syndromes coronariens aigus (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Bloquer les plaquettes d'emblée",
+     "def": "Cet axe donne une dose de charge d'aspirine et d'un inhibiteur P2Y12.",
+     "classes": [
+      "aas",
+      "p2y12_sca"
+     ]
+    },
+    {
+     "nom": "Anticoaguler la phase aiguë",
+     "def": "Cet axe empêche le thrombus de s'étendre jusqu'à la reperfusion.",
+     "classes": [
+      "hnf",
+      "hbpm",
+      "fonda"
+     ]
+    },
+    {
+     "nom": "Reperfuser par fibrinolyse",
+     "def": "Cet axe dissout le thrombus quand l'angioplastie ne peut pas se faire à temps.",
+     "classes": [
+      "fibrino"
+     ]
+    },
+    {
+     "nom": "Réduire l'ischémie",
+     "def": "Cet axe soulage la douleur et la consommation d'oxygène.",
+     "classes": [
+      "bb",
+      "nitres"
+     ]
+    },
+    {
+     "nom": "Prévention secondaire précoce",
+     "def": "Cet axe commence avant la sortie le traitement de fond qui prolonge la survie.",
+     "classes": [
+      "statine_hi",
+      "iec"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ic_fer",
+   "nom": "Insuffisance cardiaque à fraction d'éjection réduite",
+   "structure": "coeur_myocarde_et_cavites",
+   "famille": "degeneratif",
+   "bulle": {
+    "def": "L'insuffisance cardiaque à FE réduite survient quand le ventricule gauche, dilaté, éjecte moins de 40 % de son volume.",
+    "pourquoi": "Elle se range en « Dégénératif » parce que le myocarde perd des cardiomyocytes et se remodèle après une agression.",
+    "confusion": "L'insuffisance cardiaque à FE préservée se confond avec elle ; ses traitements validés diffèrent (surtout iSGLT2 et diurétiques).",
+    "retenir": "Quatre piliers (ARNI ou IEC, bêtabloquant, antagoniste minéralocorticoïde, iSGLT2) se combinent tôt, et le diurétique traite la congestion."
+   },
+   "recommandation": "ESC 2021 et mise à jour 2023, insuffisance cardiaque (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Quatre piliers pronostiques",
+     "def": "Cet axe prolonge la survie et réduit les hospitalisations.",
+     "classes": [
+      "arni",
+      "iec",
+      "bb_ic",
+      "arm",
+      "sglt2"
+     ]
+    },
+    {
+     "nom": "Décongestionner",
+     "def": "Cet axe évacue l'eau et le sel qui engorgent poumons et jambes.",
+     "classes": [
+      "anse"
+     ]
+    },
+    {
+     "nom": "Options de seconde ligne",
+     "def": "Cet axe s'ajoute ou remplace quand un pilier est impossible.",
+     "classes": [
+      "ara",
+      "ivab",
+      "gcs",
+      "digit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hta",
+   "nom": "Hypertension artérielle",
+   "structure": "aorte_thoracique",
+   "famille": "fonctionnel",
+   "bulle": {
+    "def": "L'hypertension artérielle survient quand la pression dans les grandes artères dépasse durablement la norme mesurée selon les règles.",
+    "pourquoi": "Elle se range ici en « Fonctionnel » parce que la paroi artérielle subit d'abord une pression trop haute sans lésion ; le squelette n'a pas de structure « artères systémiques ».",
+    "confusion": "L'hypertension secondaire (hyperaldostéronisme, sténose rénale, apnée du sommeil) se confond avec l'HTA essentielle.",
+    "retenir": "Le traitement associe tôt deux classes de première ligne à faible dose, de préférence en un seul comprimé."
+   },
+   "recommandation": "ESC 2024, pression artérielle élevée et hypertension (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Première ligne",
+     "def": "Cet axe abaisse la tension avec un bénéfice prouvé sur les événements.",
+     "classes": [
+      "iec",
+      "ara",
+      "dhp",
+      "thiaz"
+     ]
+    },
+    {
+     "nom": "HTA résistante",
+     "def": "Cet axe ajoute un antagoniste minéralocorticoïde quand trois classes échouent.",
+     "classes": [
+      "arm"
+     ]
+    },
+    {
+     "nom": "Indications spécifiques",
+     "def": "Cet axe choisit un bêtabloquant si un angor, un infarctus ou une IC l'exigent.",
+     "classes": [
+      "bb"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fa",
+   "nom": "Fibrillation auriculaire",
+   "structure": "coeur_tissu_de_conduction",
+   "famille": "fonctionnel",
+   "bulle": {
+    "def": "La fibrillation auriculaire survient quand les oreillettes s'activent de façon chaotique, ce qui rend le pouls irrégulier et favorise le caillot auriculaire.",
+    "pourquoi": "Elle se range en « Fonctionnel » parce qu'un trouble électrique domine, même si l'oreillette se remodèle.",
+    "confusion": "Le flutter auriculaire se confond avec elle ; il partage pourtant la même anticoagulation.",
+    "retenir": "Le traitement suit trois questions : prévenir l'AVC (score CHA2DS2-VA), contrôler la fréquence, puis décider du rythme."
+   },
+   "recommandation": "ESC 2024, fibrillation auriculaire (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Prévenir l'AVC (anticoaguler)",
+     "def": "Cet axe empêche le caillot de l'auricule de migrer vers le cerveau.",
+     "classes": [
+      "aod",
+      "avk"
+     ]
+    },
+    {
+     "nom": "Contrôler la fréquence",
+     "def": "Cet axe ralentit la conduction dans le nœud AV.",
+     "classes": [
+      "bb",
+      "nondhp",
+      "digit"
+     ]
+    },
+    {
+     "nom": "Contrôler le rythme",
+     "def": "Cet axe rétablit et maintient le rythme sinusal.",
+     "classes": [
+      "amio",
+      "ic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsv",
+   "nom": "Tachycardie supraventriculaire paroxystique (réentrée nodale)",
+   "structure": "coeur_tissu_de_conduction",
+   "famille": "congenital",
+   "bulle": {
+    "def": "La tachycardie par réentrée nodale survient quand une boucle électrique tourne dans le nœud AV et accélère brutalement le cœur.",
+    "pourquoi": "Elle se range en « Congénital » parce qu'une double voie nodale présente dès la naissance porte la boucle.",
+    "confusion": "Le flutter 2:1 à 150/min se confond avec elle ; l'adénosine le démasque sans l'arrêter.",
+    "retenir": "Les manœuvres vagales viennent d'abord, puis l'adénosine en bolus rapide."
+   },
+   "recommandation": "ESC 2019, tachycardies supraventriculaires (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Rompre la crise",
+     "def": "Cet axe bloque brièvement le nœud AV pour casser la boucle.",
+     "classes": [
+      "adeno",
+      "nondhp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bradycardie",
+   "nom": "Bradycardie symptomatique et bloc AV",
+   "structure": "coeur_tissu_de_conduction",
+   "famille": "degeneratif",
+   "bulle": {
+    "def": "La bradycardie symptomatique survient quand le nœud sinusal ou la conduction AV ralentit au point de baisser le débit.",
+    "pourquoi": "Elle se range en « Dégénératif » parce que le tissu de conduction se fibrose avec l'âge.",
+    "confusion": "La bradycardie d'un bêtabloquant ou d'une hyperkaliémie se confond avec elle ; elle se corrige sans pacemaker.",
+    "retenir": "L'atropine se donne en premier ; un bloc infranodal exige une stimulation."
+   },
+   "recommandation": "ERC 2025, réanimation (bradycardie) et ESC 2021 stimulation (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Accélérer en urgence",
+     "def": "Cet axe lève le frein vagal en attendant la stimulation.",
+     "classes": [
+      "vagoly"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tvp",
+   "nom": "Thrombose veineuse profonde",
+   "structure": "veines_et_lymphatiques_des_membres",
+   "famille": "vasculaire",
+   "bulle": {
+    "def": "La thrombose veineuse profonde survient quand un caillot obstrue une veine profonde, le plus souvent du mollet ou de la cuisse.",
+    "pourquoi": "Elle se range en « Vasculaire » parce qu'une thrombose occupe la lumière veineuse.",
+    "confusion": "La rupture d'un kyste poplité et l'hématome du mollet imitent la TVP.",
+    "retenir": "L'anticoagulation dure au moins 3 mois ; un AOD se préfère en l'absence de contre-indication."
+   },
+   "recommandation": "ESC 2019 (ERS), embolie pulmonaire, pour la maladie thromboembolique (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Anticoaguler",
+     "def": "Cet axe arrête l'extension du caillot et prévient l'embolie.",
+     "classes": [
+      "aod",
+      "hbpm",
+      "fonda",
+      "avk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ep",
+   "nom": "Embolie pulmonaire",
+   "structure": "circulation_pulmonaire",
+   "famille": "vasculaire",
+   "bulle": {
+    "def": "L'embolie pulmonaire survient quand un caillot, venu le plus souvent des jambes, obstrue une artère pulmonaire.",
+    "pourquoi": "Elle se range en « Vasculaire » parce qu'une embolie coupe le flux de la circulation pulmonaire.",
+    "confusion": "Le SCA et la pneumonie imitent l'EP ; l'hypoxie sans foyer radiologique oriente vers l'EP.",
+    "retenir": "Le risque (choc ou non) décide entre anticoagulation seule et fibrinolyse."
+   },
+   "recommandation": "ESC 2019 (ERS), embolie pulmonaire (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Anticoaguler",
+     "def": "Cet axe empêche une nouvelle embolie.",
+     "classes": [
+      "aod",
+      "hbpm",
+      "hnf",
+      "fonda"
+     ]
+    },
+    {
+     "nom": "Désobstruer (EP à haut risque)",
+     "def": "Cet axe dissout le caillot quand le patient est en choc.",
+     "classes": [
+      "fibrino"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aomi",
+   "nom": "Artériopathie oblitérante des membres inférieurs",
+   "structure": "arteres_des_membres",
+   "famille": "vasculaire",
+   "bulle": {
+    "def": "L'artériopathie oblitérante survient quand l'athérome rétrécit les artères des jambes et provoque une claudication.",
+    "pourquoi": "Elle se range en « Vasculaire » parce qu'un défaut d'apport sanguin lèse les muscles.",
+    "confusion": "La claudication neurogène du canal lombaire étroit se confond avec elle ; elle cède en se penchant en avant.",
+    "retenir": "Le traitement protège surtout le cœur et le cerveau : antiagrégant, statine et contrôle des facteurs de risque."
+   },
+   "recommandation": "ESC 2024, maladies artérielles périphériques et aortiques (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Prévenir la thrombose",
+     "def": "Cet axe réduit infarctus, AVC et ischémie de membre.",
+     "classes": [
+      "aas",
+      "p2y12",
+      "riva_vasc"
+     ]
+    },
+    {
+     "nom": "Stabiliser la plaque",
+     "def": "Cet axe abaisse le LDL.",
+     "classes": [
+      "statines"
+     ]
+    },
+    {
+     "nom": "Protéger le système artériel",
+     "def": "Cet axe réduit les événements cardiovasculaires.",
+     "classes": [
+      "iec"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pericardite",
+   "nom": "Péricardite aiguë",
+   "structure": "coeur_pericarde",
+   "famille": "inflammatoire",
+   "bulle": {
+    "def": "La péricardite aiguë survient quand le péricarde s'enflamme et provoque une douleur thoracique soulagée en se penchant en avant.",
+    "pourquoi": "Elle se range en « Inflammatoire » parce que la cause la plus fréquente est une inflammation post-virale.",
+    "confusion": "Le SCA se confond avec elle ; le sus-décalage diffus concave sans miroir oriente vers la péricardite.",
+    "retenir": "Un AINS (ou l'aspirine forte dose) associé à la colchicine forme le traitement de première ligne."
+   },
+   "recommandation": "ESC 2025, myocardites et péricardites (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Éteindre l'inflammation",
+     "def": "Cet axe soulage la douleur et réduit les récidives.",
+     "classes": [
+      "ains",
+      "colch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valve_mecanique",
+   "nom": "Prothèse valvulaire mécanique",
+   "structure": "coeur_valves",
+   "famille": "degeneratif",
+   "bulle": {
+    "def": "Une prothèse valvulaire mécanique remplace une valve détruite et attire le caillot sur ses pièces métalliques.",
+    "pourquoi": "Elle se range en « Dégénératif » parce que la valvulopathie calcifiante en est la première cause chez l'adulte.",
+    "confusion": "Une bioprothèse se confond avec elle ; elle n'exige pas d'AVK à vie.",
+    "retenir": "Seuls les AVK anticoagulent une valve mécanique : l'ESC contre-indique les AOD, et l'AIPS du rivaroxaban et de l'apixaban les déconseille sur prothèse valvulaire."
+   },
+   "recommandation": "ESC/EACTS 2025, valvulopathies (complément européen explicite ; reprise suisse à vérifier).",
+   "axes": [
+    {
+     "nom": "Anticoaguler à vie",
+     "def": "Cet axe empêche la thrombose de prothèse et l'embolie.",
+     "classes": [
+      "avk"
+     ]
+    }
+   ]
+  }
+ ]
+}

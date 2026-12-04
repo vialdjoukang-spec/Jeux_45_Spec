@@ -2,8 +2,9 @@
 """Squelette du réseau « Pharmacologie systémique » (0 token).
 
 Produit conception/prototypes/pharmaco-reseau/squelette.json au format JSON Canvas 1.0
-étendu : Région → Structure → famille VIT DIT CAFÉ → (pathologie → axe → classe).
-Aucune posologie : les feuilles portent « aProduire: true ».
+étendu : Région → Structure → famille VIT DIT CAFÉ → (pathologie → axe → classe → molécule).
+Le système cardiovasculaire se lit dans conception/donnees/pharmaco/cardiovasculaire/ (pathologies, classes, molécules AIPS) ;
+les autres feuilles portent « aProduire: true ».
 Lancer : python3 conception/outils/pharmaco/reseau_squelette.py
 """
 import json, re, unicodedata, pathlib
@@ -183,58 +184,6 @@ PSY = ("Psychisme (psychiatrie)", "#1e8449",
  ])
 
 # Exemple complet : Cœur, circulation coronaire → Vasculaire → cardiopathie ischémique.
-SOURCE_EX = "AIPS Swissmedic (swissmedicinfo.ch) ; noms commerciaux suisses à vérifier ; recommandations ESC 2024 (syndromes coronariens chroniques)."
-EX_FONCTIONNELLE = [
- ("Soulager l'angor (anti-angineux)", "Cet axe réduit la consommation d'oxygène du myocarde ou augmente son apport pour faire céder la douleur.", [
-   ("Bêtabloquants", "bisoprolol (Concor®), métoprolol (Beloc Zok®)", "Les bêtabloquants ralentissent le cœur et allongent la diastole, ce qui améliore la perfusion coronaire."),
-   ("Inhibiteurs calciques", "amlodipine (Norvasc®), diltiazem (Dilzem®)", "Les inhibiteurs calciques relâchent les artères et, pour certains, ralentissent le cœur."),
-   ("Dérivés nitrés", "nitroglycérine sublinguale, isosorbide mononitrate", "Les dérivés nitrés dilatent les veines et les coronaires et soulagent la crise d'angor."),
-   ("Ivabradine", "ivabradine (Procoralan®)", "L'ivabradine ralentit le nœud sinusal sans toucher à la contractilité."),
-   ("Ranolazine", "ranolazine (Ranexa®)", "La ranolazine réduit la surcharge calcique de la cellule ischémique."),
- ]),
- ("Prévenir la thrombose (antithrombotiques)", "Cet axe empêche le caillot de se former sur une plaque fissurée.", [
-   ("Antiagrégant de fond", "acide acétylsalicylique (Aspirine Cardio®)", "L'acide acétylsalicylique bloque la synthèse du thromboxane par les plaquettes."),
-   ("Inhibiteurs P2Y12", "clopidogrel (Plavix®), ticagrélor (Brilique®)", "Les inhibiteurs P2Y12 empêchent l'ADP d'activer les plaquettes."),
-   ("Anticoagulant à faible dose", "rivaroxaban (Xarelto®)", "Le rivaroxaban à faible dose, associé à l'aspirine, réduit les événements chez certains patients à haut risque."),
- ]),
- ("Stabiliser la plaque (hypolipémiants)", "Cet axe abaisse le LDL-cholestérol pour stabiliser la plaque et réduire les infarctus.", [
-   ("Statines", "atorvastatine (Sortis®), rosuvastatine (Crestor®)", "Les statines abaissent le LDL-cholestérol et stabilisent la plaque d'athérome."),
-   ("Ézétimibe", "ézétimibe (Ezetrol®)", "L'ézétimibe réduit l'absorption intestinale du cholestérol."),
-   ("Anti-PCSK9", "évolocumab (Repatha®), alirocumab (Praluent®)", "Les anti-PCSK9 augmentent le nombre de récepteurs au LDL sur le foie."),
- ]),
- ("Freiner le remodelage (bloqueurs du SRAA)", "Cet axe protège le cœur et les vaisseaux en cas d'hypertension, de diabète ou de dysfonction ventriculaire.", [
-   ("IEC", "ramipril (Triatec®), lisinopril (Zestril®)", "Les IEC réduisent la formation d'angiotensine II et protègent le myocarde."),
-   ("Sartans (ARA II)", "candésartan (Atacand®), losartan (Cosaar®)", "Les sartans bloquent le récepteur AT1 quand l'IEC n'est pas toléré."),
- ]),
-]
-EX_BIOCHIMIQUE = [
- ("Récepteurs membranaires", "Ces classes se fixent sur un récepteur de la membrane cellulaire et en bloquent le signal.", [
-   ("Antagonistes β1-adrénergiques", "bisoprolol (Concor®), métoprolol (Beloc Zok®)", "Ces molécules bloquent le récepteur β1 du cœur, couplé à la protéine Gs."),
-   ("Antagonistes P2Y12 (thiénopyridines, triazolopyrimidines)", "clopidogrel (Plavix®), ticagrélor (Brilique®)", "Ces molécules bloquent le récepteur plaquettaire de l'ADP, de manière irréversible pour le clopidogrel."),
-   ("Antagonistes du récepteur AT1 (sartans)", "candésartan (Atacand®), losartan (Cosaar®)", "Ces molécules empêchent l'angiotensine II d'agir sur son récepteur AT1."),
- ]),
- ("Canaux ioniques", "Ces classes ferment ou ralentissent un canal ionique de la membrane.", [
-   ("Dihydropyridines (canal calcique L vasculaire)", "amlodipine (Norvasc®)", "Les dihydropyridines ferment surtout les canaux calciques L des artérioles."),
-   ("Non-dihydropyridines (benzothiazépine, phénylalkylamine)", "diltiazem (Dilzem®), vérapamil (Isoptin®)", "Ces molécules ferment aussi les canaux calciques du cœur et ralentissent la conduction."),
-   ("Inhibiteur du canal HCN (courant If)", "ivabradine (Procoralan®)", "L'ivabradine bloque le canal qui porte le courant pacemaker du nœud sinusal."),
-   ("Inhibiteur du courant sodique tardif", "ranolazine (Ranexa®)", "La ranolazine bloque le courant sodique tardif du myocyte."),
- ]),
- ("Enzymes", "Ces classes inhibent une enzyme et privent la voie biologique de son produit.", [
-   ("Inhibiteur irréversible de la COX-1 (salicylé)", "acide acétylsalicylique (Aspirine Cardio®)", "L'aspirine acétyle la cyclo-oxygénase 1 des plaquettes pour toute leur durée de vie."),
-   ("Inhibiteurs de la HMG-CoA réductase (statines)", "atorvastatine (Sortis®), rosuvastatine (Crestor®)", "Les statines inhibent l'enzyme clé de la synthèse hépatique du cholestérol."),
-   ("Inhibiteurs de l'enzyme de conversion (IEC)", "ramipril (Triatec®), lisinopril (Zestril®)", "Les IEC inhibent l'enzyme qui transforme l'angiotensine I en angiotensine II."),
-   ("Inhibiteur direct du facteur Xa (xaban)", "rivaroxaban (Xarelto®)", "Le rivaroxaban inhibe directement le facteur Xa de la coagulation."),
- ]),
- ("Voie du monoxyde d'azote", "Ces classes libèrent du NO, qui active la guanylate cyclase et relâche le muscle lisse.", [
-   ("Esters nitriques (donneurs de NO)", "nitroglycérine, isosorbide mononitrate", "Les esters nitriques libèrent du NO, qui augmente le GMP cyclique du muscle lisse vasculaire."),
- ]),
- ("Transporteurs et protéines circulantes", "Ces classes bloquent un transporteur ou neutralisent une protéine du plasma.", [
-   ("Inhibiteur du transporteur NPC1L1", "ézétimibe (Ezetrol®)", "L'ézétimibe bloque le transporteur intestinal NPC1L1 du cholestérol."),
-   ("Anticorps monoclonaux anti-PCSK9", "évolocumab (Repatha®), alirocumab (Praluent®)", "Ces anticorps neutralisent la PCSK9, qui détruit d'ordinaire les récepteurs au LDL."),
- ]),
-]
-
-
 def slug(s):
     s = unicodedata.normalize("NFKD", s.replace("œ", "oe").replace("Œ", "Oe").replace("æ", "ae")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "_", s).strip("_")[:40]
@@ -262,35 +211,89 @@ def add(nid, texte, niveau, parent, couleur, defn, **kw):
     return nid
 
 
-def familles(pid, nom_structure, domaine, exemple=False):
+CV = RACINE / "conception/donnees/pharmaco/cardiovasculaire"
+CV_PATHO = json.load(open(CV / "pathologies.json"))["elements"]
+CV_CLASSES = {c["classeId"]: c for c in json.load(open(CV / "classes.json"))["elements"]}
+CV_MOL = {m["id"]: m for m in json.load(open(CV / "molecules.json"))["elements"]}
+GROUPES_BIO = {
+    "Récepteurs membranaires": "Ce groupe range les médicaments qui bloquent ou activent un récepteur de la membrane cellulaire.",
+    "Récepteurs nucléaires": "Ce groupe range les médicaments qui bloquent un récepteur hormonal intracellulaire.",
+    "Canaux ioniques": "Ce groupe range les médicaments qui ferment un canal ionique et modifient l'excitabilité.",
+    "Enzymes": "Ce groupe range les médicaments qui inhibent ou activent une enzyme.",
+    "Voie NO – GMPc": "Ce groupe range les médicaments qui augmentent le GMPc du muscle lisse.",
+    "Transporteurs et protéines circulantes": "Ce groupe range les médicaments qui bloquent un transporteur ou une protéine circulante.",
+    "Facteurs de la coagulation": "Ce groupe range les médicaments qui inhibent un facteur de la coagulation, directement ou par l'antithrombine.",
+    "Cytosquelette": "Ce groupe range les médicaments qui agissent sur la tubuline des cellules inflammatoires.",
+}
+COUL = {"fonctionnelle": "#1f6f8b", "biochimique": "#34495e"}
+
+
+def phrase_liste(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " et " + xs[-1]
+
+
+def molecules(cid, mids, nom_classe, cl):
+    for mid in mids:
+        m = CV_MOL[mid]
+        p0 = m["posologie"][0]
+        add(f"{cid}__{mid}", f"{m['dci'].split(' (')[0]}", "molecule", cid, COUL[cl],
+            m["mecanisme"], classif=cl, mol=mid, marque=m["marque"], statut=m["statut"],
+            aProduire=m["statut"] != "Vérifié AIPS",
+            rub=(f"Elle sert ici la classe « {nom_classe} » ; {p0['situation'].lower()} : {p0['dose']}",
+                 m["confusion"], m["piege"]))
+
+
+def pathologies(fid, cle):
+    faites = [p for p in CV_PATHO if (p["structure"], p["famille"]) == cle]
+    for p in faites:
+        pid = add(f"{fid}__{p['id']}", p["nom"], "pathologie", fid, COUL_FAM[[slug(f) for _, f in FAMILLES].index(p["famille"])],
+                  p["bulle"]["def"], rub=(p["bulle"]["pourquoi"], p["bulle"]["confusion"], p["bulle"]["retenir"]),
+                  source="Posologies : AIPS Swissmedic lue et datée (voir chaque molécule). Stratégie : " + p["recommandation"])
+        bio = {}
+        for ax in p["axes"]:
+            aid = add(f"{pid}__f_{slug(ax['nom'])}", ax["nom"], "axe", pid, COUL["fonctionnelle"], ax["def"], classif="fonctionnelle",
+                      rub=(f"Cet axe répond à la pathologie « {p['nom']} ».",
+                           "Une même classe peut servir plusieurs axes ; la vue biochimique la range par cible moléculaire.",
+                           "Cet axe mobilise : " + phrase_liste(CV_CLASSES[c]["nomFonctionnel"] for c in ax["classes"]) + "."))
+            for c in ax["classes"]:
+                k = CV_CLASSES[c]
+                cid = add(f"{aid}__{c}", k["nomFonctionnel"], "classe", aid, COUL["fonctionnelle"], k["mecanisme"], classif="fonctionnelle",
+                          dci=", ".join(f"{CV_MOL[x]['dci'].split(' (')[0]} ({CV_MOL[x]['marque']})" for x in k["molecules"]),
+                          rub=(f"Cette classe figure ici parce qu'elle sert l'axe « {ax['nom']} ».",
+                               f"La vue biochimique range cette classe sous « {k['nomBiochimique']} » ({k['groupeBiochimique']}).",
+                               "Les molécules suisses retenues sont " + phrase_liste(CV_MOL[x]["dci"].split(" (")[0] for x in k["molecules"]) + "."))
+                molecules(cid, k["molecules"], k["nomFonctionnel"], "fonctionnelle")
+                bio.setdefault(k["groupeBiochimique"], [])
+                if c not in bio[k["groupeBiochimique"]]:
+                    bio[k["groupeBiochimique"]].append(c)
+        for g, cs in bio.items():
+            gid = add(f"{pid}__b_{slug(g)}", g, "axe", pid, COUL["biochimique"], GROUPES_BIO[g], classif="biochimique",
+                      rub=(f"Ce groupe réunit les cibles moléculaires visées dans « {p['nom']} ».",
+                           "La vue fonctionnelle range les mêmes classes par but thérapeutique.",
+                           "Ce groupe contient : " + phrase_liste(CV_CLASSES[c]["nomBiochimique"] for c in cs) + "."))
+            for c in cs:
+                k = CV_CLASSES[c]
+                cid = add(f"{gid}__{c}", k["nomBiochimique"], "classe", gid, COUL["biochimique"], k["mecanisme"], classif="biochimique",
+                          dci=", ".join(f"{CV_MOL[x]['dci'].split(' (')[0]} ({CV_MOL[x]['marque']})" for x in k["molecules"]),
+                          rub=(f"Cette cible figure ici parce que la classe « {k['nomFonctionnel']} » sert la pathologie.",
+                               f"La vue fonctionnelle appelle cette classe « {k['nomFonctionnel']} ».",
+                               "Les molécules suisses retenues sont " + phrase_liste(CV_MOL[x]["dci"].split(" (")[0] for x in k["molecules"]) + "."))
+                molecules(cid, k["molecules"], k["nomBiochimique"], "biochimique")
+    return bool(faites)
+
+
+def familles(pid, nom_structure, domaine):
     for i, (lettre, fam) in enumerate(FAMILLES):
         d = MNEMO[i]["definition"]
-        fid = add(f"{pid}__{slug(fam)}", f"{lettre} · {fam}", "famille", pid, COUL_FAM[i],
-                  f"Cette branche range les atteintes de la famille « {fam} » pour « {nom_structure} » : {d[0].lower() + d[1:]}",
-                  famille=fam, lettre=lettre, domaine=domaine, aProduire=not (exemple and i == 0))
-        if exemple and i == 0:
-            exemple_coronaire(fid)
-
-
-def exemple_coronaire(fid):
-    pid = add(fid + "__cardiopathie_ischemique", "Cardiopathie ischémique (syndrome coronarien chronique)",
-              "pathologie", fid, COUL_FAM[0],
-              "La cardiopathie ischémique survient quand une plaque d'athérome rétrécit une coronaire et prive le myocarde d'oxygène à l'effort.",
-              rub=("Elle se range en « Vasculaire » parce qu'un défaut d'apport sanguin lèse le myocarde.",
-                   "La péricardite et le reflux gastro-œsophagien imitent la douleur, mais ils ne dépendent pas de l'effort.",
-                   "Le traitement combine toujours un axe symptomatique (angor) et un axe pronostique (antithrombotique et hypolipémiant)."),
-              exemple=True, source=SOURCE_EX)
-    add(fid + "__sca", "Syndrome coronarien aigu", "pathologie", fid, COUL_FAM[0],
-        "Le syndrome coronarien aigu survient quand une plaque se rompt et qu'un thrombus obstrue brutalement une coronaire.",
-        aProduire=True)
-    for cl, groupes in (("fonctionnelle", EX_FONCTIONNELLE), ("biochimique", EX_BIOCHIMIQUE)):
-        for g, gdef, classes in groupes:
-            gid = add(f"{pid}__{cl[0]}_{slug(g)}", g, "axe", pid, "#34495e" if cl == "biochimique" else "#1f6f8b",
-                      gdef, classif=cl)
-            for c, dci, cdef in classes:
-                add(f"{gid}__{slug(c)}", c, "classe", gid, "#34495e" if cl == "biochimique" else "#1f6f8b",
-                    cdef, classif=cl, dci=dci, aProduire=True,
-                    rub=(f"Cette classe figure ici parce qu'elle sert l'axe « {g} ».", AP, AP))
+        fid = f"{pid}__{slug(fam)}"
+        cle = (pid.split("__")[-1], slug(fam))
+        rempli = any((p["structure"], p["famille"]) == cle for p in CV_PATHO)
+        add(fid, f"{lettre} · {fam}", "famille", pid, COUL_FAM[i],
+            f"Cette branche range les atteintes de la famille « {fam} » pour « {nom_structure} » : {d[0].lower() + d[1:]}",
+            famille=fam, lettre=lettre, domaine=domaine, aProduire=not rempli)
+        if rempli:
+            pathologies(fid, cle)
 
 
 add("racine", "Pharmacologie systémique", "racine", None, "#1d3a55",
@@ -300,7 +303,7 @@ for r, coul, dom, rdef, structs in REGIONS:
     for s, sdef in structs:
         sid = add(f"{rid}__{slug(s)}", s, "structure", rid, coul, sdef, domaine=dom,
                   sousDomaine="neurologie" if "neurologie" in sdef or s in ("Moelle épinière", "Racines et plexus", "Cône terminal et queue de cheval", "Nerfs crâniens", "Méninges et LCR", "Vascularisation cérébrale") else None)
-        familles(sid, s, dom, exemple=(s == "Cœur : circulation coronaire"))
+        familles(sid, s, dom)
 r, coul, rdef, ages = PSY
 rid = add("r_psychisme", r, "region", "racine", coul, rdef, domaine="psychiatrie")
 for a, adef, blocs in ages:
@@ -314,7 +317,7 @@ for n in nodes:
         n.pop("sousDomaine", None)
 
 # Positions JSON Canvas (arbre entièrement déplié, classification fonctionnelle) pour Obsidian.
-COLX = {"racine": 0, "region": 260, "structure": 520, "age": 520, "bloc": 780, "famille": 1040, "pathologie": 1300, "axe": 1580, "classe": 1860}
+COLX = {"racine": 0, "region": 260, "structure": 520, "age": 520, "bloc": 780, "famille": 1040, "pathologie": 1300, "axe": 1580, "classe": 1860, "molecule": 2140}
 kids = {}
 for n in nodes:
     kids.setdefault(n["parent"], []).append(n)
@@ -326,7 +329,7 @@ def place(n):
     if n["niveau"] == "famille" and n["aProduire"]:
         ch = []
     n["x"] = COLX[n["niveau"]] if n["niveau"] != "famille" or not n["id"].startswith("r_psychisme") else COLX["famille"]
-    if n["niveau"] in ("pathologie", "axe", "classe"):
+    if n["niveau"] in ("pathologie", "axe", "classe", "molecule"):
         n["width"] = 250
     if not ch:
         n["y"] = y[0]; y[0] += 56
@@ -342,8 +345,8 @@ for n in nodes:
         n["x"] += 600
 
 meta = {"spec": "JSON Canvas 1.0 étendu (jsoncanvas.org)", "titre": "Pharmacologie systémique — squelette",
-        "date": "2026-12-04", "statut": "Squelette : charpente sans posologie ; feuilles « aProduire ».",
-        "hierarchie": "Région → structure (psychisme : groupe d'âge → bloc CIM-10) → famille VIT DIT CAFÉ → pathologie → axe → classe",
+        "date": "2026-12-04", "statut": "Squelette ; système cardiovasculaire produit (pathologies → classes → molécules, posologies AIPS) ; autres feuilles « aProduire ».",
+        "hierarchie": "Région → structure (psychisme : groupe d'âge → bloc CIM-10) → famille VIT DIT CAFÉ → pathologie → axe → classe → molécule",
         "classifications": {"fonctionnelle": "par but thérapeutique", "biochimique": "par cible moléculaire ou famille chimique"},
         "familles": [{"lettre": l, "famille": f, "couleur": COUL_FAM[i], "definition": MNEMO[i]["definition"]} for i, (l, f) in enumerate(FAMILLES)],
         "sources": "AIPS Swissmedic (swissmedicinfo.ch) pour toute posologie future ; DCI avec nom commercial suisse.",
@@ -354,3 +357,7 @@ for n in nodes:
 SORTIE.parent.mkdir(parents=True, exist_ok=True)
 json.dump({"_meta": meta, "nodes": nodes, "edges": edges}, open(SORTIE, "w"), ensure_ascii=False, separators=(",", ":"))
 print(meta["compte"], len(edges), SORTIE.stat().st_size)
+
+# Les fiches molécules accompagnent la page (copiées par .github/workflows/site.yml avec le dossier).
+json.dump({"_meta": {"source": "conception/donnees/pharmaco/cardiovasculaire/molecules.json"}, "elements": list(CV_MOL.values())},
+          open(SORTIE.parent / "molecules.json", "w"), ensure_ascii=False, separators=(",", ":"))
