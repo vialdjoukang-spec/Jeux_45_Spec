@@ -1,79 +1,172 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pharmacologie systémique — réseau (squelette)</title>
+<title>Pharmacologie systémique — système cardiovasculaire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--fond:#eaf4fb;--carte:#fff;--trait:#c9dbe8;--encre:#17283a;--doux:#4a5d70;--accent:#1f5f8b;--fonc:#1f6f8b;--bio:#34495e}
-body[data-theme=blanc]{--fond:#fbfdff;--trait:#d7e1ea}
-body[data-theme=vert]{--fond:#eef7ee;--trait:#cfe3cf;--accent:#2d6a3e}
+/* Charte : texte en Atkinson Hyperlegible Next, titres en Cormorant Garamond ; fond blanc ou bleu ciel ; palette encre marine, bleu de Prusse, rouge carmin pour les alertes. */
+:root{--fond:#f3f8fc;--carte:#fff;--trait:#dbe6ef;--trait2:#c4d4e2;--encre:#0f2540;--doux:#4e6378;--pale:#7d8fa1;--accent:#1c4e80;--accent2:#2f75b5;--rouge:#a3242f;--rougefond:#fbf0f1;--bleufond:#eef5fc;--vert:#1f7a4d;--fonc:#1f5f8b;--bio:#3d4f63;--ombre:0 1px 2px rgba(15,37,64,.05),0 8px 24px rgba(15,37,64,.07)}
+body[data-theme=blanc]{--fond:#fdfeff;--trait:#e2e8ef}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--fond);color:var(--encre);font:14px/1.45 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif}
-.cadre{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;max-width:1360px;margin:0 auto;padding:14px 18px 18px}
-aside{position:sticky;top:90px;align-self:start;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:12px 10px;max-height:calc(100vh - 110px);overflow:auto}
-aside h2{font:600 15px Fraunces,serif;margin:2px 6px 8px;color:var(--accent)}
-aside ol{list-style:none;margin:0;padding:0;counter-reset:n}
+body{background:var(--fond);color:var(--encre);font:15px/1.5 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.titre{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.005em}
+.sur{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+/* En-tête */
+.tete{max-width:1360px;margin:0 auto;padding:26px 24px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:end}
+.tete h1{font-size:40px;line-height:1.05;margin:6px 0 8px;color:var(--encre)}
+.tete p{margin:0;color:var(--doux);max-width:70ch;font-size:15px}
+.kpi{display:flex;gap:0;border:1px solid var(--trait);border-radius:14px;background:var(--carte);box-shadow:var(--ombre);overflow:hidden}
+.kpi div{padding:10px 18px;text-align:center;border-left:1px solid var(--trait);min-width:96px}
+.kpi div:first-child{border-left:0}
+.kpi b{display:block;font:600 30px/1.1 "Cormorant Garamond",serif;color:var(--accent);font-variant-numeric:lining-nums}
+.kpi span{font-size:11.5px;color:var(--doux);letter-spacing:.04em}
+.kpi em{font-style:normal}.kpi .ok b{color:var(--vert)}.kpi .av b{color:var(--rouge)}
+.filet{max-width:1360px;margin:0 auto;padding:0 24px}.filet hr{border:0;border-top:1px solid var(--trait2);margin:6px 0 0}
+/* Grille */
+.cadre{display:grid;grid-template-columns:264px minmax(0,1fr);gap:22px;max-width:1360px;margin:0 auto;padding:16px 24px 28px}
+aside{position:sticky;top:12px;align-self:start;background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:14px 10px 12px;max-height:calc(100vh - 24px);overflow:auto;box-shadow:var(--ombre)}
+aside h2{font-size:19px;margin:2px 8px 8px;color:var(--encre)}
+aside .sur{margin:0 8px}
+aside ol{list-style:none;margin:0 0 6px;padding:0;counter-reset:n}
 aside li{counter-increment:n}
-aside button{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:center;width:100%;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:13.5px;min-height:36px}
-aside button::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;background:var(--c)}
-aside button:hover,aside button:focus-visible{background:#eef5fb}
-aside button.actif{background:#e3eff8;font-weight:700}
-aside .ex{margin-top:10px;border-top:1px solid var(--trait);padding-top:10px}
-aside .ex button::before{content:"★";background:#c0392b}
+aside button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:7px 8px;border-radius:10px;cursor:pointer;font-size:13.5px;line-height:1.3;min-height:40px;color:var(--encre)}
+aside button::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--c)}
+aside button:hover,aside button:focus-visible{background:var(--bleufond)}
+aside button.actif{background:#e2eef9;font-weight:700}
+aside .bloc{border-top:1px solid var(--trait);margin-top:8px;padding-top:10px}
+.chercher{margin:4px 8px 10px;position:relative}
+.chercher input{width:100%;font:inherit;font-size:14px;min-height:42px;border:1px solid var(--trait2);border-radius:11px;padding:8px 12px 8px 34px;background:#fbfdff;color:var(--encre)}
+.chercher input:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.chercher::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-52%);font-size:18px;color:var(--pale)}
 main{min-width:0}
-header h1{font:600 24px/1.2 Fraunces,serif;margin:0 0 4px}
-header p{margin:0 0 10px;color:var(--doux);max-width:78ch}
-.outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.seg{display:inline-flex;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:3px}
-.seg button,.btn{font:inherit;font-size:13.5px;border:0;background:transparent;color:var(--encre);padding:8px 12px;border-radius:9px;cursor:pointer;min-height:38px}
+.outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:3px;box-shadow:var(--ombre)}
+.seg button,.btn{font:inherit;font-size:14px;border:0;background:transparent;color:var(--encre);padding:8px 14px;border-radius:9px;cursor:pointer;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--fonc);color:#fff;font-weight:700}
 .seg button[data-c=biochimique][aria-pressed=true]{background:var(--bio)}
 .seg .lib{padding:8px 6px 8px 10px;color:var(--doux);font-size:12.5px;align-self:center}
-.btn{background:var(--carte);border:1px solid var(--trait)}
-.btn:hover,.seg button:hover{box-shadow:0 2px 8px rgba(29,58,85,.12)}
-.scene{position:relative;height:calc(100vh - 250px);min-height:460px;background:var(--carte);background:color-mix(in srgb,var(--carte) 55%,var(--fond));border:1px solid var(--trait);border-radius:16px;overflow:hidden;touch-action:none;cursor:grab}
+.btn{background:var(--carte);border:1px solid var(--trait);box-shadow:var(--ombre)}
+.btn:hover,.seg button:hover{background:var(--bleufond)}
+.seg button[aria-pressed=true]:hover{background:var(--fonc)}
+.esp{flex:1}
+.scene{position:relative;height:calc(100vh - 300px);min-height:500px;background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;touch-action:none;cursor:grab;box-shadow:var(--ombre);background-image:radial-gradient(circle at 1px 1px,#e4edf5 1px,transparent 0);background-size:22px 22px}
 .scene.glisse{cursor:grabbing}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 #monde{position:absolute;left:0;top:0;transform-origin:0 0}
-.n{position:absolute;background:#fff;border:1px solid #cfdbe6;border-left:5px solid var(--c);border-radius:7px;padding:5px 26px 6px 9px;cursor:pointer;box-shadow:0 1px 3px rgba(23,40,58,.08);transition:left .25s,top .25s,opacity .25s;user-select:none}
+/* Cases */
+.n{position:absolute;background:#fff;border:1px solid #d3dfea;border-left:4px solid var(--c);border-radius:9px;padding:6px 28px 7px 10px;cursor:pointer;box-shadow:0 1px 2px rgba(15,37,64,.06);transition:left .25s,top .25s,opacity .25s,box-shadow .15s;user-select:none}
 .capture .n{transition:none}
-.n .t{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.n .t{display:block;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .n .x{display:block;font-size:13.5px;line-height:1.25;color:var(--encre)}
 .n .d{display:block;font-size:11.5px;color:var(--doux);margin-top:2px}
-.n .p{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;line-height:16px;text-align:center;font-weight:700}
-.n.prod{border-style:dashed;border-left-style:solid;background:#fcfdfe}
-.n.prod .x{color:#3a4b5c}
-.n.racine{background:#1d3a55;border-color:#1d3a55}.n.racine .x{color:#fff;font-weight:700}.n.racine .t{color:#bcd3e6}
+.n .p{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;line-height:17px;text-align:center;font-weight:700}
+.n.prod{border-style:dashed;border-left-style:solid;background:#fbfdfe}
+.n.prod .x{color:#43566a}
+.n.racine{background:var(--encre);border-color:var(--encre)}.n.racine .x{color:#fff;font-weight:700}.n.racine .t{color:#a9c3da}
 .n.region .x{font-weight:700}
-.n:hover{box-shadow:0 4px 14px rgba(23,40,58,.18)}
+.n.pathologie .x{font-weight:700}
+.n.molecule{border-radius:20px;padding:6px 30px 7px 12px;background:linear-gradient(#fff,#f7fbff)}
+.n.molecule .x{font-weight:700}
+.n.molecule .p{background:transparent;color:var(--accent2);font-size:15px}
+.n .etat{position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 2px #fff}
+.n .etat.av{background:var(--rouge)}
+.n:hover{box-shadow:0 6px 18px rgba(15,37,64,.16)}
 .n.sel{outline:2px solid var(--c);outline-offset:2px}
-#bulle{position:fixed;z-index:80;max-width:340px;background:#fff;border:1px solid #cfdbe6;border-radius:12px;box-shadow:0 10px 30px rgba(23,40,58,.18);padding:10px 12px;font-size:13px;pointer-events:none;display:none}
-#bulle h4{margin:0 0 6px;font-size:13.5px;border-left:4px solid var(--c);padding-left:7px}
-#bulle dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 8px}
-#bulle dt{font-weight:700;color:var(--doux);font-size:11.5px;white-space:nowrap;padding-top:1px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--doux);align-items:center}
+.legende i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.legende .pt{width:22px;height:12px;border:1.5px dashed #7b8a99;background:#fff}
+.legende .rond{border-radius:50%}
+/* Infobulle à 4 rubriques */
+#bulle{position:fixed;z-index:80;max-width:360px;background:#fff;border:1px solid var(--trait2);border-radius:14px;box-shadow:0 14px 38px rgba(15,37,64,.2);padding:12px 14px;font-size:13px;pointer-events:none;display:none}
+#bulle h4{margin:0 0 8px;font-size:14px;border-left:4px solid var(--c);padding-left:8px}
+#bulle dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px}
+#bulle dt{font-weight:700;color:var(--accent);font-size:11px;letter-spacing:.04em;white-space:nowrap;padding-top:2px;text-transform:uppercase}
 #bulle dd{margin:0}
 #bulle dd.ap{color:#8a97a5;font-style:italic}
-#bulle .src{margin-top:6px;font-size:11px;color:var(--doux)}
-#fiche{position:fixed;left:8px;right:8px;bottom:8px;z-index:85;display:none;background:#fff;border:1px solid #cfdbe6;border-radius:14px;box-shadow:0 10px 30px rgba(23,40,58,.25);padding:12px 14px;font-size:13.5px}
-#fiche button{float:right;border:0;background:#eef3f8;border-radius:8px;padding:6px 10px;font:inherit;min-height:36px}
-.legende{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12.5px;color:var(--doux);align-items:center}
-.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
-.legende .pt{width:22px;height:12px;border:1.5px dashed #7b8a99;background:#fff}
+#bulle .src{margin-top:8px;padding-top:6px;border-top:1px solid var(--trait);font-size:11.5px;color:var(--doux)}
+#bulle .cta{margin-top:6px;font-size:12px;font-weight:700;color:var(--accent2)}
+#fiche{position:fixed;left:8px;right:8px;bottom:8px;z-index:85;display:none;background:#fff;border:1px solid var(--trait2);border-radius:14px;box-shadow:0 10px 30px rgba(15,37,64,.25);padding:12px 14px;font-size:13.5px;max-height:60vh;overflow:auto}
+#fiche .fermer{float:right;border:0;background:var(--bleufond);border-radius:8px;padding:6px 10px;font:inherit;min-height:38px}
+#fiche .ouvr{margin-top:8px;border:0;background:var(--accent);color:#fff;border-radius:9px;padding:9px 14px;font:inherit;font-weight:700;min-height:42px}
+/* Fenêtre centrale occultante : fiche molécule */
+dialog#mol{border:0;padding:0;width:min(1040px,calc(100vw - 32px));max-height:calc(100vh - 40px);border-radius:20px;background:#fff;color:var(--encre);box-shadow:0 30px 80px rgba(8,22,40,.35);overflow:hidden}
+dialog#mol::backdrop{background:rgba(10,26,46,.62);backdrop-filter:blur(3px)}
+.mf{display:flex;flex-direction:column;max-height:calc(100vh - 40px)}
+.mf-tete{position:relative;padding:22px 30px 18px;background:linear-gradient(180deg,#f2f8fd,#fff);border-bottom:1px solid var(--trait)}
+.mf-tete h2{font-size:38px;line-height:1.05;margin:4px 0 2px}
+.mf-tete .marque{font-size:16px;color:var(--doux)}
+.mf-tete .marque b{color:var(--encre)}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.puce{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bleufond);color:var(--accent);border:1px solid #d5e5f4}
+.puce.ok{background:#ecf7f1;color:var(--vert);border-color:#cfe9da;font-weight:700}
+.puce.av{background:var(--rougefond);color:var(--rouge);border-color:#f0d3d6;font-weight:700}
+.mf-x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--trait2);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--encre)}
+.mf-x:hover{background:var(--bleufond)}
+.mf-imp{position:absolute;right:68px;top:16px;height:44px;border-radius:22px;border:1px solid var(--trait2);background:#fff;padding:0 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--encre)}
+.mf-corps{overflow:auto;padding:22px 30px 26px}
+.mec{font-size:16px;line-height:1.55;margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--accent2);background:var(--bleufond);border-radius:0 12px 12px 0}
+.grille{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 28px;align-items:start}.col{display:grid;gap:20px;min-width:0}
+.sec h3{font-size:21px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.sec h3 small{font:700 10.5px "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pale)}
+.sec{min-width:0}
+.pos{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--trait);border-radius:12px;overflow:hidden;font-size:14px}
+.pos th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux);background:#f6f9fc;padding:8px 12px;border-bottom:1px solid var(--trait)}
+.pos td{padding:9px 12px;border-bottom:1px solid var(--trait);vertical-align:top}
+.pos tr:last-child td{border-bottom:0}
+.pos td:first-child{width:38%;color:var(--doux);font-weight:600}
+.num{color:var(--accent);font-weight:700;white-space:nowrap}
+.v{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--vert);border:1px solid #cfe9da;background:#ecf7f1;border-radius:6px;padding:0 5px;cursor:help;vertical-align:1px}
+.v.av{color:var(--rouge);border-color:#f0d3d6;background:var(--rougefond)}
+.adap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.adap div{border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font-size:13.5px;background:#fbfdff}
+.adap div b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:3px}
+.adap div.vide{color:var(--pale);font-style:italic}
+ul.l{margin:0;padding:0;list-style:none}
+ul.l li{position:relative;padding:6px 0 6px 18px;border-bottom:1px dashed var(--trait);font-size:14px}
+ul.l li:last-child{border-bottom:0}
+ul.l li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent2)}
+.sec.rouge h3{color:var(--rouge)}
+.sec.rouge ul.l li::before{background:var(--rouge)}
+.alerte{border:1px solid #f0d3d6;background:var(--rougefond);border-radius:14px;padding:12px 16px}
+.alerte h3{color:var(--rouge);font-size:19px;margin:0 0 6px}
+.alerte p{margin:0;font-weight:700;color:#7d1720}
+.info{border:1px solid #d5e5f4;background:var(--bleufond);border-radius:14px;padding:12px 16px}
+.info h3{color:var(--accent);font-size:19px;margin:0 0 6px}
+.info p{margin:0}
+.src{font-size:13px;color:var(--doux);border-top:1px solid var(--trait);margin-top:20px;padding-top:12px}
+.src a{color:var(--accent2)}
+.src .motif{color:var(--rouge);font-weight:700}
+.plein{grid-column:1/-1}
+/* Mobile */
 .mob{display:none}
-@media (max-width:860px){.cadre{grid-template-columns:1fr;padding:10px}aside{display:none}.mob{display:block;margin-bottom:8px}.mob select{font:inherit;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--trait);background:#fff;padding:6px 10px}header h1{font-size:20px}.scene{height:calc(100vh - 300px);min-height:420px}}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}aside,.outils,#barre-vial{display:none!important}.cadre{display:block}.scene{height:180mm;border:0}}
+@media (max-width:1100px){.tete{grid-template-columns:1fr}.kpi{justify-self:start}}
+@media (max-width:860px){.cadre{grid-template-columns:1fr;padding:10px 12px 20px}aside{display:none}.mob{display:grid;gap:8px;margin-bottom:10px}.mob select,.mob input{font:inherit;width:100%;min-height:44px;border-radius:11px;border:1px solid var(--trait2);background:#fff;padding:6px 12px}
+ .tete{padding:16px 14px 8px}.tete p{display:none}.kpi em.lg{display:none}#theme{display:none}.outils{gap:6px}.mf-tete .sur{padding-right:56px}.tete h1{font-size:30px}.tete p{font-size:14px}.kpi{width:100%}.kpi div{flex:1;min-width:0;padding:8px 6px}.kpi b{font-size:22px}.kpi span{font-size:10.5px}.filet{padding:0 14px}
+ .scene{height:calc(100vh - 260px);min-height:430px}.esp{display:none}
+ dialog#mol{width:100vw;max-width:100vw;max-height:100vh;height:100vh;border-radius:0;margin:0}.mf{max-height:100vh;height:100%}.mf-tete{padding:18px 16px 14px}.mf-tete h2{font-size:30px;padding-right:56px}.mf-corps{padding:16px}.grille{grid-template-columns:1fr}.adap{grid-template-columns:1fr}.mf-imp{display:none}.pos td:first-child{width:42%}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}aside,.outils,#barre-vial,.mob{display:none!important}.cadre{display:block}.scene{height:170mm;border:0;box-shadow:none}
+ body.imp-fiche .tete,body.imp-fiche .filet,body.imp-fiche .cadre{display:none}dialog#mol{position:static;width:100%;max-height:none;box-shadow:none;border-radius:0}.mf,.mf-corps{max-height:none;overflow:visible}.mf-x,.mf-imp{display:none}}
 </style></head><body data-theme="ciel">
 <script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js" defer></script>
+<header class="tete">
+ <div><div class="sur">Pharmacologie systémique · pratique suisse</div>
+ <h1 class="titre">Système cardiovasculaire</h1>
+ <p>Le réseau descend de la région du corps vers la structure malade, la famille d'atteinte VIT DIT CAFÉ, la pathologie, l'axe thérapeutique, la classe, puis la molécule disponible en Suisse. Le survol d'une case affiche sa fiche courte ; le clic sur une molécule ouvre sa fiche complète, dont chaque posologie vient de l'information professionnelle Swissmedic (AIPS).</p></div>
+ <div class="kpi" id="kpi"></div>
+</header>
+<div class="filet"><hr></div>
 <div class="cadre">
-<aside aria-label="Sommaire des régions"><h2>Régions du corps</h2><ol id="som"></ol>
-<div class="ex"><ol><li><button id="exBtn" style="--c:#c0392b">Exemple complet : cardiopathie ischémique</button></li></ol></div></aside>
+<aside aria-label="Sommaire">
+ <div class="chercher"><input id="q" list="dl" placeholder="Chercher une molécule…" aria-label="Chercher une molécule"></div><datalist id="dl"></datalist>
+ <div class="sur">Système produit</div><h2 class="titre">Pathologies cardiovasculaires</h2><ol id="pat"></ol>
+ <div class="bloc"><div class="sur">Charpente</div><h2 class="titre">Régions du corps</h2><ol id="som"></ol></div>
+</aside>
 <main>
-<header><h1>Pharmacologie systémique</h1>
-<p>Le réseau descend de la région du corps vers ses structures, puis vers les dix familles d'atteintes VIT DIT CAFÉ, les pathologies et les classes de médicaments. Un clic ouvre ou referme une case ; le survol affiche sa fiche. Ce squelette ne contient encore aucune posologie.</p></header>
-<div class="mob"><select id="somMob" aria-label="Aller à une région"><option value="">Aller à une région…</option></select></div>
+<div class="mob"><select id="patMob" aria-label="Aller à une pathologie"><option value="">Aller à une pathologie cardiovasculaire…</option></select><input id="qMob" list="dl" placeholder="Chercher une molécule…" aria-label="Chercher une molécule"></div>
 <div class="outils">
- <div class="seg" role="group" aria-label="Classification des médicaments"><span class="lib">Classes :</span><button data-c="fonctionnelle" aria-pressed="true">Fonctionnelle</button><button data-c="biochimique" aria-pressed="false">Biochimique</button></div>
+ <div class="seg" role="group" aria-label="Classification des médicaments"><span class="lib">Classes</span><button data-c="fonctionnelle" aria-pressed="true">Fonctionnelle</button><button data-c="biochimique" aria-pressed="false">Biochimique</button></div>
+ <span class="esp"></span>
  <button class="btn" id="reset" title="Un clic replie le dernier circuit ouvert ; un double-clic replie tout">↺ Replier</button>
  <button class="btn" id="theme" title="Changer le fond clair">◐ Fond : ciel</button>
  <button class="btn" id="zm" aria-label="Dézoomer">−</button><button class="btn" id="zp" aria-label="Zoomer">+</button>
@@ -82,57 +175,66 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 <div class="legende" id="leg"></div>
 </main></div>
 <div id="bulle"></div><div id="fiche"></div>
+<dialog id="mol" aria-labelledby="molTitre"></dialog>
 <script>
 "use strict";
-const LARG = {racine:170, region:200, structure:210, age:170, bloc:230, famille:214, pathologie:240, axe:230, classe:260};
-const TYPE = {racine:"Réseau", region:"Région", structure:"Structure", age:"Groupe d'âge", bloc:"Bloc CIM-10", famille:"VIT DIT CAFÉ", pathologie:"Pathologie", axe:"Axe", classe:"Classe"};
+const LARG = {racine:170, region:200, structure:210, age:170, bloc:230, famille:200, pathologie:250, axe:230, classe:250, molecule:196};
+const TYPE = {racine:"Réseau", region:"Région", structure:"Structure", age:"Groupe d'âge", bloc:"Bloc CIM-10", famille:"VIT DIT CAFÉ", pathologie:"Pathologie", axe:"Axe", classe:"Classe", molecule:"Molécule"};
 const GAPX = 58, GAPY = 9;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const H = new URLSearchParams(location.hash.slice(1).replace(/,/g, "%2C"));
 const st = {classif: H.get("classif") || "fonctionnelle", ouverts: new Set(), pile: [], tx: 20, ty: 20, k: 1};
-let N = {}, K = {}, D = null, EXID = null;
+let N = {}, K = {}, D = null, MOL = {}, PATHOS = [];
 const sc = document.getElementById("scene"), monde = document.getElementById("monde"), cv = document.getElementById("cv"), ctx = cv.getContext("2d");
-const bulle = document.getElementById("bulle"), fiche = document.getElementById("fiche");
+const bulle = document.getElementById("bulle"), fiche = document.getElementById("fiche"), dlg = document.getElementById("mol");
 if (H.has("capture")) document.body.classList.add("capture");
 
-fetch("squelette.json").then(r => r.json()).then(j => {
-  D = j;
-  j.nodes.forEach(n => { N[n.id] = n; if (n.exemple) EXID = n.id; (K[n.parent] = K[n.parent] || []).push(n.id); });
+Promise.all([fetch("squelette.json").then(r => r.json()), fetch("molecules.json").then(r => r.json())]).then(([j, m]) => {
+  D = j; m.elements.forEach(x => MOL[x.id] = x);
+  j.nodes.forEach(n => { N[n.id] = n; (K[n.parent] = K[n.parent] || []).push(n.id); if (n.niveau === "pathologie") PATHOS.push(n.id); });
+  if (sc.clientWidth < 800) Object.assign(LARG, {pathologie:200, axe:178, classe:200, molecule:168});
   construire();
-  if (H.has("exemple")) ouvrirExemple(); else ouvrir("racine");
+  ouvrir("racine");
+  const ex = PATHOS[0];
+  if (H.has("exemple")) ouvrirPatho(ex, false);
   (H.get("ouvrir") || "").split(",").filter(x => N[x]).forEach(x => chemin(x));
   if (H.has("tout")) Object.keys(K).forEach(id => N[id] && st.ouverts.add(id));
-  rendre(); if (H.has("exemple")) focus(EXID); else if (H.get("ouvrir")) focus(H.get("ouvrir").split(",").pop()); else cadrer();
-  if (H.get("bulle") && N[H.get("bulle")]) { const el = document.querySelector(`[data-id="${CSS.escape(H.get("bulle"))}"]`); montrer(N[H.get("bulle")], el.getBoundingClientRect()); }
-  window.PRET = true;
-}).catch(e => { sc.innerHTML = `<p style="padding:20px">Le fichier squelette.json n'a pas pu être chargé : ${esc(e.message)}</p>`; });
+  if (H.get("patho")) { const p = PATHOS.find(x => x.endsWith("__" + H.get("patho"))); if (p) ouvrirPatho(p, H.has("classes")); }
+  rendre();
+  if (H.get("patho")) { const p = PATHOS.find(x => x.endsWith("__" + H.get("patho"))); p && focus(p); }
+  else if (H.has("exemple")) focus(ex); else if (H.get("ouvrir")) focus(H.get("ouvrir").split(",").pop()); else cadrer();
+  if (H.get("bulle") && N[H.get("bulle")]) { const el = document.querySelector(`[data-id="${CSS.escape(H.get("bulle"))}"]`); el && montrer(N[H.get("bulle")], el.getBoundingClientRect()); }
+  if (H.get("fiche") && MOL[H.get("fiche")]) ouvrirFiche(H.get("fiche"));
+  window.PRET = true; document.title = document.title;
+}).catch(e => { sc.innerHTML = `<p style="padding:20px">Les données n'ont pas pu être chargées : ${esc(e.message)}</p>`; });
 
 function enfants(id) { return (K[id] || []).filter(c => !N[c].classif || N[c].classif === st.classif); }
-function visibles() {
-  const v = []; const pass = id => { v.push(id); if (st.ouverts.has(id)) enfants(id).forEach(pass); }; pass("racine"); return v;
-}
+function visibles() { const v = []; const pass = id => { v.push(id); if (st.ouverts.has(id)) enfants(id).forEach(pass); }; pass("racine"); return v; }
 function construire() {
-  const som = document.getElementById("som"), mob = document.getElementById("somMob");
-  enfants("racine").forEach(id => {
-    const n = N[id], li = document.createElement("li"), b = document.createElement("button");
-    b.textContent = n.text; b.style.setProperty("--c", n.color); b.dataset.id = id; b.onclick = () => allerRegion(id);
-    li.append(b); som.append(li);
-    mob.insertAdjacentHTML("beforeend", `<option value="${id}">${esc(n.text)}</option>`);
-  });
-  mob.onchange = () => mob.value && allerRegion(mob.value);
-  document.getElementById("exBtn").onclick = () => { ouvrirExemple(); rendre(); focus(EXID); };
+  const mols = Object.values(MOL), ok = mols.filter(x => x.statut === "Vérifié AIPS").length;
+  const nb = niv => D.nodes.filter(n => n.niveau === niv && n.classif !== "biochimique").length;
+  document.getElementById("kpi").innerHTML = `<div><b>${PATHOS.length}</b><span>pathologies</span></div><div><b>${new Set(D.nodes.filter(n => n.niveau === "classe" && n.classif === "fonctionnelle").map(n => n.text)).size}</b><span>classes</span></div><div><b>${mols.length}</b><span>molécules</span></div><div class="ok"><b>${ok}</b><span><em class="lg">posologies </em>AIPS</span></div><div class="av"><b>${mols.length - ok}</b><span>à vérifier</span></div>`;
+  const pat = document.getElementById("pat"), pm = document.getElementById("patMob");
+  PATHOS.forEach(id => { const n = N[id], li = document.createElement("li"), b = document.createElement("button");
+    b.textContent = n.text; b.style.setProperty("--c", n.color); b.dataset.id = id; b.onclick = () => { ouvrirPatho(id, false); rendre(); focus(id); marquer(id); };
+    li.append(b); pat.append(li); pm.insertAdjacentHTML("beforeend", `<option value="${id}">${esc(n.text)}</option>`); });
+  pm.onchange = () => { if (pm.value) { ouvrirPatho(pm.value, false); rendre(); focus(pm.value); } };
+  const som = document.getElementById("som");
+  enfants("racine").forEach(id => { const n = N[id], li = document.createElement("li"), b = document.createElement("button");
+    b.textContent = n.text; b.style.setProperty("--c", n.color); b.dataset.id = id; b.onclick = () => allerRegion(id); li.append(b); som.append(li); });
+  document.getElementById("dl").innerHTML = mols.map(x => `<option value="${esc(x.dci.split(" (")[0])} — ${esc(x.marque)}">`).join("");
+  ["q", "qMob"].forEach(i => { const q = document.getElementById(i); q.onchange = () => { const v = q.value.split(" — ")[0].trim().toLowerCase(); const x = mols.find(m => m.dci.split(" (")[0].toLowerCase() === v); if (x) { ouvrirFiche(x.id); q.value = ""; } }; });
   document.querySelectorAll(".seg button").forEach(b => b.onclick = () => basculer(b.dataset.c));
   majSeg();
   const rs = document.getElementById("reset"); let tmr = null;
   rs.onclick = () => { clearTimeout(tmr); tmr = setTimeout(() => { const d = st.pile.pop(); if (d) { fermer(d); rendre(); } }, 230); };
   rs.ondblclick = () => { clearTimeout(tmr); st.ouverts = new Set(["racine"]); st.pile = []; rendre(); cadrer(); };
-  const th = ["ciel", "blanc", "vert"], nm = {ciel:"ciel", blanc:"blanc", vert:"vert pâle"};
-  document.getElementById("theme").onclick = e => { const i = (th.indexOf(document.body.dataset.theme) + 1) % 3; document.body.dataset.theme = th[i]; e.target.textContent = "◐ Fond : " + nm[th[i]]; dessiner(); };
+  const th = ["ciel", "blanc"], nm = {ciel:"ciel", blanc:"blanc"};
+  document.getElementById("theme").onclick = e => { const i = (th.indexOf(document.body.dataset.theme) + 1) % th.length; document.body.dataset.theme = th[i]; e.currentTarget.textContent = "◐ Fond : " + nm[th[i]]; dessiner(); };
   document.getElementById("zp").onclick = () => zoom(1.2, sc.clientWidth / 2, sc.clientHeight / 2);
   document.getElementById("zm").onclick = () => zoom(1 / 1.2, sc.clientWidth / 2, sc.clientHeight / 2);
   document.getElementById("leg").innerHTML = D._meta.familles.map(f => `<span style="--c:${f.couleur}"><i></i>${esc(f.lettre)} ${esc(f.famille)}</span>`).join("") +
-    `<span style="--c:var(--fonc)"><i></i>Classe fonctionnelle</span><span style="--c:var(--bio)"><i></i>Classe biochimique</span><span><i class="pt"></i>Case à produire</span>`;
-  // déplacement et zoom
+    `<span style="--c:var(--fonc)"><i></i>Vue fonctionnelle</span><span style="--c:var(--bio)"><i></i>Vue biochimique</span><span style="--c:var(--vert)"><i class="rond"></i>Posologie AIPS vérifiée</span><span style="--c:var(--rouge)"><i class="rond"></i>À vérifier (AIPS)</span><span><i class="pt"></i>Case à produire</span>`;
   let drag = null;
   sc.addEventListener("pointerdown", e => { if (e.target.closest(".n")) return; drag = {x: e.clientX, y: e.clientY, tx: st.tx, ty: st.ty}; sc.setPointerCapture(e.pointerId); sc.classList.add("glisse"); });
   sc.addEventListener("pointermove", e => { if (!drag) return; st.tx = drag.tx + e.clientX - drag.x; st.ty = drag.ty + e.clientY - drag.y; appliquer(); });
@@ -140,16 +242,18 @@ function construire() {
   sc.addEventListener("wheel", e => { e.preventDefault(); const r = sc.getBoundingClientRect();
     if (e.ctrlKey || e.metaKey) zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX - r.left, e.clientY - r.top);
     else { st.tx -= e.shiftKey ? e.deltaY : e.deltaX; st.ty -= e.shiftKey ? 0 : e.deltaY; appliquer(); } }, {passive: false});
-  addEventListener("resize", () => { appliquer(); });
+  addEventListener("resize", () => appliquer());
+  dlg.addEventListener("close", () => { document.body.classList.remove("imp-fiche"); if (dlg._retour) dlg._retour.focus?.(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 }
+function marquer(id) { document.querySelectorAll("aside button[data-id]").forEach(b => b.classList.toggle("actif", b.dataset.id === id)); }
 function majSeg() { document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.classif)); }
-function basculer(c) { st.classif = c; majSeg(); rendre(); }
+function basculer(c) { st.classif = c; majSeg(); rendre(); const p = [...st.ouverts].reverse().find(x => N[x].niveau === "pathologie"); p ? focus(p) : 0; }
 function ouvrir(id) { if (!st.ouverts.has(id) && enfants(id).length) { st.ouverts.add(id); st.pile.push(id); } }
 function fermer(id) { st.ouverts.delete(id); const f = x => (K[x] || []).forEach(c => { st.ouverts.delete(c); f(c); }); f(id); st.pile = st.pile.filter(x => st.ouverts.has(x)); }
 function chemin(id) { const p = []; let x = id; while (x) { p.unshift(x); x = N[x].parent; } p.forEach(ouvrir); }
-function ouvrirExemple() { chemin(EXID); (K[EXID] || []).forEach(a => { if ((K[a] || []).length) st.ouverts.add(a); }); }
-function allerRegion(id) { st.ouverts = new Set(["racine"]); st.pile = []; ouvrir(id); rendre(); focus(id);
-  document.querySelectorAll("aside button[data-id]").forEach(b => b.classList.toggle("actif", b.dataset.id === id)); }
+function ouvrirPatho(id, classes) { st.ouverts = new Set(["racine"]); st.pile = []; chemin(id); (K[id] || []).forEach(a => { st.ouverts.add(a); if (classes) (K[a] || []).forEach(c => st.ouverts.add(c)); }); }
+function allerRegion(id) { st.ouverts = new Set(["racine"]); st.pile = []; ouvrir(id); rendre(); focus(id); marquer(id); }
 
 const EL = {};
 function rendre() {
@@ -158,20 +262,20 @@ function rendre() {
   vis.forEach(id => {
     const n = N[id]; let el = EL[id];
     if (!el) {
-      el = document.createElement("div"); el.className = `n ${n.niveau}` + (n.aProduire ? " prod" : ""); el.dataset.id = id;
+      el = document.createElement("div"); el.className = `n ${n.niveau}` + (n.aProduire && n.niveau !== "molecule" ? " prod" : ""); el.dataset.id = id;
       el.style.setProperty("--c", n.color); el.style.width = LARG[n.niveau] + "px";
-      el.innerHTML = `<span class="t">${esc(TYPE[n.niveau])}${n.aProduire ? " · à produire" : ""}</span><span class="x">${esc(n.text)}</span>${n.dci ? `<span class="d">${esc(n.dci)}</span>` : ""}<span class="p" hidden>+</span>`;
+      const sous = n.niveau === "molecule" ? n.marque : n.dci;
+      el.innerHTML = `<span class="t">${esc(TYPE[n.niveau])}${n.aProduire && n.niveau !== "molecule" ? " · à produire" : ""}</span><span class="x">${esc(n.text)}</span>${sous ? `<span class="d">${esc(sous)}</span>` : ""}` +
+        (n.niveau === "molecule" ? `<span class="etat${n.statut === "Vérifié AIPS" ? "" : " av"}" title="${esc(n.statut)}"></span><span class="p">›</span>` : `<span class="p" hidden>+</span>`);
       el.onclick = e => clic(id, e); el.onpointerenter = e => { if (e.pointerType !== "touch") montrer(n, el.getBoundingClientRect()); };
       el.onpointerleave = () => bulle.style.display = "none";
       const pere = EL[n.parent]; if (pere) { el.style.left = pere.style.left; el.style.top = pere.style.top; }
       monde.append(el); EL[id] = el;
     }
-    const plus = el.querySelector(".p"), a = enfants(id).length > 0;
-    plus.hidden = !a; plus.textContent = st.ouverts.has(id) ? "−" : "+";
+    if (n.niveau !== "molecule") { const plus = el.querySelector(".p"), a = enfants(id).length > 0; plus.hidden = !a; plus.textContent = st.ouverts.has(id) ? "−" : "+"; }
   });
   disposer(vis); dessiner();
 }
-// Arbre ordonné : colonnes par profondeur, parent centré sur le bloc de ses enfants.
 let POS = {};
 function disposer(vis) {
   POS = {}; const prof = {}, colW = [];
@@ -186,7 +290,6 @@ function disposer(vis) {
     POS[id] = {x: colX[prof[id]], y, w: LARG[N[id].niveau], h};
   };
   place("racine");
-  // groupe des enfants séparé d'un pas supplémentaire quand on change de parent : déjà assuré par GAPY
   vis.forEach(id => { const p = POS[id]; EL[id].style.left = p.x + "px"; EL[id].style.top = p.y + "px"; });
 }
 function dessiner() {
@@ -194,55 +297,104 @@ function dessiner() {
   cv.width = r.width * dpr; cv.height = r.height * dpr;
   ctx.setTransform(dpr * st.k, 0, 0, dpr * st.k, dpr * st.tx, dpr * st.ty);
   ctx.clearRect(-st.tx / st.k, -st.ty / st.k, r.width / st.k, r.height / st.k);
-  ctx.lineWidth = 1.6; ctx.globalAlpha = .9;
+  ctx.lineWidth = 1.5; ctx.globalAlpha = .85;
   Object.keys(POS).forEach(id => {
     if (!st.ouverts.has(id)) return;
     const ch = enfants(id).filter(c => POS[c]); if (!ch.length) return;
     const p = POS[id], px = p.x + p.w, py = p.y + p.h / 2, bx = px + GAPX * 0.4;
     const ys = ch.map(c => POS[c].y + POS[c].h / 2);
     ctx.strokeStyle = N[id].color; ctx.fillStyle = N[id].color;
-    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, py);
-    ctx.moveTo(bx, Math.min(py, ...ys)); ctx.lineTo(bx, Math.max(py, ...ys)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, py); ctx.moveTo(bx, Math.min(py, ...ys)); ctx.lineTo(bx, Math.max(py, ...ys)); ctx.stroke();
     ctx.beginPath(); ctx.arc(bx, py, 3, 0, 7); ctx.fill();
-    ch.forEach((c, i) => {
-      const q = POS[c], y = ys[i], ex = q.x - 1;
+    ch.forEach((c, i) => { const q = POS[c], y = ys[i], ex = q.x - 1;
       ctx.strokeStyle = ctx.fillStyle = N[c].color;
       ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(ex - 8, y); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(ex, y); ctx.lineTo(ex - 9, y - 4.5); ctx.lineTo(ex - 9, y + 4.5); ctx.closePath(); ctx.fill();
-    });
+      ctx.beginPath(); ctx.moveTo(ex, y); ctx.lineTo(ex - 9, y - 4.5); ctx.lineTo(ex - 9, y + 4.5); ctx.closePath(); ctx.fill(); });
   });
   monde.style.transform = `translate(${st.tx}px,${st.ty}px) scale(${st.k})`;
 }
 function appliquer() { dessiner(); bulle.style.display = "none"; }
 function zoom(f, cx, cy) { const k = Math.min(2.2, Math.max(.3, st.k * f)); st.tx = cx - (cx - st.tx) * k / st.k; st.ty = cy - (cy - st.ty) * k / st.k; st.k = k; appliquer(); }
 function boite(ids) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ids.forEach(i => { const p = POS[i]; if (!p) return; x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + p.w); y1 = Math.max(y1, p.y + p.h); }); return {x0, y0, x1, y1}; }
-function cadrer() { // tout le visible tient dans la scène
+function cadrer() {
   const b = boite(Object.keys(POS)), W = sc.clientWidth, Hh = sc.clientHeight;
-  st.k = Math.min(1, (W - 30) / (b.x1 - b.x0), (Hh - 30) / (b.y1 - b.y0)); st.k = Math.max(st.k, .45);
+  st.k = Math.max(.45, Math.min(1, (W - 30) / (b.x1 - b.x0), (Hh - 30) / (b.y1 - b.y0)));
   st.tx = 15 - b.x0 * st.k + Math.max(0, (W - 30 - (b.x1 - b.x0) * st.k) / 2); st.ty = 15 - b.y0 * st.k + Math.max(0, (Hh - 30 - (b.y1 - b.y0) * st.k) / 2); appliquer();
 }
-function focus(id) { // montre la case et ses enfants visibles
+function focus(id) {
   const ids = [], desc = x => { ids.push(x); if (st.ouverts.has(x)) enfants(x).forEach(desc); }; desc(id); const b = boite(ids), W = sc.clientWidth, Hh = sc.clientHeight;
-  const k = Math.max(.45, Math.min(1, (W - 30) / (b.x1 - b.x0), (Hh - 30) / (b.y1 - b.y0))); st.k = k;
+  const kmin = W < 600 ? .62 : W < 800 ? .72 : .82, k = Math.max(kmin, Math.min(1, (W - 30) / (b.x1 - b.x0), (Hh - 30) / (b.y1 - b.y0))); st.k = k;
   st.tx = (W - (b.x1 - b.x0) * k) / 2 - b.x0 * k; if (st.tx + b.x0 * k < 10) st.tx = 10 - b.x0 * k;
-  const hh = (b.y1 - b.y0) * k; st.ty = hh < Hh - 30 ? (Hh - hh) / 2 - b.y0 * k : 15 - b.y0 * k; appliquer();
+  const hh = (b.y1 - b.y0) * k, py = POS[id] ? POS[id].y + POS[id].h / 2 : b.y0; st.ty = hh < Hh - 30 ? (Hh - hh) / 2 - b.y0 * k : Math.min(15 - b.y0 * k, Math.max(Hh - 15 - b.y1 * k, Hh * .3 - py * k)); appliquer();
 }
+const tactile = () => matchMedia("(hover:none)").matches;
 function clic(id, e) {
-  if (enfants(id).length) { if (st.ouverts.has(id)) fermer(id); else ouvrir(id); rendre(); if (st.ouverts.has(id)) focus(id); }
+  const n = N[id];
   document.querySelectorAll(".n.sel").forEach(x => x.classList.remove("sel")); EL[id] && EL[id].classList.add("sel");
-  if (e.pointerType === "touch" || matchMedia("(hover:none)").matches) { fiche.innerHTML = `<button onclick="this.parentNode.style.display='none'">Fermer</button>` + contenu(N[id]); fiche.style.display = "block"; }
+  if (n.niveau === "molecule") { bulle.style.display = "none"; if (e.pointerType === "touch" || tactile()) { montrerFicheCourte(n); } else ouvrirFiche(n.mol, EL[id]); return; }
+  if (enfants(id).length) { if (st.ouverts.has(id)) fermer(id); else ouvrir(id); rendre(); if (st.ouverts.has(id)) focus(id); }
+  if (e.pointerType === "touch" || tactile()) montrerFicheCourte(n);
+}
+function montrerFicheCourte(n) {
+  fiche.innerHTML = `<button class="fermer" onclick="this.parentNode.style.display='none'">Fermer</button>` + contenu(n) +
+    (n.niveau === "molecule" ? `<button class="ouvr" onclick="ouvrirFiche('${n.mol}')">Ouvrir la fiche complète</button>` : "");
+  fiche.style.display = "block";
 }
 function contenu(n) {
   const b = n.bulle, r = [["Ce que c'est", b.def], ["Pourquoi ici", b.pourquoi], ["Confusion possible", b.confusion], ["À retenir", b.retenir]];
-  return `<h4 style="--c:${n.color}">${esc(n.text)}</h4><dl>${r.map(([t, v]) => `<dt>${t}</dt><dd class="${v === "À produire." ? "ap" : ""}">${esc(v)}</dd>`).join("")}</dl>` +
-    (n.dci ? `<div class="src">Exemples (DCI, nom suisse) : ${esc(n.dci)} — posologie à produire depuis l'AIPS.</div>` : "") +
-    (n.source ? `<div class="src">Source : ${esc(n.source)}</div>` : "") +
-    (n.niveau === "famille" && n.aProduire ? `<div class="src">Les pathologies et leurs classes (fonctionnelles et biochimiques) restent à produire.</div>` : "");
+  return `<h4 style="--c:${n.color}">${esc(n.text)}${n.marque ? ` <span style="font-weight:400;color:var(--doux)">· ${esc(n.marque)}</span>` : ""}</h4><dl>${r.map(([t, v]) => `<dt>${t}</dt><dd class="${v === "À produire." ? "ap" : ""}">${esc(v)}</dd>`).join("")}</dl>` +
+    (n.dci && n.niveau === "classe" ? `<div class="src">Molécules suisses : ${esc(n.dci)}</div>` : "") +
+    (n.source ? `<div class="src">${esc(n.source)}</div>` : "") +
+    (n.niveau === "molecule" ? `<div class="cta">Clic : ouvrir la fiche complète (posologie AIPS)</div>` : "") +
+    (n.niveau === "famille" && n.aProduire ? `<div class="src">Les pathologies et leurs classes restent à produire.</div>` : "");
 }
 function montrer(n, r) {
   bulle.innerHTML = contenu(n); bulle.style.display = "block";
   const bw = bulle.offsetWidth, bh = bulle.offsetHeight;
   let x = r.right + 10, y = r.top; if (x + bw > innerWidth - 8) x = Math.max(8, r.left - bw - 10); if (y + bh > innerHeight - 8) y = innerHeight - bh - 8;
   bulle.style.left = x + "px"; bulle.style.top = Math.max(8, y) + "px";
+}
+// ——— Fiche molécule (fenêtre centrale occultante) ———
+const NUM = /(\d+(?:[,.]\d+)?(?:\s?[–-]\s?\d+(?:[,.]\d+)?)?\s?(?:mg\/kg|mg|µg|U\.I\.\/kg(?:\/h)?|U\.I\.|ml\/min(?:\/1,73 m²)?|mmol\/l|µmol\/l|kg|×\/j|h|min|jours?|semaines?|mois|ans|%))/g;
+const fort = s => esc(s).replace(NUM, '<span class="num">$1</span>');
+const marqueV = x => x.verifie ? `<span class="v" title="Extrait AIPS : « ${esc(x.preuveAIPS)} »">✓ AIPS</span>` : `<span class="v av" title="Aucun extrait AIPS lu">À vérifier</span>`;
+function classesDe(mid) { return [...new Set(D.nodes.filter(n => n.mol === mid && n.classif === "fonctionnelle").map(n => N[n.parent].text))]; }
+function pathosDe(mid) { return [...new Set(D.nodes.filter(n => n.mol === mid && n.classif === "fonctionnelle").map(n => { let x = n.id; while (N[x].niveau !== "pathologie") x = N[x].parent; return N[x].text; }))]; }
+function ouvrirFiche(mid, retour) {
+  const m = MOL[mid]; if (!m) return; fiche.style.display = "none";
+  const ok = m.statut === "Vérifié AIPS", nom = m.dci.split(" (")[0], suite = m.dci.includes(" (") ? m.dci.slice(m.dci.indexOf(" (")) : "";
+  const ad = {rein: "Rein", foie: "Foie", age: "Âge"};
+  const liste = (xs) => `<ul class="l">${xs.map(x => `<li>${fort(x.texte)} ${marqueV(x)}</li>`).join("")}</ul>`;
+  dlg.innerHTML = `<div class="mf">
+  <div class="mf-tete"><div class="sur">Fiche molécule · système cardiovasculaire</div>
+   <h2 class="titre" id="molTitre">${esc(nom.charAt(0).toUpperCase() + nom.slice(1))}<span style="font-size:.55em;color:var(--doux)">${esc(suite)}</span></h2>
+   <div class="marque">Nom de marque suisse : <b>${esc(m.marque)}</b></div>
+   <div class="puces"><span class="puce ${ok ? "ok" : "av"}">${ok ? "✓ Posologie vérifiée sur l'AIPS" : "⚠ À vérifier (AIPS)"}</span>${classesDe(mid).map(c => `<span class="puce">${esc(c)}</span>`).join("")}</div>
+   <button class="mf-imp" onclick="document.body.classList.add('imp-fiche');print()">Imprimer</button><button class="mf-x" aria-label="Fermer la fiche" onclick="this.closest('dialog').close()">×</button></div>
+  <div class="mf-corps">
+   <p class="mec">${esc(m.mecanisme)}</p>
+   <div class="grille">
+    <div class="col">
+    <section class="sec"><h3 class="titre">Posologie adulte <small>AIPS</small></h3>
+     <table class="pos"><thead><tr><th>Situation</th><th>Dose · voie · rythme</th></tr></thead><tbody>${m.posologie.map(p => `<tr><td>${esc(p.situation)}</td><td>${p.dose === "À vérifier (AIPS)" ? `<b style="color:var(--rouge)">À vérifier (AIPS)</b>` : fort(p.dose)} ${marqueV(p)}</td></tr>`).join("")}</tbody></table></section>
+    <section class="sec"><h3 class="titre">Adaptations</h3>
+     <div class="adap">${Object.keys(ad).map(k => m.adaptation[k] ? `<div><b>${ad[k]}</b>${fort(m.adaptation[k].texte)} ${marqueV(m.adaptation[k])}</div>` : `<div class="vide"><b>${ad[k]}</b>L'AIPS ne prévoit pas d'adaptation spécifique retenue ici.</div>`).join("")}</div></section>
+    <section class="sec"><h3 class="titre">Effets indésirables clés</h3>${liste(m.EI)}</section>
+    </div>
+    <div class="col">
+    <div class="alerte"><h3 class="titre">Piège d'examen</h3><p>${esc(m.piege)}</p></div>
+    <section class="sec rouge"><h3 class="titre">Contre-indications majeures</h3>${liste(m.CI)}</section>
+    <section class="sec rouge"><h3 class="titre">Interactions dangereuses</h3>${liste(m.interactions)}</section>
+    <div class="info"><h3 class="titre">Confusion possible</h3><p>${esc(m.confusion)}</p></div>
+    <section class="sec"><h3 class="titre">Indications dans ce réseau</h3><ul class="l">${pathosDe(mid).map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>
+    </div>
+   </div>
+   <div class="src">${m.sources.length ? m.sources.map(s => `<div><b>Source :</b> ${esc(s.source)} — <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.produit)}</a>, ${esc(s.titulaire)}, autorisation n° ${esc(s.autorisation)} ; mise à jour de l'information : ${esc(s.miseAJour)} ; consultée le ${esc(s.consulte)}.</div>`).join("") : ""}
+   ${m.motif ? `<div class="motif">À vérifier (AIPS) : ${esc(m.motif)}</div>` : ""}
+   <div style="margin-top:4px">Chaque pastille « ✓ AIPS » affiche au survol l'extrait exact de l'AIPS qui fonde la ligne ; le script <code>verifier_aips_cardio.py</code> recontrôle ces extraits.</div></div>
+  </div></div>`;
+  dlg._retour = retour || document.activeElement;
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector(".mf-corps").scrollTop = 0; dlg.querySelector(".mf-x").focus();
 }
 </script></body></html>
