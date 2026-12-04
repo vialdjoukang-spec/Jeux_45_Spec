@@ -15,9 +15,11 @@ h2{font:600 16px "Atkinson Hyperlegible Next",sans-serif;margin:20px 0 8px;color
 #fen{display:none;position:fixed;z-index:60;top:5vh;left:50%;transform:translateX(-50%);width:min(780px,94vw);max-height:88vh;overflow:auto;background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 #fen h3{font:600 18px "Atkinson Hyperlegible Next",sans-serif;margin:0 0 8px}#fen .cas{background:#f1f7ec;border-radius:10px;padding:9px 12px;margin:0 0 10px}
 #fen h4{margin:14px 0 4px;color:#1f5fa8}#fen p{text-align:justify;hyphens:auto;text-wrap:pretty}#fen .cas{font-weight:700;color:#1d3a55}#fen .src{font-size:12px;color:#5b6b7c}#fermer{float:right;border:0;background:#eef3ea;border-radius:8px;padding:4px 10px;cursor:pointer}
+@media (max-width:720px){.cadre{grid-template-columns:minmax(0,1fr);padding:12px}nav.som{position:static;max-height:none}}
 @media print{nav.som,#voile{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js" defer></script>
+<script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/ponts.js" defer></script>
 <div class="cadre"><nav class="som"><b>Disciplines</b><ol id="som"></ol></nav>
 <main><h1>Sciences transversales</h1><p class="but">Chaque leçon part d'un cas suisse et se termine par une décision. Seules les leçons auditées apparaissent ici ; cliquez sur une leçon pour l'ouvrir.</p><div id="liste"></div></main></div>
 <div id="voile"></div><div id="fen"></div>
@@ -30,12 +32,16 @@ fetch("lecons.json").then(r => r.json()).then(L => {
   document.getElementById("liste").innerHTML = ds.map((d, i) => `<h2 id="d${i}">${esc(d)}</h2>` + par[d].map(l => `<div class="lec" data-id="${l.id}"><b>${esc(l.titre)}</b><small>${esc(l.cas).slice(0, 140)}…</small></div>`).join("")).join("");
   const fen = document.getElementById("fen"), voile = document.getElementById("voile"), fermer = () => { fen.style.display = voile.style.display = "none"; };
   voile.onclick = fermer;
-  document.querySelectorAll(".lec").forEach(x => x.onclick = () => {
-    const l = L.find(y => y.id === x.dataset.id);
+  const ouvrirLecon = id => {
+    const l = L.find(y => y.id === id); if (!l) return;
     fen.innerHTML = `<button id="fermer">Fermer</button><h3>${esc(l.titre)}</h3><div class="cas">${esc(l.cas)}</div>` +
       Object.entries(l.parties).map(([t, v]) => `<h4>${esc(t)}</h4><p>${esc(typeof v === "string" ? v : JSON.stringify(v))}</p>`).join("") +
       (l.sources.length ? `<h4>Sources</h4><div class="src">${l.sources.map(esc).join("<br>")}</div>` : "");
     fen.style.display = voile.style.display = "block"; document.getElementById("fermer").onclick = fermer;
-  });
+  };
+  document.querySelectorAll(".lec").forEach(x => x.onclick = () => ouvrirLecon(x.dataset.id));
+  // Lien direct depuis les ponts entre plateformes : #lecon=<id>
+  const parHash = () => { const id = new URLSearchParams(location.hash.slice(1)).get("lecon"); if (id) ouvrirLecon(id); };
+  window.addEventListener("hashchange", parHash); parHash();
 });
 </script></body></html>
