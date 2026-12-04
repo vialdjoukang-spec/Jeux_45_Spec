@@ -24,19 +24,19 @@ SORTIE.mkdir(parents=True, exist_ok=True)
 (SORTIE / "index.html").write_text("""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sciences transversales — leçons</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#f5f9f1;font:14px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;color:#1d2733}
+body{margin:0;background:#f5f9f1;font:14px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:#1d2733}
 .cadre{display:grid;grid-template-columns:270px minmax(0,760px);gap:22px;max-width:1080px;margin:0 auto;padding:18px}
 nav.som{position:sticky;top:48px;align-self:start;max-height:calc(100vh - 70px);overflow:auto;background:#fff;border:1px solid #d6e3cc;border-radius:12px;padding:10px 12px;font-size:13px}
 nav.som ol{margin:0;padding-left:20px}nav.som li{margin:3px 0}nav.som a{color:#2d5a1e;text-decoration:none}
-h1{font:600 22px Fraunces,serif;margin:0 0 4px}p.but{color:#4b5d6e;margin:0 0 14px}
-h2{font:600 16px Fraunces,serif;margin:20px 0 8px;color:#2d5a1e}
+h1{font:600 22px "Atkinson Hyperlegible Next",sans-serif;margin:0 0 4px}p.but{color:#4b5d6e;margin:0 0 14px}
+h2{font:600 16px "Atkinson Hyperlegible Next",sans-serif;margin:20px 0 8px;color:#2d5a1e}
 .lec{background:#fff;border:1px solid #d6e3cc;border-left:4px solid #6a9a4a;border-radius:10px;padding:9px 13px;margin:0 0 8px;cursor:pointer}
 .lec:hover{box-shadow:0 4px 14px rgba(45,90,30,.12)}.lec b{display:block}.lec small{color:#5b6b7c}
 #voile{display:none;position:fixed;inset:0;background:rgba(20,30,20,.35);z-index:50}
 #fen{display:none;position:fixed;z-index:60;top:5vh;left:50%;transform:translateX(-50%);width:min(780px,94vw);max-height:88vh;overflow:auto;background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
-#fen h3{font:600 18px Fraunces,serif;margin:0 0 8px}#fen .cas{background:#f1f7ec;border-radius:10px;padding:9px 12px;margin:0 0 10px}
+#fen h3{font:600 18px "Atkinson Hyperlegible Next",sans-serif;margin:0 0 8px}#fen .cas{background:#f1f7ec;border-radius:10px;padding:9px 12px;margin:0 0 10px}
 #fen h4{margin:14px 0 4px;color:#1f5fa8}#fen p{text-align:justify;hyphens:auto;text-wrap:pretty}#fen .cas{font-weight:700;color:#1d3a55}#fen .src{font-size:12px;color:#5b6b7c}#fermer{float:right;border:0;background:#eef3ea;border-radius:8px;padding:4px 10px;cursor:pointer}
 @media print{nav.som,#voile{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
