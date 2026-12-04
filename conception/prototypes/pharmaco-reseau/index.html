@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacologie systémique — réseau (squelette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#eaf4fb;--carte:#fff;--trait:#c9dbe8;--encre:#17283a;--doux:#4a5d70;--accent:#1f5f8b;--fonc:#1f6f8b;--bio:#34495e}
+body[data-theme=blanc]{--fond:#fbfdff;--trait:#d7e1ea}
+body[data-theme=vert]{--fond:#eef7ee;--trait:#cfe3cf;--accent:#2d6a3e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fond);color:var(--encre);font:14px/1.45 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif}
+.cadre{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;max-width:1360px;margin:0 auto;padding:14px 18px 18px}
+aside{position:sticky;top:90px;align-self:start;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:12px 10px;max-height:calc(100vh - 110px);overflow:auto}
+aside h2{font:600 15px Fraunces,serif;margin:2px 6px 8px;color:var(--accent)}
+aside ol{list-style:none;margin:0;padding:0;counter-reset:n}
+aside li{counter-increment:n}
+aside button{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:center;width:100%;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:13.5px;min-height:36px}
+aside button::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;background:var(--c)}
+aside button:hover,aside button:focus-visible{background:#eef5fb}
+aside button.actif{background:#e3eff8;font-weight:700}
+aside .ex{margin-top:10px;border-top:1px solid var(--trait);padding-top:10px}
+aside .ex button::before{content:"★";background:#c0392b}
+main{min-width:0}
+header h1{font:600 24px/1.2 Fraunces,serif;margin:0 0 4px}
+header p{margin:0 0 10px;color:var(--doux);max-width:78ch}
+.outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:3px}
+.seg button,.btn{font:inherit;font-size:13.5px;border:0;background:transparent;color:var(--encre);padding:8px 12px;border-radius:9px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--fonc);color:#fff;font-weight:700}
+.seg button[data-c=biochimique][aria-pressed=true]{background:var(--bio)}
+.seg .lib{padding:8px 6px 8px 10px;color:var(--doux);font-size:12.5px;align-self:center}
+.btn{background:var(--carte);border:1px solid var(--trait)}
+.btn:hover,.seg button:hover{box-shadow:0 2px 8px rgba(29,58,85,.12)}
+.scene{position:relative;height:calc(100vh - 250px);min-height:460px;background:var(--carte);background:color-mix(in srgb,var(--carte) 55%,var(--fond));border:1px solid var(--trait);border-radius:16px;overflow:hidden;touch-action:none;cursor:grab}
+.scene.glisse{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#monde{position:absolute;left:0;top:0;transform-origin:0 0}
+.n{position:absolute;background:#fff;border:1px solid #cfdbe6;border-left:5px solid var(--c);border-radius:7px;padding:5px 26px 6px 9px;cursor:pointer;box-shadow:0 1px 3px rgba(23,40,58,.08);transition:left .25s,top .25s,opacity .25s;user-select:none}
+.capture .n{transition:none}
+.n .t{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.n .x{display:block;font-size:13.5px;line-height:1.25;color:var(--encre)}
+.n .d{display:block;font-size:11.5px;color:var(--doux);margin-top:2px}
+.n .p{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;line-height:16px;text-align:center;font-weight:700}
+.n.prod{border-style:dashed;border-left-style:solid;background:#fcfdfe}
+.n.prod .x{color:#3a4b5c}
+.n.racine{background:#1d3a55;border-color:#1d3a55}.n.racine .x{color:#fff;font-weight:700}.n.racine .t{color:#bcd3e6}
+.n.region .x{font-weight:700}
+.n:hover{box-shadow:0 4px 14px rgba(23,40,58,.18)}
+.n.sel{outline:2px solid var(--c);outline-offset:2px}
+#bulle{position:fixed;z-index:80;max-width:340px;background:#fff;border:1px solid #cfdbe6;border-radius:12px;box-shadow:0 10px 30px rgba(23,40,58,.18);padding:10px 12px;font-size:13px;pointer-events:none;display:none}
+#bulle h4{margin:0 0 6px;font-size:13.5px;border-left:4px solid var(--c);padding-left:7px}
+#bulle dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 8px}
+#bulle dt{font-weight:700;color:var(--doux);font-size:11.5px;white-space:nowrap;padding-top:1px}
+#bulle dd{margin:0}
+#bulle dd.ap{color:#8a97a5;font-style:italic}
+#bulle .src{margin-top:6px;font-size:11px;color:var(--doux)}
+#fiche{position:fixed;left:8px;right:8px;bottom:8px;z-index:85;display:none;background:#fff;border:1px solid #cfdbe6;border-radius:14px;box-shadow:0 10px 30px rgba(23,40,58,.25);padding:12px 14px;font-size:13.5px}
+#fiche button{float:right;border:0;background:#eef3f8;border-radius:8px;padding:6px 10px;font:inherit;min-height:36px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12.5px;color:var(--doux);align-items:center}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.legende .pt{width:22px;height:12px;border:1.5px dashed #7b8a99;background:#fff}
+.mob{display:none}
+@media (max-width:860px){.cadre{grid-template-columns:1fr;padding:10px}aside{display:none}.mob{display:block;margin-bottom:8px}.mob select{font:inherit;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--trait);background:#fff;padding:6px 10px}header h1{font-size:20px}.scene{height:calc(100vh - 300px);min-height:420px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}aside,.outils,#barre-vial{display:none!important}.cadre{display:block}.scene{height:180mm;border:0}}
+</style></head><body data-theme="ciel">
+<script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js" defer></script>
+<div class="cadre">
+<aside aria-label="Sommaire des régions"><h2>Régions du corps</h2><ol id="som"></ol>
+<div class="ex"><ol><li><button id="exBtn" style="--c:#c0392b">Exemple complet : cardiopathie ischémique</button></li></ol></div></aside>
+<main>
+<header><h1>Pharmacologie systémique</h1>
+<p>Le réseau descend de la région du corps vers ses structures, puis vers les dix familles d'atteintes VIT DIT CAFÉ, les pathologies et les classes de médicaments. Un clic ouvre ou referme une case ; le survol affiche sa fiche. Ce squelette ne contient encore aucune posologie.</p></header>
+<div class="mob"><select id="somMob" aria-label="Aller à une région"><option value="">Aller à une région…</option></select></div>
+<div class="outils">
+ <div class="seg" role="group" aria-label="Classification des médicaments"><span class="lib">Classes :</span><button data-c="fonctionnelle" aria-pressed="true">Fonctionnelle</button><button data-c="biochimique" aria-pressed="false">Biochimique</button></div>
+ <button class="btn" id="reset" title="Un clic replie le dernier circuit ouvert ; un double-clic replie tout">↺ Replier</button>
+ <button class="btn" id="theme" title="Changer le fond clair">◐ Fond : ciel</button>
+ <button class="btn" id="zm" aria-label="Dézoomer">−</button><button class="btn" id="zp" aria-label="Zoomer">+</button>
+</div>
+<div class="scene" id="scene"><canvas id="cv"></canvas><div id="monde"></div></div>
+<div class="legende" id="leg"></div>
+</main></div>
+<div id="bulle"></div><div id="fiche"></div>
+<script>
+"use strict";
+const LARG = {racine:170, region:200, structure:210, age:170, bloc:230, famille:214, pathologie:240, axe:230, classe:260};
+const TYPE = {racine:"Réseau", region:"Région", structure:"Structure", age:"Groupe d'âge", bloc:"Bloc CIM-10", famille:"VIT DIT CAFÉ", pathologie:"Pathologie", axe:"Axe", classe:"Classe"};
+const GAPX = 58, GAPY = 9;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const H = new URLSearchParams(location.hash.slice(1).replace(/,/g, "%2C"));
+const st = {classif: H.get("classif") || "fonctionnelle", ouverts: new Set(), pile: [], tx: 20, ty: 20, k: 1};
+let N = {}, K = {}, D = null, EXID = null;
+const sc = document.getElementById("scene"), monde = document.getElementById("monde"), cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const bulle = document.getElementById("bulle"), fiche = document.getElementById("fiche");
+if (H.has("capture")) document.body.classList.add("capture");
+
+fetch("squelette.json").then(r => r.json()).then(j => {
+  D = j;
+  j.nodes.forEach(n => { N[n.id] = n; if (n.exemple) EXID = n.id; (K[n.parent] = K[n.parent] || []).push(n.id); });
+  construire();
+  if (H.has("exemple")) ouvrirExemple(); else ouvrir("racine");
+  (H.get("ouvrir") || "").split(",").filter(x => N[x]).forEach(x => chemin(x));
+  if (H.has("tout")) Object.keys(K).forEach(id => N[id] && st.ouverts.add(id));
+  rendre(); if (H.has("exemple")) focus(EXID); else if (H.get("ouvrir")) focus(H.get("ouvrir").split(",").pop()); else cadrer();
+  if (H.get("bulle") && N[H.get("bulle")]) { const el = document.querySelector(`[data-id="${CSS.escape(H.get("bulle"))}"]`); montrer(N[H.get("bulle")], el.getBoundingClientRect()); }
+  window.PRET = true;
+}).catch(e => { sc.innerHTML = `<p style="padding:20px">Le fichier squelette.json n'a pas pu être chargé : ${esc(e.message)}</p>`; });
+
+function enfants(id) { return (K[id] || []).filter(c => !N[c].classif || N[c].classif === st.classif); }
+function visibles() {
+  const v = []; const pass = id => { v.push(id); if (st.ouverts.has(id)) enfants(id).forEach(pass); }; pass("racine"); return v;
+}
+function construire() {
+  const som = document.getElementById("som"), mob = document.getElementById("somMob");
+  enfants("racine").forEach(id => {
+    const n = N[id], li = document.createElement("li"), b = document.createElement("button");
+    b.textContent = n.text; b.style.setProperty("--c", n.color); b.dataset.id = id; b.onclick = () => allerRegion(id);
+    li.append(b); som.append(li);
+    mob.insertAdjacentHTML("beforeend", `<option value="${id}">${esc(n.text)}</option>`);
+  });
+  mob.onchange = () => mob.value && allerRegion(mob.value);
+  document.getElementById("exBtn").onclick = () => { ouvrirExemple(); rendre(); focus(EXID); };
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => basculer(b.dataset.c));
+  majSeg();
+  const rs = document.getElementById("reset"); let tmr = null;
+  rs.onclick = () => { clearTimeout(tmr); tmr = setTimeout(() => { const d = st.pile.pop(); if (d) { fermer(d); rendre(); } }, 230); };
+  rs.ondblclick = () => { clearTimeout(tmr); st.ouverts = new Set(["racine"]); st.pile = []; rendre(); cadrer(); };
+  const th = ["ciel", "blanc", "vert"], nm = {ciel:"ciel", blanc:"blanc", vert:"vert pâle"};
+  document.getElementById("theme").onclick = e => { const i = (th.indexOf(document.body.dataset.theme) + 1) % 3; document.body.dataset.theme = th[i]; e.target.textContent = "◐ Fond : " + nm[th[i]]; dessiner(); };
+  document.getElementById("zp").onclick = () => zoom(1.2, sc.clientWidth / 2, sc.clientHeight / 2);
+  document.getElementById("zm").onclick = () => zoom(1 / 1.2, sc.clientWidth / 2, sc.clientHeight / 2);
+  document.getElementById("leg").innerHTML = D._meta.familles.map(f => `<span style="--c:${f.couleur}"><i></i>${esc(f.lettre)} ${esc(f.famille)}</span>`).join("") +
+    `<span style="--c:var(--fonc)"><i></i>Classe fonctionnelle</span><span style="--c:var(--bio)"><i></i>Classe biochimique</span><span><i class="pt"></i>Case à produire</span>`;
+  // déplacement et zoom
+  let drag = null;
+  sc.addEventListener("pointerdown", e => { if (e.target.closest(".n")) return; drag = {x: e.clientX, y: e.clientY, tx: st.tx, ty: st.ty}; sc.setPointerCapture(e.pointerId); sc.classList.add("glisse"); });
+  sc.addEventListener("pointermove", e => { if (!drag) return; st.tx = drag.tx + e.clientX - drag.x; st.ty = drag.ty + e.clientY - drag.y; appliquer(); });
+  sc.addEventListener("pointerup", () => { drag = null; sc.classList.remove("glisse"); });
+  sc.addEventListener("wheel", e => { e.preventDefault(); const r = sc.getBoundingClientRect();
+    if (e.ctrlKey || e.metaKey) zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX - r.left, e.clientY - r.top);
+    else { st.tx -= e.shiftKey ? e.deltaY : e.deltaX; st.ty -= e.shiftKey ? 0 : e.deltaY; appliquer(); } }, {passive: false});
+  addEventListener("resize", () => { appliquer(); });
+}
+function majSeg() { document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.classif)); }
+function basculer(c) { st.classif = c; majSeg(); rendre(); }
+function ouvrir(id) { if (!st.ouverts.has(id) && enfants(id).length) { st.ouverts.add(id); st.pile.push(id); } }
+function fermer(id) { st.ouverts.delete(id); const f = x => (K[x] || []).forEach(c => { st.ouverts.delete(c); f(c); }); f(id); st.pile = st.pile.filter(x => st.ouverts.has(x)); }
+function chemin(id) { const p = []; let x = id; while (x) { p.unshift(x); x = N[x].parent; } p.forEach(ouvrir); }
+function ouvrirExemple() { chemin(EXID); (K[EXID] || []).forEach(a => { if ((K[a] || []).length) st.ouverts.add(a); }); }
+function allerRegion(id) { st.ouverts = new Set(["racine"]); st.pile = []; ouvrir(id); rendre(); focus(id);
+  document.querySelectorAll("aside button[data-id]").forEach(b => b.classList.toggle("actif", b.dataset.id === id)); }
+
+const EL = {};
+function rendre() {
+  const vis = visibles(), vs = new Set(vis);
+  Object.keys(EL).forEach(id => { if (!vs.has(id)) { EL[id].remove(); delete EL[id]; } });
+  vis.forEach(id => {
+    const n = N[id]; let el = EL[id];
+    if (!el) {
+      el = document.createElement("div"); el.className = `n ${n.niveau}` + (n.aProduire ? " prod" : ""); el.dataset.id = id;
+      el.style.setProperty("--c", n.color); el.style.width = LARG[n.niveau] + "px";
+      el.innerHTML = `<span class="t">${esc(TYPE[n.niveau])}${n.aProduire ? " · à produire" : ""}</span><span class="x">${esc(n.text)}</span>${n.dci ? `<span class="d">${esc(n.dci)}</span>` : ""}<span class="p" hidden>+</span>`;
+      el.onclick = e => clic(id, e); el.onpointerenter = e => { if (e.pointerType !== "touch") montrer(n, el.getBoundingClientRect()); };
+      el.onpointerleave = () => bulle.style.display = "none";
+      const pere = EL[n.parent]; if (pere) { el.style.left = pere.style.left; el.style.top = pere.style.top; }
+      monde.append(el); EL[id] = el;
+    }
+    const plus = el.querySelector(".p"), a = enfants(id).length > 0;
+    plus.hidden = !a; plus.textContent = st.ouverts.has(id) ? "−" : "+";
+  });
+  disposer(vis); dessiner();
+}
+// Arbre ordonné : colonnes par profondeur, parent centré sur le bloc de ses enfants.
+let POS = {};
+function disposer(vis) {
+  POS = {}; const prof = {}, colW = [];
+  vis.forEach(id => { const n = N[id]; prof[id] = n.parent ? prof[n.parent] + 1 : 0; colW[prof[id]] = Math.max(colW[prof[id]] || 0, LARG[n.niveau]); });
+  const colX = [0]; for (let i = 1; i < colW.length; i++) colX[i] = colX[i - 1] + colW[i - 1] + GAPX;
+  let cur = 0;
+  const place = id => {
+    const h = EL[id].offsetHeight, ch = st.ouverts.has(id) ? enfants(id) : [];
+    let y;
+    if (!ch.length) { y = cur; cur += h + GAPY; }
+    else { ch.forEach(place); const a = POS[ch[0]], b = POS[ch[ch.length - 1]]; y = (a.y + a.h / 2 + b.y + b.h / 2) / 2 - h / 2; cur = Math.max(cur, y + h + GAPY); }
+    POS[id] = {x: colX[prof[id]], y, w: LARG[N[id].niveau], h};
+  };
+  place("racine");
+  // groupe des enfants séparé d'un pas supplémentaire quand on change de parent : déjà assuré par GAPY
+  vis.forEach(id => { const p = POS[id]; EL[id].style.left = p.x + "px"; EL[id].style.top = p.y + "px"; });
+}
+function dessiner() {
+  const r = sc.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  ctx.setTransform(dpr * st.k, 0, 0, dpr * st.k, dpr * st.tx, dpr * st.ty);
+  ctx.clearRect(-st.tx / st.k, -st.ty / st.k, r.width / st.k, r.height / st.k);
+  ctx.lineWidth = 1.6; ctx.globalAlpha = .9;
+  Object.keys(POS).forEach(id => {
+    if (!st.ouverts.has(id)) return;
+    const ch = enfants(id).filter(c => POS[c]); if (!ch.length) return;
+    const p = POS[id], px = p.x + p.w, py = p.y + p.h / 2, bx = px + GAPX * 0.4;
+    const ys = ch.map(c => POS[c].y + POS[c].h / 2);
+    ctx.strokeStyle = N[id].color; ctx.fillStyle = N[id].color;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, py);
+    ctx.moveTo(bx, Math.min(py, ...ys)); ctx.lineTo(bx, Math.max(py, ...ys)); ctx.stroke();
+    ctx.beginPath(); ctx.arc(bx, py, 3, 0, 7); ctx.fill();
+    ch.forEach((c, i) => {
+      const q = POS[c], y = ys[i], ex = q.x - 1;
+      ctx.strokeStyle = ctx.fillStyle = N[c].color;
+      ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(ex - 8, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ex, y); ctx.lineTo(ex - 9, y - 4.5); ctx.lineTo(ex - 9, y + 4.5); ctx.closePath(); ctx.fill();
+    });
+  });
+  monde.style.transform = `translate(${st.tx}px,${st.ty}px) scale(${st.k})`;
+}
+function appliquer() { dessiner(); bulle.style.display = "none"; }
+function zoom(f, cx, cy) { const k = Math.min(2.2, Math.max(.3, st.k * f)); st.tx = cx - (cx - st.tx) * k / st.k; st.ty = cy - (cy - st.ty) * k / st.k; st.k = k; appliquer(); }
+function boite(ids) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ids.forEach(i => { const p = POS[i]; if (!p) return; x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + p.w); y1 = Math.max(y1, p.y + p.h); }); return {x0, y0, x1, y1}; }
+function cadrer() { // tout le visible tient dans la scène
+  const b = boite(Object.keys(POS)), W = sc.clientWidth, Hh = sc.clientHeight;
+  st.k = Math.min(1, (W - 30) / (b.x1 - b.x0), (Hh - 30) / (b.y1 - b.y0)); st.k = Math.max(st.k, .45);
+  st.tx = 15 - b.x0 * st.k + Math.max(0, (W - 30 - (b.x1 - b.x0) * st.k) / 2); st.ty = 15 - b.y0 * st.k + Math.max(0, (Hh - 30 - (b.y1 - b.y0) * st.k) / 2); appliquer();
+}
+function focus(id) { // montre la case et ses enfants visibles
+  const ids = [], desc = x => { ids.push(x); if (st.ouverts.has(x)) enfants(x).forEach(desc); }; desc(id); const b = boite(ids), W = sc.clientWidth, Hh = sc.clientHeight;
+  const k = Math.max(.45, Math.min(1, (W - 30) / (b.x1 - b.x0), (Hh - 30) / (b.y1 - b.y0))); st.k = k;
+  st.tx = (W - (b.x1 - b.x0) * k) / 2 - b.x0 * k; if (st.tx + b.x0 * k < 10) st.tx = 10 - b.x0 * k;
+  const hh = (b.y1 - b.y0) * k; st.ty = hh < Hh - 30 ? (Hh - hh) / 2 - b.y0 * k : 15 - b.y0 * k; appliquer();
+}
+function clic(id, e) {
+  if (enfants(id).length) { if (st.ouverts.has(id)) fermer(id); else ouvrir(id); rendre(); if (st.ouverts.has(id)) focus(id); }
+  document.querySelectorAll(".n.sel").forEach(x => x.classList.remove("sel")); EL[id] && EL[id].classList.add("sel");
+  if (e.pointerType === "touch" || matchMedia("(hover:none)").matches) { fiche.innerHTML = `<button onclick="this.parentNode.style.display='none'">Fermer</button>` + contenu(N[id]); fiche.style.display = "block"; }
+}
+function contenu(n) {
+  const b = n.bulle, r = [["Ce que c'est", b.def], ["Pourquoi ici", b.pourquoi], ["Confusion possible", b.confusion], ["À retenir", b.retenir]];
+  return `<h4 style="--c:${n.color}">${esc(n.text)}</h4><dl>${r.map(([t, v]) => `<dt>${t}</dt><dd class="${v === "À produire." ? "ap" : ""}">${esc(v)}</dd>`).join("")}</dl>` +
+    (n.dci ? `<div class="src">Exemples (DCI, nom suisse) : ${esc(n.dci)} — posologie à produire depuis l'AIPS.</div>` : "") +
+    (n.source ? `<div class="src">Source : ${esc(n.source)}</div>` : "") +
+    (n.niveau === "famille" && n.aProduire ? `<div class="src">Les pathologies et leurs classes (fonctionnelles et biochimiques) restent à produire.</div>` : "");
+}
+function montrer(n, r) {
+  bulle.innerHTML = contenu(n); bulle.style.display = "block";
+  const bw = bulle.offsetWidth, bh = bulle.offsetHeight;
+  let x = r.right + 10, y = r.top; if (x + bw > innerWidth - 8) x = Math.max(8, r.left - bw - 10); if (y + bh > innerHeight - 8) y = innerHeight - bh - 8;
+  bulle.style.left = x + "px"; bulle.style.top = Math.max(8, y) + "px";
+}
+</script></body></html>
