@@ -37,7 +37,7 @@ h2{font:600 16px Fraunces,serif;margin:20px 0 8px;color:#2d5a1e}
 #voile{display:none;position:fixed;inset:0;background:rgba(20,30,20,.35);z-index:50}
 #fen{display:none;position:fixed;z-index:60;top:5vh;left:50%;transform:translateX(-50%);width:min(780px,94vw);max-height:88vh;overflow:auto;background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 #fen h3{font:600 18px Fraunces,serif;margin:0 0 8px}#fen .cas{background:#f1f7ec;border-radius:10px;padding:9px 12px;margin:0 0 10px}
-#fen h4{margin:14px 0 4px;color:#2d5a1e}#fen .src{font-size:12px;color:#5b6b7c}#fermer{float:right;border:0;background:#eef3ea;border-radius:8px;padding:4px 10px;cursor:pointer}
+#fen h4{margin:14px 0 4px;color:#1f5fa8}#fen p{text-align:justify;hyphens:auto;text-wrap:pretty}#fen .cas{font-weight:700;color:#1d3a55}#fen .src{font-size:12px;color:#5b6b7c}#fermer{float:right;border:0;background:#eef3ea;border-radius:8px;padding:4px 10px;cursor:pointer}
 @media print{nav.som,#voile{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js" defer></script>
