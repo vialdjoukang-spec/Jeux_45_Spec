@@ -1,4 +1,4 @@
-# Régénération automatique — 2026-12-08 20:57 UTC
+# Régénération automatique — 2026-12-08 21:27 UTC
 
 noeuds : 4050 | organes : 124 | à produire : 0
 {"tetrade": 493, "pharmaco": 46, "paraclinique": 308, "pratique": 704, "recherche": 1, "schemas": 4} total 1556
