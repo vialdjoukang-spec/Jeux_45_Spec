@@ -4,16 +4,20 @@
   const BASE = "donnees/poste_v2/";
   let CATALOGUE = null;
   let MOLECULES = null;
+  let ELEMENTAIRE = null;
+  let GLOSSAIRE = null;
+  let TERM_RE = null;
   const CACHE_PARTIES = {};
 
   const state = {
+    vue: "dossier",
     partie: "p2",
-    patho: "insuffisance_cardiaque_chronique",
-    mol: "bisoprolol",
+    patho: "insuffisance_cardiaque_fe_preservee",
+    sysElem: "cardiovasculaire",
+    mol: "dapagliflozine",
     terrain: "t_std",
     lettre: "TOUS",
     recherche: "",
-    modeCatalogueDci: false,
   };
 
   const FEU_LABEL = { ci: "ÉVITER", pr: "ADAPTER", ok: "OK" };
@@ -41,6 +45,42 @@
       .replace(/"/g, "&quot;");
   }
 
+  function preparerRegexGlossaire() {
+    const keys = Object.keys(GLOSSAIRE || {}).sort((a, b) => b.length - a.length);
+    if (!keys.length) return;
+    const escaped = keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    TERM_RE = new RegExp(`(?<![A-Za-zÀ-ÿ0-9])(${escaped.join("|")})(?![A-Za-zÀ-ÿ0-9])`, "gi");
+  }
+
+  function lierTermes(texte) {
+    const safe = esc(texte);
+    if (!TERM_RE) return safe;
+    return safe.replace(TERM_RE, (m) => {
+      const k = m.toLowerCase();
+      if (!GLOSSAIRE[k]) return m;
+      return `<button type="button" class="why-term" data-why-key="${esc(k)}">${m} ?</button>`;
+    });
+  }
+
+  function ouvrirWhy(titre, defTxt, logTxt, mnTxt) {
+    document.getElementById("why-titre").textContent = titre;
+    document.getElementById("why-def").textContent = defTxt;
+    document.getElementById("why-log").textContent = logTxt;
+    document.getElementById("why-mn").textContent = mnTxt;
+    const dlg = document.getElementById("dlg-why");
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function brancherTermes(root) {
+    root.querySelectorAll(".why-term").forEach((b) => {
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const item = GLOSSAIRE[b.dataset.whyKey];
+        if (item) ouvrirWhy(`Clé pharmacologique · ${item.terme}`, item.definition, item.logique, item.mnemo);
+      });
+    });
+  }
+
   async function chargerPartie(pid) {
     if (CACHE_PARTIES[pid]) return CACHE_PARTIES[pid];
     const resp = await fetch(`${BASE}parties/${pid}.json`);
@@ -49,26 +89,27 @@
     return CACHE_PARTIES[pid];
   }
 
-  function renderParties() {
+  function renderBarreHaut() {
+    document.getElementById("btn-elementaire").classList.toggle("on", state.vue === "elementaire");
+    document.getElementById("btn-cat-dci").classList.toggle("on", state.vue === "catalogue");
     const bar = document.getElementById("bar-parties");
     bar.innerHTML = CATALOGUE.parties
       .map(
         (p) =>
-          `<button type="button" class="p-btn${!state.modeCatalogueDci && state.partie === p.id ? " on" : ""}" data-pid="${esc(p.id)}">${esc(p.titre)}</button>`
+          `<button type="button" class="p-btn${state.vue === "dossier" && state.partie === p.id ? " on" : ""}" data-pid="${esc(p.id)}">${esc(p.titre)}</button>`
       )
       .join("");
     bar.querySelectorAll(".p-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        state.modeCatalogueDci = false;
+        state.vue = "dossier";
         state.partie = btn.dataset.pid;
         state.lettre = "TOUS";
-        document.getElementById("btn-cat-dci").classList.remove("on");
         const pObj = CATALOGUE.parties.find((x) => x.id === state.partie);
         const premier = pObj && pObj.groupes[0] && pObj.groupes[0].items[0];
         if (premier) state.patho = premier.id;
-        renderParties();
+        renderBarreHaut();
         renderIndex();
-        await renderDossier();
+        await renderVuePrincipale();
       });
     });
   }
@@ -113,7 +154,7 @@
       filtres.forEach((it) => {
         count += 1;
         htmlParts.push(
-          `<button type="button" class="idx-btn${!state.modeCatalogueDci && state.patho === it.id ? " on" : ""}" data-patho="${esc(it.id)}">` +
+          `<button type="button" class="idx-btn${state.vue === "dossier" && state.patho === it.id ? " on" : ""}" data-patho="${esc(it.id)}">` +
             `<span class="vdc" style="--vc:${esc(it.couleur || "#9f1239")}">${esc(it.lettre)}</span>` +
             `<span>${esc(it.nom)}</span></button>`
         );
@@ -121,18 +162,17 @@
     });
 
     if (!count) {
-      htmlParts.push(`<div class="idx-leg">Aucune pathologie ne correspond au filtre actif dans cette partie ; essayez un autre mot-clé ou cliquez sur Catalogue 311 DCI.</div>`);
+      htmlParts.push(`<div class="idx-leg">Aucune pathologie ne correspond au filtre actif dans cette partie ; essayez un autre mot-clé ou ouvrez le Catalogue 311 DCI.</div>`);
     }
 
     listEl.innerHTML = htmlParts.join("");
     listEl.querySelectorAll(".idx-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        state.modeCatalogueDci = false;
+        state.vue = "dossier";
         state.patho = btn.dataset.patho;
-        document.getElementById("btn-cat-dci").classList.remove("on");
-        renderParties();
+        renderBarreHaut();
         listEl.querySelectorAll(".idx-btn").forEach((x) => x.classList.toggle("on", x === btn));
-        await renderDossier();
+        await renderVuePrincipale();
       });
     });
   }
@@ -145,16 +185,79 @@
     document.getElementById("i-pk").innerHTML = (m.pk || [])
       .map(([k, v]) => `<div class="pk-cell"><small>${esc(k)}</small><b>${esc(v)}</b></div>`)
       .join("");
-    document.getElementById("i-mec").textContent = m.mecanisme;
-    document.getElementById("i-poso").textContent = m.posologie;
+    document.getElementById("i-mec").innerHTML = lierTermes(m.mecanisme);
+    document.getElementById("i-poso").innerHTML = lierTermes(m.posologie);
 
     const tObj = (m.terrains && m.terrains[state.terrain]) || m.terrains.t_std;
     document.getElementById("i-alerte-titre").textContent = TERRAIN_TITRES[state.terrain] || "Alerte terrain active";
-    document.getElementById("i-alerte").textContent = tObj ? tObj.alerte : m.piege;
+    document.getElementById("i-alerte").innerHTML = lierTermes(tObj ? tObj.alerte : m.piege);
 
     const ciEi = [...(m.ci || []).slice(0, 2), ...(m.ei || []).slice(0, 2)];
-    document.getElementById("i-ci-ei").innerHTML = ciEi.map((x) => `<li>${esc(x)}</li>`).join("");
+    document.getElementById("i-ci-ei").innerHTML = ciEi.map((x) => `<li>${lierTermes(x)}</li>`).join("");
     document.getElementById("i-badge").textContent = m.verifie_aips ? "Posologie vérifiée AIPS" : "Référence Compendium CH";
+    brancherTermes(document.querySelector(".insp"));
+  }
+
+  function renderElementaire() {
+    const sysObj = ELEMENTAIRE[state.sysElem] || Object.values(ELEMENTAIRE)[0];
+    if (!sysObj) return;
+    const premierDci = sysObj.axes[0] && sysObj.axes[0].dci_exemples && sysObj.axes[0].dci_exemples[0];
+    if (premierDci && MOLECULES[premierDci]) state.mol = premierDci;
+
+    const sysBtns = Object.values(ELEMENTAIRE)
+      .map(
+        (s) =>
+          `<button type="button" class="sys-el-btn${s.id === sysObj.id ? " on" : ""}" data-sid="${esc(s.id)}">${esc(s.titre.replace("0. Pharmacologie Élémentaire — ", ""))}</button>`
+      )
+      .join("");
+
+    const rows = sysObj.axes
+      .map(
+        (ax, idx) =>
+          `<tr>` +
+          `<td><strong>${esc(ax.axe)}</strong></td>` +
+          `<td><strong>${esc(ax.classe)}</strong><br><small>${esc(ax.sous_classes)}</small></td>` +
+          `<td>${lierTermes(ax.pourquoi_classe)}<br><button type="button" class="why-btn" data-el-idx="${idx}">Pourquoi cette classe ? · Mnémo</button></td>` +
+          `<td>${(ax.dci_exemples || [])
+            .filter((mid) => MOLECULES[mid])
+            .map((mid) => `<button type="button" class="why-term" data-dci-pick="${esc(mid)}">${esc(MOLECULES[mid].dci)}</button>`)
+            .join(" · ")}</td>` +
+          `</tr>`
+      )
+      .join("");
+
+    const zone = document.getElementById("zone-principale");
+    zone.innerHTML =
+      `<header class="head-patho"><div>` +
+      `<div class="sur">Prémisse Obligatoire en Amont · Classification Logico-Déductive des 14 Systèmes</div>` +
+      `<h1>${esc(sysObj.titre)}</h1>` +
+      `<p>${lierTermes(sysObj.logique_globale)}</p></div>` +
+      `<div class="badges-hp"><span class="b-chip">Mnémo ${esc(sysObj.mnemo_code)}</span><span class="b-chip">${sysObj.axes.length} familles clés</span></div></header>` +
+      `<section class="bloc"><div class="bloc-t"><h2>Choisir le système à maîtriser avant les pathologies</h2><span>14 systèmes disponibles</span></div>` +
+      `<div class="sys-tabs-el">${sysBtns}</div>` +
+      `<div class="mnemo-hero"><div class="mnemo-code">${esc(sysObj.mnemo_code)}</div><p>${lierTermes(sysObj.mnemo_explication)}</p></div>` +
+      `<table class="el-tab"><thead><tr><th>Axe logique</th><th>Classe et sous-classes</th><th>Pourquoi cette classe existe</th><th>DCI AIPS (cliquer)</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+
+    zone.querySelectorAll(".sys-el-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.sysElem = b.dataset.sid;
+        renderElementaire();
+      });
+    });
+    zone.querySelectorAll("[data-el-idx]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const ax = sysObj.axes[Number(b.dataset.elIdx)];
+        if (ax) ouvrirWhy(`${ax.classe} (${ax.axe})`, ax.cible_exacte, ax.pourquoi_classe, ax.mnemo_classe);
+      });
+    });
+    zone.querySelectorAll("[data-dci-pick]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.mol = b.dataset.dciPick;
+        renderInspecteur();
+      });
+    });
+    brancherTermes(zone);
+    renderInspecteur();
   }
 
   function renderCatalogueDci() {
@@ -193,8 +296,12 @@
     });
   }
 
-  async function renderDossier() {
-    if (state.modeCatalogueDci) {
+  async function renderVuePrincipale() {
+    if (state.vue === "elementaire") {
+      renderElementaire();
+      return;
+    }
+    if (state.vue === "catalogue") {
       renderCatalogueDci();
       renderInspecteur();
       return;
@@ -213,7 +320,10 @@
       state.mol = d.molecules[0];
     }
 
+    const sysKey = d.systeme_id || "cardiovasculaire";
+    const elemSys = ELEMENTAIRE[sysKey] || ELEMENTAIRE.cardiovasculaire;
     const couleursLigne = ["#0f6b4b", "#1d4ed8", "#9f1239"];
+
     const molCardsHtml = d.molecules
       .map((mid) => MOLECULES[mid])
       .filter(Boolean)
@@ -229,7 +339,7 @@
 
     const colHtml = (items) =>
       (items || [])
-        .map((it) => `<div class="sec-item"><b>${esc(it.titre)}</b><p>${esc(it.texte)}</p></div>`)
+        .map((it) => `<div class="sec-item"><b>${esc(it.titre)}</b><p>${lierTermes(it.texte)}</p></div>`)
         .join("");
 
     const terrainsKeys = ["t_gross", "t_allait", "t_dfg", "t_foie", "t_age"];
@@ -241,24 +351,28 @@
         return (
           `<div class="t-box${actif}" data-tbox="${esc(tk)}">` +
           `<div class="th"><b>${esc(t.label)}</b><span class="feu ${esc(t.feu)}">${esc(FEU_LABEL[t.feu] || "ADAPTER")}</span></div>` +
-          `<p>${esc(t.texte)}</p></div>`
+          `<p>${lierTermes(t.texte)}</p></div>`
         );
       })
       .join("");
 
     const zone = document.getElementById("zone-principale");
     zone.innerHTML =
+      `<div class="premisse-bar">` +
+      `<p><strong>Prémisse en amont (${esc(elemSys.mnemo_code)}) :</strong> ${esc(elemSys.mnemo_explication)}</p>` +
+      `<button type="button" class="premisse-go" id="btn-go-elem">Ouvrir la Pharmacologie Élémentaire</button></div>` +
       `<header class="head-patho"><div>` +
       `<div class="sur">${esc(d.systeme)} · ${esc(d.organe)} · Mécanisme ${esc(d.lettre)}</div>` +
       `<h1>${esc(d.nom)}</h1>` +
-      `<p>${esc(d.resume)}</p></div>` +
+      `<p>${lierTermes(d.resume)}</p></div>` +
       `<div class="badges-hp"><span class="b-chip">CIM-10 ${esc(d.cim)}</span><span class="b-chip">SSP ${esc((d.ssp || []).join(" · "))}</span></div></header>` +
-      `<section class="bloc"><div class="bloc-t"><h2>1. Escalier des lignes thérapeutiques suisses</h2><span>Progression directe Ligne 1 → Ligne 3</span></div>` +
+      `<section class="bloc"><div class="bloc-t"><h2>1. Escalier des lignes thérapeutiques suisses</h2><span>Cliquer « Pourquoi ce choix ? » pour la logique et le mnémotechnique</span></div>` +
       `<div class="lignes-3">` +
       d.lignes
         .map(
           (l, i) =>
-            `<div class="lig" style="--lc:${couleursLigne[i % 3]}"><div class="lt">${esc(l.etiquette)}</div><h3>${esc(l.titre)}</h3><p>${esc(l.texte)}</p></div>`
+            `<div class="lig" style="--lc:${couleursLigne[i % 3]}"><div class="lt">${esc(l.etiquette)}</div><h3>${esc(l.titre)}</h3><p>${lierTermes(l.texte)}</p>` +
+            `<button type="button" class="why-btn" data-ligne-idx="${i}">Pourquoi ce choix ? · Mnémo</button></div>`
         )
         .join("") +
       `</div></section>` +
@@ -273,6 +387,20 @@
       `<section class="bloc"><div class="bloc-t"><h2>4. Adaptations par terrain (cliquer un filtre en haut met le terrain en surbrillance)</h2><span>Feu tricolore clinique</span></div>` +
       `<div class="terr-5">${terrHtml}</div></section>`;
 
+    document.getElementById("btn-go-elem").addEventListener("click", () => {
+      state.sysElem = sysKey;
+      state.vue = "elementaire";
+      renderBarreHaut();
+      renderElementaire();
+    });
+
+    zone.querySelectorAll("[data-ligne-idx]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const l = d.lignes[Number(b.dataset.ligneIdx)];
+        if (l) ouvrirWhy(`${l.etiquette} — ${l.titre}`, l.texte, l.pourquoi, l.mnemo);
+      });
+    });
+
     zone.querySelectorAll(".mol-card").forEach((card) => {
       card.addEventListener("click", () => {
         state.mol = card.dataset.mol;
@@ -281,7 +409,9 @@
       });
     });
 
+    brancherTermes(zone);
     renderInspecteur();
+    return d;
   }
 
   function appliquerTerrain(t) {
@@ -292,14 +422,22 @@
   }
 
   async function init() {
-    const [catResp, molResp] = await Promise.all([
+    const [catResp, molResp, elemResp, glResp] = await Promise.all([
       fetch(`${BASE}catalogue.json`),
       fetch(`${BASE}molecules_aips.json`),
+      fetch(`${BASE}elementaire.json`),
+      fetch(`${BASE}glossaire_why.json`),
     ]);
     CATALOGUE = await catResp.json();
     MOLECULES = await molResp.json();
+    ELEMENTAIRE = await elemResp.json();
+    GLOSSAIRE = await glResp.json();
+    preparerRegexGlossaire();
 
     const h = new URLSearchParams((location.hash || "").slice(1));
+    if (h.get("vue") === "elementaire") state.vue = "elementaire";
+    if (h.get("catalogue") === "1") state.vue = "catalogue";
+    if (h.get("sys") && ELEMENTAIRE[h.get("sys")]) state.sysElem = h.get("sys");
     if (h.get("partie") && CATALOGUE.parties.some((p) => p.id === h.get("partie"))) {
       state.partie = h.get("partie");
     }
@@ -309,30 +447,45 @@
       const rawT = h.get("terrain");
       state.terrain = TERRAIN_ALIAS[rawT] || rawT;
     }
-    if (h.get("catalogue") === "1") state.modeCatalogueDci = true;
 
     document.querySelectorAll(".t-pill").forEach((b) => {
       b.addEventListener("click", () => appliquerTerrain(b.dataset.terrain));
     });
 
+    document.getElementById("btn-elementaire").addEventListener("click", () => {
+      state.vue = state.vue === "elementaire" ? "dossier" : "elementaire";
+      renderBarreHaut();
+      renderVuePrincipale();
+    });
+
     document.getElementById("btn-cat-dci").addEventListener("click", async () => {
-      state.modeCatalogueDci = !state.modeCatalogueDci;
-      document.getElementById("btn-cat-dci").classList.toggle("on", state.modeCatalogueDci);
-      renderParties();
-      await renderDossier();
+      state.vue = state.vue === "catalogue" ? "dossier" : "catalogue";
+      renderBarreHaut();
+      await renderVuePrincipale();
     });
 
-    document.getElementById("champ-recherche").addEventListener("input", async (e) => {
-      state.recherche = e.target.value || "";
+    document.getElementById("btn-close-why").addEventListener("click", () => {
+      document.getElementById("dlg-why").close();
+    });
+
+    document.getElementById("champ-recherche").addEventListener("input", () => {
+      state.recherche = document.getElementById("champ-recherche").value || "";
       renderIndex();
-      if (state.modeCatalogueDci) renderCatalogueDci();
+      if (state.vue === "catalogue") renderCatalogueDci();
     });
 
-    document.getElementById("btn-cat-dci").classList.toggle("on", state.modeCatalogueDci);
-    renderParties();
+    renderBarreHaut();
     renderIndex();
-    await renderDossier();
+    const dossierActif = await renderVuePrincipale();
     appliquerTerrain(state.terrain);
+
+    if (h.get("why") && dossierActif && state.vue === "dossier") {
+      const m = /^ligne(\d+)$/.exec(h.get("why"));
+      if (m) {
+        const l = dossierActif.lignes[Number(m[1])];
+        if (l) ouvrirWhy(`${l.etiquette} — ${l.titre}`, l.texte, l.pourquoi, l.mnemo);
+      }
+    }
   }
 
   init().catch((err) => {

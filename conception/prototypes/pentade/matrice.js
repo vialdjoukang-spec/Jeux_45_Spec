@@ -3,11 +3,20 @@
 
   let DATA = null;
   const state = {
+    vue: "matrice",
     sysId: "sys_cardiovasculaire",
     orgId: "",
     lentilleId: "STD",
     filtreOrg: "",
   };
+
+  function ouvrirWhy(titre, logTxt, mnTxt) {
+    document.getElementById("why-titre").textContent = titre;
+    document.getElementById("why-log").textContent = logTxt;
+    document.getElementById("why-mn").textContent = mnTxt;
+    const dlg = document.getElementById("dlg-why");
+    if (!dlg.open) dlg.showModal();
+  }
 
   function norm(s) {
     return String(s || "")
@@ -33,6 +42,7 @@
   }
 
   function renderSystemes() {
+    document.getElementById("btn-prem-sys").classList.toggle("on", state.vue === "premisse");
     const bar = document.getElementById("bar-systemes");
     bar.innerHTML = DATA.systemes
       .map(
@@ -111,7 +121,9 @@
       .join("");
     listEl.querySelectorAll(".o-btn").forEach((b) => {
       b.addEventListener("click", () => {
+        state.vue = "matrice";
         state.orgId = b.dataset.oid;
+        renderSystemes();
         listEl.querySelectorAll(".o-btn").forEach((x) => x.classList.toggle("on", x === b));
         renderMatrice();
       });
@@ -261,12 +273,39 @@
     dlg.showModal();
   }
 
+  function renderPremisseSys(sys) {
+    const pr = sys.premisse_systeme;
+    const zone = document.getElementById("zone-matrice");
+    zone.innerHTML =
+      `<header class="org-head"><div>` +
+      `<div class="sur">Prémisse Directe en Amont · Lois Fondamentales du Système ${esc(sys.nom)}</div>` +
+      `<h1>${esc(pr.titre)}</h1>` +
+      `<p>${esc(pr.logique)}</p></div>` +
+      `<div class="vis-btns"><button type="button" class="btn-vis pri" id="btn-ret-mat">Ouvrir la Matrice par organe →</button></div></header>` +
+      `<section class="panel"><div class="panel-h"><h2>Mnémotechnique directeur (${esc(pr.code)})</h2><span>À maîtriser avant chaque organe</span></div>` +
+      `<p style="margin:0;font-size:13.6px;"><strong>${esc(pr.code)} :</strong> ${esc(pr.astuce)}</p></section>` +
+      `<section class="panel"><div class="panel-h"><h2>Les 3 lois fondamentales du fonctionnement normal</h2><span>Toute pathologie naît de la rupture d'une de ces lois</span></div>` +
+      `<div class="lois-3">${(pr.lois || [])
+        .map((l) => `<div class="loi-card"><h3>${esc(l.titre)}</h3><p>${esc(l.texte)}</p></div>`)
+        .join("")}</div></section>`;
+    document.getElementById("btn-ret-mat").addEventListener("click", () => {
+      state.vue = "matrice";
+      renderSystemes();
+      renderMatrice();
+    });
+  }
+
   function renderMatrice() {
     const sys = getSys();
+    if (state.vue === "premisse") {
+      renderPremisseSys(sys);
+      return null;
+    }
     const org = getOrg(sys);
-    if (!org) return;
+    if (!org) return null;
     state.orgId = org.id;
 
+    const pr = sys.premisse_systeme;
     const lentille = DATA.lentilles.find((l) => l.id === state.lentilleId) || DATA.lentilles[0];
     const lensBanner =
       lentille && lentille.id !== "STD"
@@ -276,6 +315,9 @@
     const idxOrg = sys.organes.findIndex((o) => o.id === org.id) + 1;
     const zone = document.getElementById("zone-matrice");
     zone.innerHTML =
+      `<div class="premisse-bar">` +
+      `<p><strong>Prémisse en amont (${esc(pr.code)}) :</strong> ${esc(pr.astuce)}</p>` +
+      `<button type="button" class="premisse-go" id="btn-go-pr-sys">Ouvrir l'Architecture Élémentaire</button></div>` +
       lensBanner +
       `<header class="org-head"><div>` +
       `<div class="sur">Système ${esc(sys.nom)} · Structure ${idxOrg}/${sys.organes.length} · Continuum Pentade</div>` +
@@ -291,7 +333,7 @@
             `<div class="niv" style="--nc:${esc(r.couleur)}"><div class="nt">${esc(r.num)}</div><b>${esc(r.titre)}</b><p>${esc(r.texte)}</p></div>`
         )
         .join("")}</section>` +
-      `<section class="panel"><div class="panel-h"><h2>Chaîne causale intégrée : du Normal au Traitement sur une seule ligne</h2><span>Lecture horizontale ultra-systématique</span></div>` +
+      `<section class="panel"><div class="panel-h"><h2>Chaîne causale intégrée : du Normal au Traitement sur une seule ligne</h2><span>Cliquer « Pourquoi ce lien ? » explicite la déduction complète</span></div>` +
       `<div class="mat-wrap"><table class="mat"><thead><tr>` +
       `<th class="c1">1–2. Normal (Structure &amp; Fonction)</th>` +
       `<th class="c2">3. Rupture (VIT DIT CAFé)</th>` +
@@ -299,12 +341,14 @@
       `<th class="c4">5. Cible thérapeutique</th></tr></thead><tbody>` +
       org.lignes
         .map(
-          (l) =>
+          (l, li) =>
             `<tr>` +
             `<td><span class="chip ch-n">${esc(l.normal_chip)}</span><br>${esc(l.normal)}</td>` +
             `<td><span class="chip ch-r">${esc(l.rupture_chip)}</span><br>${esc(l.rupture)}</td>` +
             `<td><span class="chip ch-s">${esc(l.signe_chip)}</span><br>${esc(l.signe)}</td>` +
-            `<td><span class="chip ch-c">${esc(l.cible_chip)}</span><br>${esc(l.cible)}<br><a class="ph-link" href="${esc(l.pharmaco_lien)}">Voir en Pharmacologie →</a></td>` +
+            `<td><span class="chip ch-c">${esc(l.cible_chip)}</span><br>${esc(l.cible)}<br>` +
+            `<button type="button" class="why-row-btn" data-why-row="${li}">Pourquoi ce lien ? · Mnémo</button> ` +
+            `<a class="ph-link" href="${esc(l.pharmaco_lien)}">Voir en Pharmacologie →</a></td>` +
             `</tr>`
         )
         .join("") +
@@ -317,8 +361,20 @@
         )
         .join("")}</div></section>`;
 
+    document.getElementById("btn-go-pr-sys").addEventListener("click", () => {
+      state.vue = "premisse";
+      renderSystemes();
+      renderPremisseSys(sys);
+    });
+    zone.querySelectorAll("[data-why-row]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const l = org.lignes[Number(b.dataset.whyRow)];
+        if (l) ouvrirWhy(`Lien causal — ${l.normal_chip} → ${l.cible_chip}`, l.logique_causale, l.mnemo_ligne);
+      });
+    });
     document.getElementById("btn-open-courbe").addEventListener("click", () => ouvrirModalCourbes(org));
     document.getElementById("btn-open-3d").addEventListener("click", () => ouvrirModal3D(org));
+    return org;
   }
 
   async function init() {
@@ -326,6 +382,7 @@
     DATA = await r.json();
 
     const h = new URLSearchParams((location.hash || "").slice(1));
+    if (h.get("vue") === "premisse") state.vue = "premisse";
     if (h.get("sys") && DATA.systemes.some((s) => s.id === h.get("sys"))) {
       state.sysId = h.get("sys");
     }
@@ -338,6 +395,11 @@
       state.lentilleId = h.get("lentille");
     }
 
+    document.getElementById("btn-prem-sys").addEventListener("click", () => {
+      state.vue = state.vue === "premisse" ? "matrice" : "premisse";
+      renderSystemes();
+      renderMatrice();
+    });
     document.getElementById("champ-org").addEventListener("input", (e) => {
       state.filtreOrg = e.target.value || "";
       renderOrganes();
@@ -345,16 +407,25 @@
     document.getElementById("btn-close-vis").addEventListener("click", () => {
       document.getElementById("dlg-vis").close();
     });
+    document.getElementById("btn-close-why").addEventListener("click", () => {
+      document.getElementById("dlg-why").close();
+    });
 
     renderSystemes();
     renderLentilles();
     renderOrganes();
-    renderMatrice();
+    const orgActif = renderMatrice();
 
     if (h.get("modale") === "courbe" || h.get("modale") === "1") {
       ouvrirModalCourbes(getOrg(getSys()));
     } else if (h.get("modale") === "3d") {
       ouvrirModal3D(getOrg(getSys()));
+    } else if (h.get("why") && orgActif) {
+      const m = /^ligne(\d+)$/.exec(h.get("why"));
+      if (m) {
+        const l = orgActif.lignes[Number(m[1])];
+        if (l) ouvrirWhy(`Lien causal — ${l.normal_chip} → ${l.cible_chip}`, l.logique_causale, l.mnemo_ligne);
+      }
     }
   }
 

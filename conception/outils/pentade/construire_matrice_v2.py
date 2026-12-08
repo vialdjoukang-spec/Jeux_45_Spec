@@ -97,6 +97,64 @@ SYS_TO_PHARMA_PARTIE = {
     "sys_orl_ophtalmo": "p6",
 }
 
+PREMISSE_PENTADE_SYS = {
+    "sys_cardiovasculaire": {
+        "code": "P · P · F · C",
+        "titre": "0. Architecture Élémentaire — Système Cardiovasculaire",
+        "logique": "Tout le système cardiovasculaire obéit à une loi simple : le débit cardiaque dépend de quatre facteurs (Précharge, Postcharge, Fréquence, Contractilité) et toute insuffisance cardiaque ou tout choc naît de la rupture d'un de ces quatre maillons.",
+        "astuce": "Retenez P-P-F-C : Précharge (remplissage veineux), Postcharge (résistance artérielle), Fréquence (nœud sinusal) et Contractilité (myocarde), reliés par PA = DC × RVS.",
+        "lois": [
+            ("Loi 1 · Pompe et remplissage", "La loi de Frank-Starling augmente le volume d'éjection lorsque le retour veineux étire modérément le ventricule, jusqu'au seuil de congestion pulmonaire."),
+            ("Loi 2 · Perfusion diastolique", "Le ventricule gauche reçoit l'essentiel de son sang coronaire durant la diastole, de sorte qu'une tachycardie excessive réduit à la fois le remplissage et l'oxygénation."),
+            ("Loi 3 · Réponse neuro-hormonale", "Face à une baisse de débit, l'organisme active le système sympathique et le SRAA, ce qui compense à court terme mais détruit le myocarde à long terme."),
+        ],
+    },
+    "sys_respiratoire": {
+        "code": "V · Q · D · H",
+        "titre": "0. Architecture Élémentaire — Système Respiratoire",
+        "logique": "L'hématose pulmonaire exige quatre conditions : une Ventilation alvéolaire efficace, une Perfusion capillaire adaptée, une Diffusion à travers la membrane et un transport par l'Hémoglobine.",
+        "astuce": "Retenez V-Q-D-H pour déduire immédiatement les causes d'hypoxémie : hypoventilation (PaCO2 haute), effet shunt ou espace mort (V/Q), fibrose (Diffusion) et anémie (Hémoglobine).",
+        "lois": [
+            ("Loi 1 · Ventilation alvéolaire", "La PaCO2 varie de façon inversement proportionnelle à la ventilation alvéolaire et révèle immédiatement tout épuisement ventilatoire."),
+            ("Loi 2 · Rapport V/Q", "Un shunt vrai (alvéole perfusée mais non ventilée) répond mal à l'oxygène pur, tandis qu'une embolie crée un espace mort ventilé mais non perfusé."),
+            ("Loi 3 · Résistance bronchique", "La résistance des voies aériennes varie inversement à la puissance quatre du rayon, ce qui explique la gravité rapide d'un bronchospasme ou d'un œdème chez l'enfant."),
+        ],
+    },
+    "sys_neurologique": {
+        "code": "C · T · P · M",
+        "titre": "0. Architecture Élémentaire — Système Neurologique",
+        "logique": "L'examen neurologique localise d'abord le niveau anatomique atteint (Cortex, Tronc cérébral, Moelle ou Nerf périphérique) avant de nommer le mécanisme lésionnel (vasculaire brutal vs tumoral progressif).",
+        "astuce": "Retenez C-T-P-M : Cortex (aphasie, hémianopsie, crises), Tronc (nerfs crâniens croisés), Moelle (niveau sensitif) et Périphérique (abolition des réflexes et amyotrophie).",
+        "lois": [
+            ("Loi 1 · Localisation avant étiologie", "Le clinicien déduit d'abord où siège la lésion grâce aux voies longues et aux nerfs crâniens, puis la cinétique temporelle révèle le mécanisme VIT DIT CAFé."),
+            ("Loi 2 · Boîte crânienne inextensible", "Selon la loi de Monro-Kellie, toute masse ou hémorragie élève la pression intracrânienne et menace la pression de perfusion cérébrale (PPC = PAM − PIC)."),
+            ("Loi 3 · Motoneurone central vs périphérique", "Un syndrome pyramidal associe hyperréflexie, spasticité et signe de Babinski, alors qu'une atteinte périphérique provoque hypotonie, aréflexie et fasciculations."),
+        ],
+    },
+    "sys_renal_uro": {
+        "code": "P · I · P · A",
+        "titre": "0. Architecture Élémentaire — Système Rénal et Urinaire",
+        "logique": "Le rein maintient le volume extracellulaire, le potassium, le pH et l'excrétion des déchets azotés ; toute défaillance s'analyse toujours selon trois compartiments : Prérénal, Intrinsèque et Postrénal.",
+        "astuce": "Retenez P-I-P pour classer toute insuffisance rénale et A-E-I-O-U pour les indications de dialyse urgente (Acidose, Électrolytes K+, Intoxication, Oedème pulmonaire, Urémie symptomatique).",
+        "lois": [
+            ("Loi 1 · Autorégulation glomérulaire", "Les prostaglandines dilatent l'artériole afférente et l'angiotensine II contracte l'efférente ; bloquer les deux (AINS + IEC) effondre brutalement la filtration."),
+            ("Loi 2 · Équilibre du potassium", "Le rein assure 90 % de l'élimination du potassium sous l'action de l'aldostérone dans le tubule collecteur."),
+            ("Loi 3 · Osmolalité et ADH", "La natrémie reflète d'abord le bilan hydrique régulé par l'hormone antidiurétique plutôt qu'un simple excès ou manque de sel."),
+        ],
+    },
+    "default": {
+        "code": "S → F → R → C",
+        "titre": "0. Architecture Élémentaire du Système",
+        "logique": "Chaque organe repose sur une architecture précise qui rend possible une fonction physiologique mesurable ; la rupture d'une loi normale engendre logiquement les signes cliniques et désigne la cible pharmacologique.",
+        "astuce": "Retenez S → F → R → C : Structure anatomique, Fonction normale mesurée en SI, Rupture VIT DIT CAFé, puis Cible thérapeutique qui coupe le mécanisme.",
+        "lois": [
+            ("Loi 1 · Structure et fonction", "L'organisation macroscopique, vasculaire et cellulaire de l'organe détermine directement sa vulnérabilité ischémique, infectieuse ou dégénérative."),
+            ("Loi 2 · Compensation puis défaillance", "L'organisme compense longtemps une atteinte débutante ; les signes cliniques apparaissent lorsque les réserves physiologiques s'épuisent."),
+            ("Loi 3 · Logique thérapeutique", "Chaque médicament efficace vise soit à supprimer la cause de la rupture soit à bloquer la boucle de décompensation qui entretient les lésions."),
+        ],
+    },
+}
+
 
 def norm(txt: str) -> str:
     s = unicodedata.normalize("NFKD", str(txt or "")).encode("ascii", "ignore").decode("ascii").lower()
@@ -303,6 +361,12 @@ def main():
                     "cible_chip": chip_c,
                     "cible": tx_c,
                     "pharmaco_lien": f"../pharmacologie/#partie={pharma_partie}",
+                    "logique_causale": verbaliser(
+                        f"Lorsque le mécanisme « {chip_r[:30]} » ({let}) rompt la fonction normale « {chip_n[:30]} » de {onom}, cette défaillance produit logiquement le signe clinique « {chip_s[:30]} » que la classe « {chip_c} » corrige en ciblant la cascade responsable."
+                    ),
+                    "mnemo_ligne": verbaliser(
+                        f"Retenez le fil continu sur une ligne : Normal ({chip_n[:24]}) → Rupture ({let}) → Signe ({chip_s[:24]}) → Cible ({chip_c[:24]})."
+                    ),
                 })
 
             # Lier les courbes du systeme et les sons si cardiaque
@@ -329,11 +393,21 @@ def main():
         if sid == "sys_cardiovasculaire":
             org_list.sort(key=lambda o: (0 if "coeur" in norm(o["nom"]) or "myocarde" in norm(o["nom"]) else 1, o["nom"]))
 
+        pr_raw = PREMISSE_PENTADE_SYS.get(sid, PREMISSE_PENTADE_SYS["default"])
+        premisse_sys = {
+            "code": pr_raw["code"],
+            "titre": pr_raw["titre"] if sid in PREMISSE_PENTADE_SYS else f"0. Architecture Élémentaire — Système {snom}",
+            "logique": verbaliser(pr_raw["logique"]),
+            "astuce": verbaliser(pr_raw["astuce"]),
+            "lois": [{"titre": lt, "texte": verbaliser(lx)} for lt, lx in pr_raw["lois"]],
+        }
+
         systemes_out.append({
             "id": sid,
             "nom": snom,
             "couleur": scoul,
             "ancre3d": sys_obj.get("ancre3d") or "coeur",
+            "premisse_systeme": premisse_sys,
             "organes": org_list,
         })
 

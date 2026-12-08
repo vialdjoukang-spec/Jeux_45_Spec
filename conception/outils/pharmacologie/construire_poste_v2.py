@@ -32,6 +32,7 @@ MASTER_SSP = pathlib.Path(r"C:\Users\viald\OneDrive\Documents\1_Master_EFMH_Situ
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verifier_phrases as vp  # noqa: E402
+import elementaire_donnees as ed  # noqa: E402
 
 NLP = vp.charger_nlp()
 
@@ -899,6 +900,7 @@ def main():
             "id": ch["id"],
             "nom": ch["nom"],
             "partie": "p1",
+            "systeme_id": "cardiovasculaire",
             "systeme": "Principes généraux & CYP450",
             "organe": ch["organe"],
             "lettre": ch["lettre"],
@@ -907,7 +909,13 @@ def main():
             "ssp": ch["ssp"],
             "resume": verbaliser(ch["resume"]),
             "lignes": [
-                {"etiquette": e, "titre": t, "texte": verbaliser(tx)}
+                {
+                    "etiquette": e,
+                    "titre": t,
+                    "texte": verbaliser(tx),
+                    "pourquoi": verbaliser(f"Ce principe pharmacologique guide directement le choix et la sécurité de la posologie dans « {ch['nom']} »."),
+                    "mnemo": verbaliser(f"Retenez ce palier clé ({t}) avant d'ajuster ou d'associer deux médicaments en Suisse."),
+                }
                 for e, t, tx in ch["lignes"]
             ],
             "molecules": mols_ids,
@@ -960,9 +968,18 @@ def main():
                 )
 
                 phare = DOSSIERS_PHARES.get(patho_id)
+                elem_sys = ed.ELEMENTAIRE_14_SYSTEMES.get(sys_id, ed.ELEMENTAIRE_14_SYSTEMES["cardiovasculaire"])
                 if phare:
                     resume = verbaliser(phare["resume"])
-                    lignes = [{"etiquette": e, "titre": t, "texte": verbaliser(tx)} for e, t, tx in phare["lignes"]]
+                    pq_list = ed.POURQUOI_PHARES.get(patho_id, [])
+                    lignes = []
+                    for idx_l, (e, t, tx) in enumerate(phare["lignes"]):
+                        pq_t = pq_list[idx_l][0] if idx_l < len(pq_list) else elem_sys["logique_globale"]
+                        mn_t = pq_list[idx_l][1] if idx_l < len(pq_list) else elem_sys["mnemo_explication"]
+                        lignes.append({
+                            "etiquette": e, "titre": t, "texte": verbaliser(tx),
+                            "pourquoi": verbaliser(pq_t), "mnemo": verbaliser(mn_t),
+                        })
                 else:
                     # Construire un parcours clinique verbal fiable a partir des DCI AIPS liees + Master SSP
                     pec_ssp = []
@@ -985,9 +1002,27 @@ def main():
                         f"En forme réfractaire, grave ou compliquée de « {p_nom} », le clinicien sollicite un avis spécialisé et réévalue les interactions ainsi que l'adhérence thérapeutique."
                     )
                     lignes = [
-                        {"etiquette": "Ligne 1 · Socle immédiat", "titre": f"Traitement de 1re intention ({m0['dci']})", "texte": l1_txt},
-                        {"etiquette": "Ligne 2 · Adaptation & titration", "titre": "Ajustement et bithérapie ciblée", "texte": l2_txt},
-                        {"etiquette": "Ligne 3 · Forme réfractaire", "titre": "Escalade spécialisée et sécurité", "texte": l3_txt},
+                        {
+                            "etiquette": "Ligne 1 · Socle immédiat",
+                            "titre": f"Traitement de 1re intention ({m0['dci']})",
+                            "texte": l1_txt,
+                            "pourquoi": verbaliser(f"Le choix initial de {m0['dci']} ({m0['classe']}) agit directement sur le mécanisme lésionnel ({lettre}) : {m0['mecanisme']}"),
+                            "mnemo": verbaliser(elem_sys["mnemo_explication"]),
+                        },
+                        {
+                            "etiquette": "Ligne 2 · Adaptation & titration",
+                            "titre": "Ajustement et bithérapie ciblée",
+                            "texte": l2_txt,
+                            "pourquoi": verbaliser(f"Ajouter ou titrer {m1['dci']} ({m1['classe']}) complète la première classe lorsqu'un seul levier pharmacologique ne suffit pas."),
+                            "mnemo": verbaliser(f"Retenez de vérifier la tolérance et la fonction rénale avant chaque palier d'escalade dans {sys_nom}."),
+                        },
+                        {
+                            "etiquette": "Ligne 3 · Forme réfractaire",
+                            "titre": "Escalade spécialisée et sécurité",
+                            "texte": l3_txt,
+                            "pourquoi": verbaliser(f"Un échec thérapeutique dans « {p_nom} » impose d'éliminer une inobservance, une interaction CYP450 ou un diagnostic différentiel avant d'escalader."),
+                            "mnemo": verbaliser("Retenez le triptyque avant escalade : Observance vérifiée, Interaction exclue et Diagnostic reconfirmé."),
+                        },
                     ]
 
                 mat_sys = MATRICE_PAR_SYSTEME.get(sys_id, MATRICE_PAR_SYSTEME["cardiovasculaire"])
@@ -1006,6 +1041,7 @@ def main():
                     "id": patho_id,
                     "nom": p_nom,
                     "partie": pid_partie,
+                    "systeme_id": sys_id,
                     "systeme": sys_nom,
                     "organe": org_nom,
                     "lettre": lettre,
@@ -1031,14 +1067,89 @@ def main():
             items_org.sort(key=lambda x: (0 if x["id"] in DOSSIERS_PHARES else 1, x["nom"]))
             groupes_par_partie[pid_partie].append({"organe": f"{org_nom} ({sys_nom})", "items": items_org})
 
+    # Injecter la fiche phare ICFEp (reponse directe a l'exemple de Vial) en tete de Partie II
+    icfep = ed.ICFEP_DOSSIER
+    if icfep["id"] not in dossiers_par_partie["p2"]:
+        mols_icfep = [mid for mid in icfep["mols"] if mid in molecules]
+        mat_cv = MATRICE_PAR_SYSTEME["cardiovasculaire"]
+        dossiers_par_partie["p2"][icfep["id"]] = {
+            "id": icfep["id"],
+            "nom": icfep["nom"],
+            "partie": "p2",
+            "systeme_id": "cardiovasculaire",
+            "systeme": "Cardiovasculaire",
+            "organe": "Cœur",
+            "lettre": icfep["lettre"],
+            "couleur": COULEURS_LETTRES.get(icfep["lettre"], "#475569"),
+            "cim": icfep["cim"],
+            "ssp": icfep["ssp"],
+            "resume": verbaliser(icfep["resume"]),
+            "lignes": [
+                {
+                    "etiquette": l["etiquette"], "titre": l["titre"],
+                    "texte": verbaliser(l["texte"]),
+                    "pourquoi": verbaliser(l["pourquoi"]),
+                    "mnemo": verbaliser(l["mnemo"]),
+                }
+                for l in icfep["lignes"]
+            ],
+            "molecules": mols_icfep,
+            "matrice": {
+                "col_savoir": [{"titre": t, "texte": verbaliser(tx)} for t, tx in mat_cv["a_savoir"]],
+                "col_eviter": [{"titre": t, "texte": verbaliser(tx)} for t, tx in mat_cv["a_eviter"]],
+                "col_synergie": [{"titre": t, "texte": verbaliser(tx)} for t, tx in mat_cv["potentialisations"]],
+            },
+            "terrains": construire_ruban_terrains(mols_icfep, molecules),
+        }
+        if groupes_par_partie["p2"]:
+            groupes_par_partie["p2"][0]["items"].insert(0, {
+                "id": icfep["id"], "nom": icfep["nom"], "lettre": icfep["lettre"],
+                "couleur": COULEURS_LETTRES.get(icfep["lettre"], "#475569"), "cim": icfep["cim"],
+            })
+
     for p in PARTIES[1:]:
         grps = groupes_par_partie[p["id"]]
         # Mettre en tete le groupe qui contient une pathologie phare (ex. Coeur en p2)
-        grps.sort(key=lambda g: (0 if any(it["id"] in DOSSIERS_PHARES for it in g["items"]) else 1, g["organe"]))
+        grps.sort(key=lambda g: (0 if any(it["id"] in DOSSIERS_PHARES or it["id"] == icfep["id"] for it in g["items"]) else 1, g["organe"]))
         catalogue_parties.append({
             "id": p["id"], "code": p["code"], "titre": p["titre"], "titre_long": p["titre_long"],
             "groupes": grps,
         })
+
+    # Exporter elementaire.json (14 systemes) et glossaire_why.json (mots interactifs cliquables)
+    elem_out = {}
+    for sid, sdata in ed.ELEMENTAIRE_14_SYSTEMES.items():
+        elem_out[sid] = {
+            "id": sid,
+            "partie": sdata["partie"],
+            "titre": sdata["titre"],
+            "logique_globale": verbaliser(sdata["logique_globale"]),
+            "mnemo_code": sdata["mnemo_code"],
+            "mnemo_explication": verbaliser(sdata["mnemo_explication"]),
+            "axes": [
+                {
+                    "axe": ax["axe"],
+                    "classe": ax["classe"],
+                    "sous_classes": ax["sous_classes"],
+                    "dci_exemples": [mid for mid in ax["dci_exemples"] if mid in molecules],
+                    "cible_exacte": verbaliser(ax["cible_exacte"]),
+                    "pourquoi_classe": verbaliser(ax["pourquoi_classe"]),
+                    "mnemo_classe": verbaliser(ax["mnemo_classe"]),
+                }
+                for ax in sdata["axes"]
+            ],
+        }
+    (OUT / "elementaire.json").write_text(json.dumps(elem_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    gloss_out = {}
+    for gk, gv in ed.GLOSSAIRE_WHY_PHARMA.items():
+        gloss_out[gk] = {
+            "terme": gv["terme"],
+            "definition": verbaliser(gv["definition"]),
+            "logique": verbaliser(gv["logique"]),
+            "mnemo": verbaliser(gv["mnemo"]),
+        }
+    (OUT / "glossaire_why.json").write_text(json.dumps(gloss_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Ecrire les JSON
     catalogue_out = {

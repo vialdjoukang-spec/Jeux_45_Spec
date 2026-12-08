@@ -32,6 +32,8 @@ OUT = PARA_DON / "poste_v2"
 
 sys.path.insert(0, str(RACINE / "conception" / "outils" / "pharmacologie"))
 import verifier_phrases as vp  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import hyperclarte_donnees as hd  # noqa: E402
 
 NLP = vp.charger_nlp()
 
@@ -696,6 +698,73 @@ def main():
         "calculateurs": calcs,
     }
 
+    def verbaliser_hc(hc):
+        return {
+            "anomalies_elementaires": [
+                {
+                    "code": a["code"], "terme": a["terme"],
+                    "definition": verbaliser(a["definition"]),
+                    "logique": verbaliser(a["logique"]),
+                    "mnemo": verbaliser(a["mnemo"]),
+                }
+                for a in hc.get("anomalies_elementaires", [])
+            ],
+            "regroupement_syndromique": {
+                "titre": hc["regroupement_syndromique"]["titre"],
+                "formule_logique": verbaliser(hc["regroupement_syndromique"]["formule_logique"]),
+                "mnemo_code": hc["regroupement_syndromique"]["mnemo_code"],
+                "mnemo_detail": verbaliser(hc["regroupement_syndromique"]["mnemo_detail"]),
+                "explication": verbaliser(hc["regroupement_syndromique"]["explication"]),
+            },
+            "gradation_5_niveaux": {
+                k: [
+                    {"nom": it["nom"], "pourquoi": verbaliser(it["pourquoi"]), "discriminant": verbaliser(it["discriminant"])}
+                    for it in lst
+                ]
+                for k, lst in hc.get("gradation_5_niveaux", {}).items()
+            },
+        }
+
+    print("[INFO] Enrichissement Hyperclarte pas-a-pas & Gradation 5 paliers sur les 4 piliers...")
+    for pil_nom, fdict in [("imagerie", f_img), ("biologie", f_bio), ("explorations", f_exp), ("strategie", f_str)]:
+        for fid, fobj in fdict.items():
+            if fid in hd.HYPERCLARTE_PHARES:
+                fobj["methode_hyperclarte"] = verbaliser_hc(hd.HYPERCLARTE_PHARES[fid])
+            else:
+                fobj["methode_hyperclarte"] = hd.generer_hyperclarte_generique(
+                    pil_nom, fobj["titre"], fobj.get("groupe", pil_nom),
+                    fobj.get("profils", []), fobj.get("radar", {}), verbaliser
+                )
+
+    premisse_out = {}
+    for pk, pv in hd.PREMISSE_4_PILIERS.items():
+        premisse_out[f"p_{pk}"] = {
+            "id": pv["id"],
+            "titre": pv["titre"],
+            "logique_globale": verbaliser(pv["logique_globale"]),
+            "mnemo_code": pv["mnemo_code"],
+            "mnemo_explication": verbaliser(pv["mnemo_explication"]),
+            "regles": [
+                {
+                    "axe": r["axe"], "classe": r["classe"],
+                    "logique": verbaliser(r["logique"]),
+                    "mnemo": verbaliser(r["mnemo"]),
+                }
+                for r in pv["regles"]
+            ],
+        }
+    gloss_out = {
+        gk: {
+            "terme": gv["terme"],
+            "definition": verbaliser(gv["definition"]),
+            "logique": verbaliser(gv["logique"]),
+            "mnemo": verbaliser(gv["mnemo"]),
+        }
+        for gk, gv in hd.GLOSSAIRE_WHY_PARA.items()
+    }
+
+    (OUT / "premisse.json").write_text(json.dumps(premisse_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "glossaire_why.json").write_text(json.dumps(gloss_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "pilier_imagerie.json").write_text(json.dumps(f_img, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "pilier_biologie.json").write_text(json.dumps(f_bio, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
