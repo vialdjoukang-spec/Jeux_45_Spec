@@ -11,10 +11,39 @@ import argparse, json, pathlib, re, sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-CLES_PROSE = {"phrase", "raison", "strategie", "a_savoir", "pourquoi", "consequence", "quand",
-              "contexte", "mecanisme", "role", "indication_posologie", "grossesse", "allaitement",
-              "rein", "foie", "age", "dose", "situation_texte"}
+CLES_PROSE = {
+    "phrase", "raison", "strategie", "a_savoir", "pourquoi", "consequence", "quand",
+    "contexte", "mecanisme", "role", "indication_posologie", "grossesse", "allaitement",
+    "rein", "foie", "age", "dose", "situation_texte", "sous_titre", "intro", "resume",
+    "paragraphes", "points_cles", "liste",
+}
 FINALES = (".", "?", "!", "…", ".»", "?»", "!»", ".)", ".\"", "»")
+
+# Filet ciblé uniquement pour les verbes conjugués français homographes de noms
+# que fr_core_news_sm étiquette parfois NOUN après un groupe sujet.
+VERBES_HOMOGRAPHES_FIN = {
+    "compare", "comparent", "détaille", "détaillent", "résume", "résument",
+    "bloque", "bloquent", "limite", "limitent", "mesure", "mesurent",
+    "structure", "structurent", "guide", "guident", "prescrit", "prescrivent",
+    "associe", "associent", "organise", "organisent", "réunit", "réunissent",
+    "oppose", "opposent", "classe", "classent", "différencie", "différencient",
+    "distingue", "distinguent", "hiérarchise", "hiérarchisent", "oriente", "orientent",
+    "décrit", "décrivent", "enseigne", "enseignent", "additionne", "additionnent",
+    "introduit", "introduisent", "provient", "proviennent", "entraîne", "entraînent",
+    "charge", "chargent", "mélange", "mélangent", "montre", "montrent",
+    "accroît", "accroissent", "cible", "ciblent", "corrige", "corrigent",
+    "protège", "protègent", "diminue", "diminuent", "augmente", "augmentent",
+    "provoque", "provoquent", "expose", "exposent", "impose", "imposent",
+    "évite", "évitent", "contrôle", "contrôlent", "surveille", "surveillent",
+    "confirme", "confirment", "exclut", "excluent", "reflète", "reflètent",
+    "sépare", "séparent", "quantifie", "quantifient", "prépare", "préparent",
+    "évalue", "évaluent", "détecte", "détectent", "repère", "repèrent",
+    "relie", "relient", "justifie", "justifient", "précise", "précisent",
+    "rappelle", "rappellent", "signale", "signalent", "déclenche", "déclenchent",
+    "révèle", "révèlent", "empêche", "empêchent", "favorise", "favorisent",
+    "alerte", "alertent", "alerte", "complète", "complètent", "intègre", "intègrent",
+}
+DETERMINANTS_BLOQUANTS = {"le", "la", "les", "l'", "un", "une", "des", "du", "au", "aux", "ce", "cet", "cette", "ces", "son", "sa", "ses", "leur", "leurs", "mon", "ma", "mes", "notre", "votre", "d'", "de"}
 
 
 def charger_nlp():
@@ -54,10 +83,20 @@ def phrases_de(texte):
 
 
 def a_verbe_conjugue(doc):
-    for tok in doc:
+    for i, tok in enumerate(doc):
         if tok.pos_ in ("VERB", "AUX") and "Fin" in tok.morph.get("VerbForm"):
             return True
+    for i, tok in enumerate(doc):
+        low = tok.text.lower()
+        if i >= 1 and low in VERBES_HOMOGRAPHES_FIN:
+            prev = doc[i - 1]
+            if prev.text.lower() not in DETERMINANTS_BLOQUANTS and prev.pos_ not in ("DET", "ADP"):
+                if any(t.pos_ in ("NOUN", "PRON", "PROPN") for t in doc[:i]):
+                    return True
     return False
+
+
+_CACHE_VERBE = {}
 
 
 def verifier_texte(nlp, texte):
@@ -67,7 +106,11 @@ def verifier_texte(nlp, texte):
         if not ph.endswith(FINALES):
             fautes.append((ph, "ponctuation finale absente"))
             continue
-        if not a_verbe_conjugue(nlp(ph)):
+        ok = _CACHE_VERBE.get(ph)
+        if ok is None:
+            ok = a_verbe_conjugue(nlp(ph))
+            _CACHE_VERBE[ph] = ok
+        if not ok:
             fautes.append((ph, "aucun verbe conjugué"))
     return fautes
 

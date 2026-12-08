@@ -1,40 +1,68 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pharmacologie par régions, systèmes et organes</title>
-<link rel="stylesheet" href="app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pharmacologie suisse — Poste de Prescription (AIPS · VIT DIT CAFé)</title>
+  <link rel="stylesheet" href="poste.css">
+  <script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js" data-compacte="1" defer></script>
 </head>
 <body>
-<script>
-(function () {
-  var q = new URLSearchParams(location.search);
-  var s = document.createElement("script");
-  s.src = q.get("barre") || "https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js";
-  s.setAttribute("data-compacte", "1");
-  s.defer = true;
-  document.body.appendChild(s);
-})();
-</script>
-<header id="entete">
-  <div class="ligne-haut">
-    <button type="button" id="retour" class="btn-retour">← Retour</button>
-    <nav id="ariane" aria-label="Fil d'Ariane"></nav>
+  <header class="cmdbar" aria-label="Commandes des Parties et des terrains cliniques">
+    <div class="cmd-row">
+      <div class="part-grp" id="bar-parties" role="tablist" aria-label="6 Parties de Pharmacologie"></div>
+      <button type="button" class="cat-btn" id="btn-cat-dci">Catalogue 311 DCI</button>
+    </div>
+    <div class="cmd-row cmd-row-2">
+      <div class="terr-grp" role="group" aria-label="Filtre actif par terrain clinique">
+        <span class="terr-lbl">Terrain actif :</span>
+        <button type="button" class="t-pill on" data-terrain="t_std">Standard</button>
+        <button type="button" class="t-pill" data-terrain="t_gross">Grossesse</button>
+        <button type="button" class="t-pill" data-terrain="t_dfg">DFG &lt; 30</button>
+        <button type="button" class="t-pill" data-terrain="t_foie">Child-Pugh C</button>
+        <button type="button" class="t-pill" data-terrain="t_age">Âgé &gt; 75 ans</button>
+      </div>
+      <input class="search" id="champ-recherche" type="search" aria-label="Filtrer par pathologie, DCI, marque suisse ou code CIM-10" placeholder="Filtrer pathologie, DCI, marque CH, CIM-10...">
+    </div>
+  </header>
+
+  <div class="studio">
+    <aside class="idx" aria-label="Index des pathologies et mécanismes VIT DIT CAFé">
+      <div class="idx-h" id="idx-titre">Index VIT DIT CAFé</div>
+      <div class="vdc-bar" id="vdc-filtre" role="group" aria-label="Filtrer par lettre VIT DIT CAFé"></div>
+      <div class="idx-list" id="idx-liste"></div>
+      <div class="idx-leg">Les pastilles carrées signalent le mécanisme VIT DIT CAFé ou la classe CIM-10 afin d'offrir une lecture rapide et ordonnée.</div>
+    </aside>
+
+    <main class="main" id="zone-principale" aria-live="polite">
+      <div class="chargement">Le Poste de Prescription Suisse charge les 311 DCI vérifiées AIPS et les 764 pathologies classées par VIT DIT CAFé.</div>
+    </main>
+
+    <aside class="insp" aria-label="Inspecteur molécule AIPS Swissmedic">
+      <div class="insp-sur">Inspecteur Molécule · AIPS Swissmedic</div>
+      <h2 id="i-nom">Bisoprolol</h2>
+      <div class="sub" id="i-sub">Chargement en cours</div>
+      <div class="pk-grid" id="i-pk"></div>
+      <div class="insp-sec">
+        <h3>Mécanisme d'action</h3>
+        <p id="i-mec"></p>
+      </div>
+      <div class="insp-sec">
+        <h3>Posologie suisse (AIPS)</h3>
+        <p id="i-poso"></p>
+      </div>
+      <div class="insp-sec">
+        <h3 id="i-alerte-titre">Alerte terrain active</h3>
+        <div class="alert-box" id="i-alerte"></div>
+      </div>
+      <div class="insp-sec">
+        <h3>Contre-indications et effets clés</h3>
+        <ul class="insp-ul" id="i-ci-ei"></ul>
+      </div>
+      <div class="insp-badge" id="i-badge">Posologie vérifiée AIPS</div>
+    </aside>
   </div>
-  <h1 id="titre"></h1>
-  <div id="bande" class="bande" role="status" aria-live="polite" hidden></div>
-</header>
-<main id="page"></main>
-<dialog id="fenetre" aria-labelledby="fen-titre">
-  <div class="fen-tete">
-    <h2 id="fen-titre"></h2>
-    <span id="fen-statut"></span>
-    <button type="button" id="fen-ferme" class="btn-ferme" aria-label="Fermer la fenêtre">✕</button>
-  </div>
-  <div id="fen-onglets" class="onglets" role="tablist"></div>
-  <div id="fen-corps" class="fen-corps" role="tabpanel"></div>
-</dialog>
-<script src="app.js"></script>
+
+  <script src="poste.js" defer></script>
 </body>
 </html>
