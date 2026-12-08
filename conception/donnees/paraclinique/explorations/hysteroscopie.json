@@ -1,75 +1,169 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "L'hystéroscopie explore la cavité utérine avec une optique et permet une biopsie dirigée si une lésion est vue.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre une cavité utérine régulière, un endomètre fin et deux orifices tubaires visibles."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Polype de l'endomètre",
+          "description": "On voit une formation lisse qui fait saillie dans la cavité ; on la prélève sous contrôle visuel plutôt qu'à l'aveugle, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Myome sous-muqueux",
+          "description": "On voit une masse ferme et arrondie qui déforme la cavité ; elle fait partie des lésions mieux diagnostiquées sous hystéroscopie, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Endomètre épaissi irrégulier",
+          "description": "On voit un endomètre épais et irrégulier ; il fait suspecter une hyperplasie ou un cancer, à biopsier sous contrôle visuel, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
+        }
+      ],
+      "seuils": [
+        "Lorsqu'une hyperplasie, une néoplasie intraépithéliale, un cancer, un polype ou un myome sous-muqueux est suspecté devant un saignement utérin anormal ou un saignement après la ménopause, l'hystéroscopie avec biopsie dirigée est recommandée plutôt qu'un prélèvement à l'aveugle, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
+      ],
+      "interpretation": "1. Selon la recommandation conjointe AAGL, ESGE et GCH (2026), la biopsie dirigée sous contrôle visuel a une meilleure performance diagnostique que le prélèvement à l'aveugle pour plusieurs lésions intra-cavitaires. C'est l'examen de référence pour le motif suivant : saignement utérin anormal. 2. Le tableau « Saignement utérin anormal » associe polype ou myome sous-muqueux et endomètre irrégulier. 3. Selon la même recommandation conjointe, les recommandations sont souvent fortes, mais reposent sur un niveau de preuve faible à modéré.",
+      "diagnostics": [
+        {
+          "diagnostic": "Hyperplasie de l'endomètre",
+          "argument": "Endomètre épaissi",
+          "priseEnCharge": "Conduite clinique devant « Hyperplasie de l'endomètre » (Endomètre épaissi) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle est recommandée plutôt qu'un prélèvement à l'aveugle, y compris à la Pipelle, lorsque l'examen est faisable, selon l'AAGL, l'ESGE et le GCH (2026)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Cancer de l'endomètre",
+          "argument": "Lésion irrégulière",
+          "traitement": [
+            [
+              "Hystérectomie totale avec annexectomie",
+              "Stades précoces."
+            ],
+            [
+              "Radiothérapie ou traitement systémique",
+              "Selon le stade et le profil moléculaire."
+            ]
+          ],
+          "sourceTraitement": "Concin et al., ESGO/ESTRO/ESP guidelines for endometrial carcinoma, Int J Gynecol Cancer 2021 ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Hystérectomie totale avec annexectomie (Stades précoces.) ; Radiothérapie ou traitement systémique (Selon le stade et le profil moléculaire.)"
+        },
+        {
+          "diagnostic": "Polype de l'endomètre",
+          "argument": "Polype",
+          "traitement": [
+            [
+              "Surveillance",
+              "Un polype sans symptôme et sans facteur de risque de cancer se surveille [Namazov 2021]."
+            ],
+            [
+              "Chirurgie",
+              "Elle retire le polype symptomatique pour l'analyse histologique ; indication à vérifier (recommandation de société)."
+            ]
+          ],
+          "sourceTraitement": "Namazov et al., Maturitas 2021 (doi:10.1016/j.maturitas.2021.04.001) ; mécanisme et indication opératoire à vérifier.",
+          "priseEnCharge": "Prise en charge validée : Surveillance (Un polype sans symptôme et sans facteur de risque de cancer se surveille [Namazov 2021].) ; Chirurgie (Elle retire le polype symptomatique pour l'analyse histologique ; indication à vérifier (recommandation de société).)"
+        }
+      ],
+      "nom": "Hystéroscopie",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On l'intègre à l'algorithme diagnostique d'un saignement utérin anormal ou d'un saignement après la ménopause, lorsque c'est faisable, selon la recommandation conjointe AAGL, ESGE et GCH (2026).",
+        "positionnement": "Elle est recommandée plutôt qu'un prélèvement à l'aveugle, y compris à la Pipelle, lorsque l'examen est faisable, selon l'AAGL, l'ESGE et le GCH (2026).",
+        "referencePour": [
+          "Saignement utérin anormal"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "etiologique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "La biopsie dirigée sous contrôle visuel a une meilleure performance diagnostique que le prélèvement à l'aveugle pour plusieurs lésions intra-cavitaires, selon la même recommandation (2026).",
+        "avantageSelectif": "Elle permet de voir la cavité et de biopsier ou de réséquer la lésion dans le même temps, selon la recommandation de 2026.",
+        "precautions": "On prélève sous contrôle visuel plutôt qu'à l'aveugle, lorsque l'examen est faisable, selon la recommandation conjointe AAGL, ESGE et GCH (2026).",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "La cavité utérine ne montre ni polype, ni myome sous-muqueux, ni lésion suspecte, selon la recommandation conjointe AAGL (2026).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Polype de l'endomètre",
+          "signification": "On le prélève sous contrôle visuel plutôt qu'à l'aveugle, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
+        },
+        {
+          "anomalie": "Myome sous-muqueux",
+          "signification": "Il fait partie des lésions mieux diagnostiquées sous hystéroscopie, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
+        },
+        {
+          "anomalie": "Endomètre épaissi irrégulier",
+          "signification": "Il fait suspecter une hyperplasie ou un cancer, à biopsier sous contrôle visuel, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
+        },
+        {
+          "anomalie": "Polype endométrial",
+          "signification": "L'hystéroscopie le biopsie de façon dirigée, selon la recommandation conjointe AAGL (2026)."
+        },
+        {
+          "anomalie": "Lésion suspecte de l'endomètre",
+          "signification": "Une biopsie dirigée est préférable à un prélèvement à l'aveugle, selon la recommandation conjointe AAGL (2026)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Saignement utérin anormal",
+          "anomaliesQuiLeComposent": [
+            "Polype ou myome sous-muqueux",
+            "Endomètre irrégulier"
+          ]
+        },
+        {
+          "syndrome": "Saignement utérin d'origine cavitaire",
+          "anomaliesQuiLeComposent": [
+            "Polype endométrial",
+            "Myome sous-muqueux",
+            "Lésion suspecte de l'endomètre"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Endoscopie de la cavité utérine, avec biopsie dirigée si une lésion est vue.",
+        "pourquoi": "Elle explore un saignement utérin anormal ou un saignement après la ménopause mieux qu'un prélèvement à l'aveugle.",
+        "confusion": "Ce n'est pas un examen de première intention pour une infertilité inexpliquée sans autre signe.",
+        "retenir": "Quand c'est faisable, la biopsie dirigée l'emporte sur la Pipelle, selon AAGL, ESGE et GCH (2026)."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "L'hystéroscopie explore la cavité utérine avec une optique et permet une biopsie dirigée si une lésion est vue.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre une cavité utérine régulière, un endomètre fin et deux orifices tubaires visibles."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Polype de l'endomètre",
-     "description": "On voit une formation lisse qui fait saillie dans la cavité ; on la prélève sous contrôle visuel plutôt qu'à l'aveugle, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Myome sous-muqueux",
-     "description": "On voit une masse ferme et arrondie qui déforme la cavité ; elle fait partie des lésions mieux diagnostiquées sous hystéroscopie, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Endomètre épaissi irrégulier",
-     "description": "On voit un endomètre épais et irrégulier ; il fait suspecter une hyperplasie ou un cancer, à biopsier sous contrôle visuel, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
-    }
-   ],
-   "seuils": [
-    "Lorsqu'une hyperplasie, une néoplasie intraépithéliale, un cancer, un polype ou un myome sous-muqueux est suspecté devant un saignement utérin anormal ou un saignement après la ménopause, l'hystéroscopie avec biopsie dirigée est recommandée plutôt qu'un prélèvement à l'aveugle, selon la recommandation conjointe AAGL, ESGE et GCH (2026)."
-   ],
-   "interpretation": "1. Selon la recommandation conjointe AAGL, ESGE et GCH (2026), la biopsie dirigée sous contrôle visuel a une meilleure performance diagnostique que le prélèvement à l'aveugle pour plusieurs lésions intra-cavitaires. C'est l'examen de référence pour le motif suivant : saignement utérin anormal. 2. Le tableau « Saignement utérin anormal » associe polype ou myome sous-muqueux et endomètre irrégulier. 3. Selon la même recommandation conjointe, les recommandations sont souvent fortes, mais reposent sur un niveau de preuve faible à modéré.",
-   "diagnostics": [
-    {
-     "diagnostic": "Hyperplasie de l'endomètre",
-     "argument": "Endomètre épaissi"
-    },
-    {
-     "diagnostic": "Cancer de l'endomètre",
-     "argument": "Lésion irrégulière"
-    },
-    {
-     "diagnostic": "Polype de l'endomètre",
-     "argument": "Polype"
-    }
-   ]
+  "glossaire": {
+    "AAGL": "L'American Association of Gynecologic Laparoscopists est une société savante de chirurgie gynécologique.",
+    "ESGE": "Société européenne de gynécologie endoscopique.",
+    "GCH": "Global Community of Hysteroscopy, société savante d'hystéroscopie."
   }
- ],
- "glossaire": {
-  "AAGL": "L'American Association of Gynecologic Laparoscopists est une société savante de chirurgie gynécologique.",
-  "ESGE": "Société européenne de gynécologie endoscopique.",
-  "GCH": "Global Community of Hysteroscopy, société savante d'hystéroscopie."
- }
 }

@@ -1,67 +1,130 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée encephale__mesure_de_pression_intracranienne sans relecture du passage dans cette passe (22, 2,9) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La mesure de pression intracrânienne utilise une sonde intraparenchymateuse ou un drainage ventriculaire pour enregistrer la PIC en continu.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée encephale__mesure_de_pression_intracranienne sans relecture du passage dans cette passe (22, 2,9) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Le moniteur montre une courbe pulsatile stable, sous le seuil de traitement de 22 mmHg (≈ 2,9 kPa) fixé par la Brain Trauma Foundation (4e édition, 2016)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "PIC > 22 mmHg (2,9 kPa) soutenue",
-     "description": "La courbe reste au-dessus de 22 mmHg (≈ 2,9 kPa) ; cette hypertension intracrânienne se traite, selon la Brain Trauma Foundation (4e édition, 2016, niveau IIB)."
+      "fonction": "La mesure de pression intracrânienne utilise une sonde intraparenchymateuse ou un drainage ventriculaire pour enregistrer la PIC en continu.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Le moniteur montre une courbe pulsatile stable, sous le seuil de traitement de 22 mmHg (≈ 2,9 kPa) fixé par la Brain Trauma Foundation (4e édition, 2016)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "PIC > 22 mmHg (2,9 kPa) soutenue",
+          "description": "La courbe reste au-dessus de 22 mmHg (≈ 2,9 kPa) ; cette hypertension intracrânienne se traite, selon la Brain Trauma Foundation (4e édition, 2016, niveau IIB)."
+        }
+      ],
+      "seuils": [
+        "PIC > 22 mmHg (≈ 2,9 kPa) de façon soutenue (Brain Trauma Foundation, 4e édition 2016, niveau IIB)."
+      ],
+      "interpretation": "1. Elle mesure directement et en continu la pression intracrânienne, ce que l’imagerie et la clinique ne quantifient pas. C'est l'examen de référence pour les motifs suivants : hypertension intracrânienne ; gestion de la pression de perfusion cérébrale. 2. Elle est invasive et comporte un risque infectieux ou hémorragique ; elle ne mesure qu’un point et non la compliance globale.",
+      "diagnostics": [
+        {
+          "diagnostic": "Traumatisme crânien grave",
+          "argument": "PIC > 22 mmHg (2,9 kPa) soutenue",
+          "priseEnCharge": "Conduite clinique devant « Traumatisme crânien grave » (PIC > 22 mmHg (2,9 kPa) soutenue) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle guide le traitement hyperosmolaire et la ventilation là où la seule surveillance clinique est insuffisante) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Hémorragie intracrânienne",
+          "argument": "PIC > 22 mmHg (2,9 kPa) soutenue",
+          "priseEnCharge": "Conduite clinique devant « Hémorragie intracrânienne » (PIC > 22 mmHg (2,9 kPa) soutenue) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle guide le traitement hyperosmolaire et la ventilation là où la seule surveillance clinique est insuffisante) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Hydrocéphalie aiguë",
+          "argument": "PIC > 22 mmHg (2,9 kPa) soutenue",
+          "priseEnCharge": "Conduite clinique devant « Hydrocéphalie aiguë » (PIC > 22 mmHg (2,9 kPa) soutenue) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle guide le traitement hyperosmolaire et la ventilation là où la seule surveillance clinique est insuffisante) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Mesure de pression intracrânienne",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On la demande chez le patient comateux ou sédaté avec suspicion d’hypertension intracrânienne (traumatisme, hémorragie, hydrocéphalie) pour guider le traitement.",
+        "positionnement": "Elle guide le traitement hyperosmolaire et la ventilation là où la seule surveillance clinique est insuffisante.",
+        "referencePour": [
+          "Hypertension intracrânienne",
+          "Gestion de la pression de perfusion cérébrale"
+        ],
+        "smarterMedicine": "« N’utilisez pas en place des équipements invasifs (cathéters, sondes, drains) si aucun bénéfice n’est attendu pour le patient, et ré-évaluer la pertinence de leur maintien, dans le but d’une ablation la plus précoce possible », selon Smarter Medicine, liste Top 5 de la Société Suisse de Médecine Intensive (SSMI, 2017).",
+        "visees": [
+          "diagnostique",
+          "therapeutique",
+          "complications"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle mesure directement et en continu la pression intracrânienne, ce que l’imagerie et la clinique ne quantifient pas.",
+        "avantageSelectif": "Elle permet d’optimiser la pression de perfusion cérébrale et de décider d’un drainage ou d’une décompression.",
+        "precautions": "On vérifie l’hémostase et on discute le risque infectieux ; on la réserve aux patients en réanimation.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "urgence (< 1 h)",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Une PIC normale reste sous 22 mmHg (≈ 2,9 kPa), seuil de traitement, selon la Brain Trauma Foundation (4e édition, 2016).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Hypertension intracrânienne",
+          "signification": "Elle expose à une compression du parenchyme et à une réduction de la perfusion cérébrale."
+        },
+        {
+          "anomalie": "Ondes de plateau",
+          "signification": "Elles traduisent une instabilité de la pression intracrânienne."
+        },
+        {
+          "anomalie": "PIC > 22 mmHg soutenue",
+          "signification": "Elle fait traiter l'hypertension intracrânienne, selon la Brain Trauma Foundation (4e édition, 2016)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Engagement cérébral à risque",
+          "anomaliesQuiLeComposent": [
+            "Hypertension intracrânienne",
+            "Ondes de plateau"
+          ]
+        },
+        {
+          "syndrome": "Hypertension intracrânienne",
+          "anomaliesQuiLeComposent": [
+            "PIC > 22 mmHg soutenue"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La mesure de pression intracrânienne utilise une sonde intraparenchymateuse ou un drainage ventriculaire pour enregistrer la PIC en continu.",
+        "pourquoi": "Elle détecte une hypertension intracrânienne et permet de maintenir une pression de perfusion cérébrale adéquate.",
+        "confusion": "Une PIC normale n’exclut pas un engagement en cours si la compliance est déjà épuisée ; la courbe et le contexte clinique tranchent.",
+        "retenir": "On la pose chez le patient comateux avec risque d’HTIC et on traite une PIC soutenue au-delà de 22 mmHg, soit 2,9 kPa (Brain Trauma Foundation 2016)."
+      }
     }
-   ],
-   "seuils": [
-    "PIC > 22 mmHg (≈ 2,9 kPa) de façon soutenue (Brain Trauma Foundation, 4e édition 2016, niveau IIB)."
-   ],
-   "interpretation": "1. Elle mesure directement et en continu la pression intracrânienne, ce que l’imagerie et la clinique ne quantifient pas. C'est l'examen de référence pour les motifs suivants : hypertension intracrânienne ; gestion de la pression de perfusion cérébrale. 2. Elle est invasive et comporte un risque infectieux ou hémorragique ; elle ne mesure qu’un point et non la compliance globale.",
-   "diagnostics": [
-    {
-     "diagnostic": "Traumatisme crânien grave",
-     "argument": "PIC > 22 mmHg (2,9 kPa) soutenue"
-    },
-    {
-     "diagnostic": "Hémorragie intracrânienne",
-     "argument": "PIC > 22 mmHg (2,9 kPa) soutenue"
-    },
-    {
-     "diagnostic": "Hydrocéphalie aiguë",
-     "argument": "PIC > 22 mmHg (2,9 kPa) soutenue"
-    }
-   ]
+  ],
+  "glossaire": {
+    "IIB": "Niveau IIB : dans la Brain Trauma Foundation, recommandation fondée sur un ensemble de preuves de faible qualité.",
+    "PIC": "Pression intracrânienne : pression mesurée à l’intérieur de la boîte crânienne."
   }
- ],
- "glossaire": {
-  "IIB": "Niveau IIB : dans la Brain Trauma Foundation, recommandation fondée sur un ensemble de preuves de faible qualité.",
-  "PIC": "Pression intracrânienne : pression mesurée à l’intérieur de la boîte crânienne."
- }
 }

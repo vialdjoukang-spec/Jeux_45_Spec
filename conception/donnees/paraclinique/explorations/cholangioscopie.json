@@ -1,82 +1,157 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "relu(es) le 23.11.2026 (contre-audit) : 74 %, 50 % et 27 % confirmés dans l'ESGE 2025 (PDF esge.com) : « sensitivity of ERCP with cholangioscopy … 74% … vs. 50% », « incremental yield of cholangioscopy-guided biopsies was 27% »."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La cholangioscopie introduit une caméra fine dans les voies biliaires au cours d'une CPRE.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "relu(es) le 23.11.2026 (contre-audit) : 74 %, 50 % et 27 % confirmés dans l'ESGE 2025 (PDF esge.com) : « sensitivity of ERCP with cholangioscopy … 74% … vs. 50% », « incremental yield of cholangioscopy-guided biopsies was 27% »."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre une muqueuse biliaire pâle, lisse, avec un fin réseau vasculaire régulier."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Vaisseaux tortueux et dilatés",
-     "description": "Ils orientent vers une sténose maligne et guident la biopsie."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Végétations ou masse papillaire",
-     "description": "Elles évoquent un cholangiocarcinome."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Muqueuse cicatricielle régulière",
-     "description": "Elle oriente vers une sténose bénigne."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Calcul volumineux enclavé",
-     "description": "Il peut être fragmenté par lithotritie sous contrôle de la vue."
+      "fonction": "La cholangioscopie introduit une caméra fine dans les voies biliaires au cours d'une CPRE.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre une muqueuse biliaire pâle, lisse, avec un fin réseau vasculaire régulier."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Vaisseaux tortueux et dilatés",
+          "description": "Ils orientent vers une sténose maligne et guident la biopsie."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Végétations ou masse papillaire",
+          "description": "Elles évoquent un cholangiocarcinome."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Muqueuse cicatricielle régulière",
+          "description": "Elle oriente vers une sténose bénigne."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Calcul volumineux enclavé",
+          "description": "Il peut être fragmenté par lithotritie sous contrôle de la vue."
+        }
+      ],
+      "seuils": [
+        "Selon l'ESGE 2025, les biopsies sous cholangioscopie atteignent une sensibilité de 74 % contre 50 % pour la CPRE standard dans une sténose biliaire indéterminée."
+      ],
+      "interpretation": "1. Elle montre directement la muqueuse biliaire et guide la biopsie sur la zone suspecte. C'est l'examen de référence pour le motif suivant : sténose biliaire indéterminée. 2. Le tableau « Sténose biliaire maligne » associe vaisseaux tortueux, masse et biopsie ciblée positive. 3. Elle exige un centre expert, coûte cher et expose au même risque de cholangite et de pancréatite que la CPRE selon l'ESGE 2025.",
+      "diagnostics": [
+        {
+          "diagnostic": "Cholangiocarcinome",
+          "argument": "Vaisseaux tortueux et masse",
+          "traitement": [
+            [
+              "Chirurgie",
+              "Seuls 20 % des patients sont résécables [BILCAP, Lancet Oncol 2019]."
+            ],
+            [
+              "Drainage biliaire",
+              "Pour lever l'ictère."
+            ],
+            [
+              "Traitement systémique",
+              "Décidé et dosé par l'oncologue [ESMO 2023]."
+            ]
+          ],
+          "sourceTraitement": "fiche topographique de la vésicule et des voies biliaires (auditée) ; recommandation oncologique à vérifier ; J Hepatol 2022 (ENSCCA) ; ESMO 2023 ; BILCAP, Lancet Oncol 2019 (doi 10.1016/S1470-2045(18)30915-X).",
+          "priseEnCharge": "Prise en charge validée : Chirurgie (Seuls 20 % des patients sont résécables [BILCAP, Lancet Oncol 2019].) ; Drainage biliaire (Pour lever l'ictère.) ; Traitement systémique (Décidé et dosé par l'oncologue [ESMO 2023].)"
+        },
+        {
+          "diagnostic": "Sténose biliaire bénigne",
+          "argument": "Muqueuse cicatricielle lisse",
+          "priseEnCharge": "Conduite clinique devant « Sténose biliaire bénigne » (Muqueuse cicatricielle lisse) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle complète la CPRE standard quand le brossage et les biopsies sous radioscopie restent négatifs) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Lithiase biliaire difficile",
+          "argument": "Calcul enclavé",
+          "priseEnCharge": "Conduite clinique devant « Lithiase biliaire difficile » (Calcul enclavé) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle complète la CPRE standard quand le brossage et les biopsies sous radioscopie restent négatifs) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Cholangioscopie",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On la demande dans un centre spécialisé devant une sténose biliaire restée indéterminée après une CPRE standard, et pour fragmenter un calcul difficile, selon l'ESGE 2025 et l'ESGE 2019.",
+        "positionnement": "Elle complète la CPRE standard quand le brossage et les biopsies sous radioscopie restent négatifs.",
+        "referencePour": [
+          "Sténose biliaire indéterminée"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle montre directement la muqueuse biliaire et guide la biopsie sur la zone suspecte.",
+        "avantageSelectif": "Selon l'ESGE 2025, elle apporte un gain diagnostique de 27 % par rapport à la CPRE standard.",
+        "precautions": "On assure un bon drainage des segments explorés, car l'eau injectée favorise la cholangite selon l'ESGE 2025 ; la radioscopie de la CPRE associée délivre typiquement 2,46 mSv selon Hart, HPA-CRCE-012, 2010, CIPR 103. L'enquête suisse 2023 (Samara et al. 2026, OFSP) donne 3,9 mSv, citée seulement en comparaison.",
+        "irradiation_mSv": 2.46,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "L'examen normal montre une muqueuse biliaire pâle, lisse, avec un fin réseau vasculaire régulier, selon l'ESGE 2025.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Vaisseaux tortueux et dilatés",
+          "signification": "Ils orientent vers une sténose maligne et guident la biopsie, selon l'ESGE 2025."
+        },
+        {
+          "anomalie": "Végétations ou masse papillaire",
+          "signification": "Elles évoquent un cholangiocarcinome, selon l'ESGE 2025."
+        },
+        {
+          "anomalie": "Muqueuse cicatricielle régulière",
+          "signification": "Elle oriente vers une sténose bénigne, selon l'ESGE 2025."
+        },
+        {
+          "anomalie": "Calcul volumineux enclavé",
+          "signification": "Il peut être fragmenté par lithotritie sous contrôle de la vue, selon l'ESGE 2025."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Sténose biliaire maligne",
+          "anomaliesQuiLeComposent": [
+            "Vaisseaux tortueux",
+            "Masse",
+            "Biopsie ciblée positive"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La cholangioscopie introduit une caméra fine dans les voies biliaires au cours d'une CPRE.",
+        "pourquoi": "Elle montre les vaisseaux irréguliers et les végétations d'un cancer, et elle dirige la pince sur eux.",
+        "confusion": "Une sténose inflammatoire ressemble à un cancer en CPRE, mais l'aspect de la muqueuse et la biopsie ciblée tranchent.",
+        "retenir": "La cholangioscopie est l'étape suivante devant une sténose biliaire restée sans diagnostic."
+      }
     }
-   ],
-   "seuils": [
-    "Selon l'ESGE 2025, les biopsies sous cholangioscopie atteignent une sensibilité de 74 % contre 50 % pour la CPRE standard dans une sténose biliaire indéterminée."
-   ],
-   "interpretation": "1. Elle montre directement la muqueuse biliaire et guide la biopsie sur la zone suspecte. C'est l'examen de référence pour le motif suivant : sténose biliaire indéterminée. 2. Le tableau « Sténose biliaire maligne » associe vaisseaux tortueux, masse et biopsie ciblée positive. 3. Elle exige un centre expert, coûte cher et expose au même risque de cholangite et de pancréatite que la CPRE selon l'ESGE 2025.",
-   "diagnostics": [
-    {
-     "diagnostic": "Cholangiocarcinome",
-     "argument": "Vaisseaux tortueux et masse"
-    },
-    {
-     "diagnostic": "Sténose biliaire bénigne",
-     "argument": "Muqueuse cicatricielle lisse"
-    },
-    {
-     "diagnostic": "Lithiase biliaire difficile",
-     "argument": "Calcul enclavé"
-    }
-   ]
+  ],
+  "glossaire": {
+    "CPRE": "La CPRE est la cholangiopancréatographie rétrograde endoscopique, qui opacifie les voies biliaires par la papille.",
+    "ESGE": "L'ESGE est la société européenne d'endoscopie digestive."
   }
- ],
- "glossaire": {
-  "CPRE": "La CPRE est la cholangiopancréatographie rétrograde endoscopique, qui opacifie les voies biliaires par la papille.",
-  "ESGE": "L'ESGE est la société européenne d'endoscopie digestive."
- }
 }

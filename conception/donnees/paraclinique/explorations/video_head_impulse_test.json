@@ -1,77 +1,155 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée oreille_et_equilibre__video_head_impulse_test sans relecture du passage dans cette passe (0,7) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Le vHIT tourne brusquement la tête du patient et filme si les yeux restent fixés sur une cible.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée oreille_et_equilibre__video_head_impulse_test sans relecture du passage dans cette passe (0,7) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Un test normal a un gain de 0,7 ou plus, sans saccade de rattrapage, selon la Bárány Society (Strupp et al., 2022)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Gain inférieur à 0,7",
-     "description": "Avec des saccades de rattrapage, il signe un déficit vestibulaire, selon la Bárány Society (Strupp et al., 2022)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Saccades de rattrapage",
-     "description": "Elles compensent le réflexe vestibulo-oculaire déficient, selon la Bárány Society (Strupp et al., 2022)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "vHIT normal dans un vertige aigu",
-     "description": "Il fait craindre un accident vasculaire de la fosse postérieure."
+      "fonction": "Le vHIT tourne brusquement la tête du patient et filme si les yeux restent fixés sur une cible.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Un test normal a un gain de 0,7 ou plus, sans saccade de rattrapage, selon la Bárány Society (Strupp et al., 2022)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Gain inférieur à 0,7",
+          "description": "Avec des saccades de rattrapage, il signe un déficit vestibulaire, selon la Bárány Society (Strupp et al., 2022)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Saccades de rattrapage",
+          "description": "Elles compensent le réflexe vestibulo-oculaire déficient, selon la Bárány Society (Strupp et al., 2022)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "vHIT normal dans un vertige aigu",
+          "description": "Il fait craindre un accident vasculaire de la fosse postérieure."
+        }
+      ],
+      "seuils": [
+        "Selon la Bárány Society (Strupp et al., 2022), un gain inférieur à 0,7 avec saccades de rattrapage signe un déficit vestibulaire."
+      ],
+      "interpretation": "1. Un test anormal oriente vers une atteinte périphérique, tandis qu'un test normal dans un vertige aigu fait craindre un AVC. Un test anormal n'exclut toutefois pas un AVC : un petit infarctus du cervelet, par exemple du flocculus, peut aussi donner un test pathologique, selon la Bárány Society (Strupp et al., 2022). C'est l'examen de référence pour le motif suivant : déficit vestibulaire unilatéral aigu. 2. Le tableau « Déficit vestibulaire périphérique » associe gain inférieur à 0,7 et saccades de rattrapage. 3. Il teste les hautes fréquences seulement et peut rester normal dans une maladie de Ménière ou un VPPB.",
+      "diagnostics": [
+        {
+          "diagnostic": "Névrite vestibulaire",
+          "argument": "Gain inférieur à 0,7",
+          "traitement": [
+            [
+              "Antiémétique de courte durée",
+              "Dimenhydrinate 50 à 100 mg 2 à 3 fois par jour, au plus 3 jours."
+            ],
+            [
+              "Rééducation vestibulaire",
+              "Mobilisation précoce : elle accélère la compensation."
+            ],
+            [
+              "Méthylprednisolone",
+              "100 mg par jour per os puis décroissance sur 3 semaines, dans les 3 jours suivant le début : la fonction vestibulaire récupère plus vite à 1 mois, sans bénéfice démontré sur les symptômes ni à 12 mois ; tu la discutes au cas par cas."
+            ]
+          ],
+          "sourceTraitement": "Strupp, N Engl J Med 2004;351:354 ; Fishman, Cochrane Database Syst Rev 2011 ; méta-analyse Otolaryngol Head Neck Surg 2021 (doi 10.1177/0194599820982910) ; Kattah, Stroke 2009;40:3504 (HINTS) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026 ; le dimenhydrinate n'existe en Suisse qu'en gomme de 20 mg (Trawell), la dose de 50 à 100 mg reprend la recommandation.",
+          "priseEnCharge": "Prise en charge validée : Antiémétique de courte durée (Dimenhydrinate 50 à 100 mg 2 à 3 fois par jour, au plus 3 jours.) ; Rééducation vestibulaire (Mobilisation précoce : elle accélère la compensation.) ; Méthylprednisolone (100 mg par jour per os puis décroissance sur 3 semaines, dans les 3 jours suivant le début : la fonction vestibulaire récupère plus vite à 1 mois, sans bénéfice démontré sur les symptômes ni à 12 mois ; tu la discutes au cas par cas.)"
+        },
+        {
+          "diagnostic": "AVC de la fosse postérieure",
+          "argument": "vHIT normal dans un vertige aigu",
+          "priseEnCharge": "Conduite clinique devant « AVC de la fosse postérieure » (vHIT normal dans un vertige aigu) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On le fait avant l'imagerie, car SSORL (2019) place le test HINTS de Kattah et al. (2009) avant toute imagerie du vertige aigu) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Hypofonction vestibulaire bilatérale",
+          "argument": "Gain bas des deux côtés",
+          "priseEnCharge": "Conduite clinique devant « Hypofonction vestibulaire bilatérale » (Gain bas des deux côtés) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On le fait avant l'imagerie, car SSORL (2019) place le test HINTS de Kattah et al. (2009) avant toute imagerie du vertige aigu) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Video head impulse test (vHIT)",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On le fait devant un syndrome vestibulaire aigu, pour distinguer une névrite vestibulaire d'un accident vasculaire de la fosse postérieure.",
+        "positionnement": "On le fait avant l'imagerie, car SSORL (2019) place le test HINTS de Kattah et al. (2009) avant toute imagerie du vertige aigu.",
+        "referencePour": [
+          "Déficit vestibulaire unilatéral aigu"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "etiologique",
+          "sortie"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Un test anormal oriente vers une atteinte périphérique, tandis qu'un test normal dans un vertige aigu fait craindre un AVC.",
+        "avantageSelectif": "Il est rapide, se fait au lit du malade et teste séparément chacun des six canaux semi-circulaires.",
+        "precautions": "En cas d'instabilité cervicale ou de douleur cervicale importante, on renonce aux impulsions rapides de la tête.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "urgence (< 1 h)",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Le gain horizontal du réflexe vestibulo-oculaire reste d'au moins 0,6 des deux côtés, selon la Bárány Society (Strupp et al., 2017).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Gain du réflexe diminué sur un canal",
+          "signification": "Il traduit une atteinte de ce canal, le plus souvent périphérique."
+        },
+        {
+          "anomalie": "Saccades de rattrapage",
+          "signification": "Elles accompagnent le gain bas, selon la Bárány Society (Strupp et al., 2022)."
+        },
+        {
+          "anomalie": "Gain < 0,6 des deux côtés",
+          "signification": "Il soutient une vestibulopathie bilatérale, selon la Bárány Society (Strupp et al., 2017)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Hypofonction vestibulaire unilatérale",
+          "anomaliesQuiLeComposent": [
+            "Gain du réflexe diminué sur un canal",
+            "Saccades de rattrapage"
+          ]
+        },
+        {
+          "syndrome": "Déficit vestibulaire",
+          "anomaliesQuiLeComposent": [
+            "Gain < 0,6 des deux côtés",
+            "Saccades de rattrapage"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Le vHIT tourne brusquement la tête du patient et filme si les yeux restent fixés sur une cible.",
+        "pourquoi": "Quand un canal est lésé, le réflexe vestibulo-oculaire ne compense plus le mouvement et l'œil doit rattraper la cible par une saccade.",
+        "confusion": "Un vHIT normal dans un vertige aigu ressemble à un bon signe, mais il oriente vers un AVC quand le nystagmus est central.",
+        "retenir": "Dans un vertige aigu continu, un vHIT anormal est rassurant et un vHIT normal est inquiétant."
+      }
     }
-   ],
-   "seuils": [
-    "Selon la Bárány Society (Strupp et al., 2022), un gain inférieur à 0,7 avec saccades de rattrapage signe un déficit vestibulaire."
-   ],
-   "interpretation": "1. Un test anormal oriente vers une atteinte périphérique, tandis qu'un test normal dans un vertige aigu fait craindre un AVC. Un test anormal n'exclut toutefois pas un AVC : un petit infarctus du cervelet, par exemple du flocculus, peut aussi donner un test pathologique, selon la Bárány Society (Strupp et al., 2022). C'est l'examen de référence pour le motif suivant : déficit vestibulaire unilatéral aigu. 2. Le tableau « Déficit vestibulaire périphérique » associe gain inférieur à 0,7 et saccades de rattrapage. 3. Il teste les hautes fréquences seulement et peut rester normal dans une maladie de Ménière ou un VPPB.",
-   "diagnostics": [
-    {
-     "diagnostic": "Névrite vestibulaire",
-     "argument": "Gain inférieur à 0,7"
-    },
-    {
-     "diagnostic": "AVC de la fosse postérieure",
-     "argument": "vHIT normal dans un vertige aigu"
-    },
-    {
-     "diagnostic": "Hypofonction vestibulaire bilatérale",
-     "argument": "Gain bas des deux côtés"
-    }
-   ]
+  ],
+  "glossaire": {
+    "AVC": "L'accident vasculaire cérébral est un déficit neurologique brutal d'origine vasculaire.",
+    "VPPB": "Le vertige positionnel paroxystique bénin est un vertige bref déclenché par les changements de position de la tête."
   }
- ],
- "glossaire": {
-  "AVC": "L'accident vasculaire cérébral est un déficit neurologique brutal d'origine vasculaire.",
-  "VPPB": "Le vertige positionnel paroxystique bénin est un vertige bref déclenché par les changements de position de la tête."
- }
 }

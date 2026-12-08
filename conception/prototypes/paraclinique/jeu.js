@@ -105,7 +105,7 @@ function construire(noeuds) {
   const prof = n => n._p ?? (n._p = n.de.length ? 1 + Math.max(...n.de.map(p => prof(byId[p]))) : 0); N.forEach(prof);
   for (const n of N) { if (mobile) n.cote = 'd'; else if (!n.cote) n.cote = (function c(m) { return m.cote || c(byId[m.de[0]]); })(n); }
   for (const n of N) {
-    const el = document.createElement('div'); el.className = 'n cache ' + n.cote + (n.enf.length || n.cliches ? '' : ' feuille') + (n.de.length ? '' : ' racine') + (n.aRediger ? ' gris' : '');
+    const el = document.createElement('div'); el.className = 'n cache ' + n.cote + (n.enf.length || n.cliches ? '' : ' feuille') + (n.de.length ? '' : ' racine') + (n.aRediger || n.sansPosologie ? ' gris' : '');
     el.style.setProperty('--c', n.couleur || '#64748b'); el.tabIndex = -1;
     const ics = [];
     if (n.enf.length || n.cliches) ics.push('<span class=plus>+</span>');
@@ -249,7 +249,7 @@ function preparerGlossaire(G0) {
   GRE = ks.length ? new RegExp('(^|[^\\wÀ-ÿ\\-])(' + ks.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\wÀ-ÿ])', 'g') : null;
 }
 const gloser = h => GRE ? String(h).split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p : p.replace(GRE, (m, a, b) => a + '<span class=terme tabindex=0 data-def="' + esc(etat.glo[b]) + '">' + b + '</span>')).join('') : h;
-const rubHtml = (RUB, B) => RUB.filter(([k]) => B[k] || B[k + '_h']).map(([k, l]) => '<dt>' + l + '</dt><dd' + (B[k] === 'à produire' ? ' class=apx' : '') + '>' + (B[k + '_h'] || esc(B[k])) + '</dd>').join('');
+const rubHtml = (RUB, B) => RUB.filter(([k]) => B[k] || B[k + '_h']).map(([k, l]) => '<dt>' + l + '</dt><dd' + (B[k] === 'à produire' || B[k] === 'non documenté dans les sources validées' ? ' class=apx' : '') + '>' + (B[k + '_h'] || esc(B[k])) + '</dd>').join('');
 /* Fiche flash (gabarit de Vial, 26.11) : le clic sur une pathologie l'ouvre en fenêtre ; chaque syndrome et chaque moyen de traitement se survole. */
 const ficheFlash = n => gloser('<dl class=flash>' + rubHtml(etat.rub[n.rubriques] || [], n.bulle) + '</dl>');
 function montrer(n) {
@@ -259,15 +259,37 @@ function montrer(n) {
     + (B.traitement ? '<dt class=trt>Traitement</dt><dd>' + B.traitement.map(([m, p]) => '<b>' + esc(m) + '</b> : ' + esc(p)).join('<br>') + (B.source ? '<div class=src>Source : ' + esc(B.source) + '</div>' : '') + '</dd>' : '');
   const pied = [(n.fiche && n.exRef) || n.bioFiche ? '📄 ouvre la fiche complète' : '', n.fenetre ? '📈 ouvre le tracé calculé' : '', n.cliches ? 'un clic ouvre les deux clichés et la fiche flash' : n.clichesAProduire ? (n.flash ? 'un clic ouvre la fiche flash · ' : '') + 'les deux clichés restent à produire' : '', n.outil ? '🧮 ouvre le calculateur' : '', n.enf.length ? 'un clic révèle la suite' : ''].filter(Boolean).join(' · ');
   bulle.innerHTML = gloser('<h4>' + esc(n.texte) + '</h4><dl>' + lignes + '</dl>') + (pied ? '<div class=pied>' + pied + '.</div>' : '');
-  bulle.style.setProperty('--c', n.couleur || 'var(--acc)'); bulle.style.display = 'block';
-  const r = n.el.getBoundingClientRect(), bw = bulle.offsetWidth, bh = bulle.offsetHeight;
-  /* comme le moteur reseau3d : l'infobulle se pose du côté du corps, pour ne pas couvrir la suite du circuit */
-  let bx = n.cote === 'd' ? r.left - bw - 12 : r.right + 12; if (bx < 8) bx = r.right + 12; if (bx + bw > innerWidth - 8) bx = r.left - bw - 12; if (bx < 8) bx = Math.max(8, Math.min(innerWidth - bw - 8, r.left));
-  let by = Math.min(Math.max(r.top + r.height / 2 - bh / 2, 8), innerHeight - bh - 8); if (mobile) by = r.bottom + 8 + bh > innerHeight ? Math.max(8, r.top - bh - 8) : r.bottom + 8;
+  bulle.style.setProperty('--c', n.couleur || 'var(--acc)'); bulle.style.fontSize = ''; bulle.style.display = 'block';
+  placerBulle(n.el.getBoundingClientRect());
+}
+/* Pôle 1 (08.12) : l'infobulle ne capte jamais la souris (pointer-events:none en CSS) et se pose dans un coin de la scène,
+   du côté opposé à la case survolée, à 18 px au moins de la case, sous la barre commune (--barre-h) et au-dessus du bas d'écran. */
+const MARGE = 18;
+function barreH() { const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barre-h')); return isFinite(v) ? v : 0; }
+function placerBulle(r) {
+  const haut = barreH() + 12, bas = innerHeight - 14, sc = scene.getBoundingClientRect();
+  /* police réduite par paliers tant que le contenu dépasse : la ligne « À retenir » n'est jamais coupée */
+  for (let f = 12; f >= 9.5 && bulle.scrollHeight > bulle.clientHeight + 1; f -= .5) bulle.style.fontSize = f + 'px';
+  const bw = bulle.offsetWidth, bh = bulle.offsetHeight;
+  const gauche = Math.max(8, sc.left + 12), droite = Math.min(innerWidth - 8, sc.right - 12) - bw;
+  const cx = r.left + r.width / 2, aDroite = cx < (sc.left + sc.right) / 2;
+  const cand = [[aDroite ? droite : gauche, bas - bh], [aDroite ? droite : gauche, haut], [aDroite ? gauche : droite, bas - bh], [aDroite ? gauche : droite, haut]];
+  const libre = ([x, y]) => x + bw + MARGE <= r.left || x >= r.right + MARGE || y + bh + MARGE <= r.top || y >= r.bottom + MARGE;
+  let [bx, by] = cand.find(libre) || cand[0];
+  by = Math.max(haut, Math.min(by, bas - bh)); bx = Math.max(8, Math.min(bx, innerWidth - bw - 8));
   bulle.style.left = bx + 'px'; bulle.style.top = by + 'px';
 }
-let tb = null; function cacherBulle() { clearTimeout(tb); tb = setTimeout(() => { if (!bulle.matches(':hover')) bulle.style.display = 'none'; }, 120); }
-bulle.addEventListener('mouseleave', cacherBulle);
+let tb = null; function cacherBulle() { clearTimeout(tb); bulle.style.display = 'none'; }
+/* fermeture immédiate : début de glisser ou de déplacement, clic, molette, Échap */
+for (const ev of ['pointerdown', 'click', 'wheel']) addEventListener(ev, cacherBulle, { capture: true, passive: true });
+addEventListener('keydown', e => { if (e.key === 'Escape') cacherBulle(); });
+/* la barre commune #barre-vial (script externe) : sa hauteur alimente --barre-h si elle ne la publie pas elle-même */
+(function suivreBarre() {
+  const maj = () => { const b = document.getElementById('barre-vial'); if (!b) return; const h = Math.round(b.getBoundingClientRect().bottom);
+    const cur = getComputedStyle(document.documentElement).getPropertyValue('--barre-h').trim();
+    if (h > 0 && cur !== h + 'px') { document.documentElement.style.setProperty('--barre-h', h + 'px'); dispatchEvent(new Event('resize')); } };
+  maj(); new MutationObserver(maj).observe(document.body, { childList: true }); addEventListener('resize', maj); setTimeout(maj, 800); setTimeout(maj, 2500);
+})();
 
 /* ======================================================================== fenêtres : fiche (cours), clichés, calculateur, tracé, 3D */
 const fen = $('#fen');

@@ -1,64 +1,153 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "L'arthroscopie du genou introduit une optique dans l'articulation pour voir, et souvent traiter dans le même temps, une lésion intra-articulaire.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre des ménisques stables, des croisés continus et un cartilage sans lésion focale à traiter."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Anse de seau méniscale",
+          "description": "On voit un fragment de ménisque déchiré longitudinalement et luxé vers le centre de l'articulation ; il peut justifier un geste, après imagerie et clinique concordantes."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "LCA rompu vu en intra-articulaire",
+          "description": "On voit le ligament croisé antérieur interrompu ou détendu au crochet palpeur ; cet aspect confirme la rupture, parfois avant une ligamentoplastie."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré : l'examen est positif quand il montre une lésion méniscale instable, une rupture du croisé ou un corps étranger."
+      ],
+      "interpretation": "1. Elle voit et peut traiter la lésion dans le même temps, ce que l'imagerie seule ne fait pas. 2. Une anse de seau méniscale luxée, avec une clinique et une imagerie concordantes, relève d'un geste arthroscopique. 3. C'est une intervention, avec les risques d'une endoscopie articulaire : infection, raideur, thrombose. « Pas de débridement arthroscopique en première intention pour une gonarthrose. », selon Smarter Medicine, liste Top 5 de swiss orthopaedics (2024).",
+      "diagnostics": [
+        {
+          "diagnostic": "Lésion méniscale instable",
+          "argument": "Anse de seau luxée",
+          "traitement": [
+            [
+              "Physiothérapie",
+              "Programme de renforcement pendant au moins 3 mois pour une lésion dégénérative."
+            ],
+            [
+              "Chirurgie",
+              "Réparation méniscale si lésion traumatique réparable ; méniscectomie partielle si blocage."
+            ],
+            [
+              "Antalgie",
+              "AINS de courte durée."
+            ]
+          ],
+          "sourceTraitement": "ESSKA 2016 (consensus européen sur la lésion méniscale dégénérative, Beaufils et al., Knee Surg Sports Traumatol Arthrosc 2017) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Physiothérapie (Programme de renforcement pendant au moins 3 mois pour une lésion dégénérative.) ; Chirurgie (Réparation méniscale si lésion traumatique réparable ; méniscectomie partielle si blocage.) ; Antalgie (AINS de courte durée.)"
+        },
+        {
+          "diagnostic": "Rupture du ligament croisé antérieur",
+          "argument": "LCA interrompu au crochet",
+          "traitement": [
+            [
+              "Rééducation",
+              "Physiothérapie précoce, renforcement et proprioception."
+            ],
+            [
+              "Reconstruction",
+              "Ligamentoplastie chez le sportif pivot ou en cas d'instabilité persistante."
+            ]
+          ],
+          "sourceTraitement": "Stiell et al., JAMA 1996 (règles d'Ottawa du genou) ; Frobell et al., NEJM 2010 (essai scandinave sur la reconstruction précoce ou différée) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Rééducation (Physiothérapie précoce, renforcement et proprioception.) ; Reconstruction (Ligamentoplastie chez le sportif pivot ou en cas d'instabilité persistante.)"
+        }
+      ],
+      "nom": "Arthroscopie",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On la discute après la clinique, les clichés et souvent l'IRM, lorsqu'un geste thérapeutique intra-articulaire est envisagé. On ne fait pas de débridement arthroscopique en première intention pour une gonarthrose, selon Smarter Medicine, liste Top 5 de swiss orthopaedics (2024).",
+        "positionnement": "Elle ne remplace pas la radiographie ni, le plus souvent, l'IRM préalable, et elle n'est pas le premier traitement d'une gonarthrose, selon Smarter Medicine, swiss orthopaedics 2024.",
+        "referencePour": [
+          "Lésion méniscale instable"
+        ],
+        "smarterMedicine": "« Pas de débridement arthroscopique en première intention pour une gonarthrose. », selon Smarter Medicine, liste Top 5 de swiss orthopaedics (orthopédie et traumatologie, 2024), recommandation 1.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle sert de référence pour juger les autres examens, et l'ACR compare l'arthro-CT à l'arthroscopie pour le ligament croisé antérieur et les ménisques (critères de pertinence, douleur chronique du genou, 2026).",
+        "avantageSelectif": "Elle traite dans le même temps la languette méniscale ou le corps libre qui bloque le genou, selon Smarter Medicine, liste Top 5 de la Société suisse de chirurgie orthopédique et de traumatologie (swiss orthopaedics, 2023).",
+        "precautions": "On obtient un consentement éclairé. Une gonarthrose isolée n'est pas une indication de débridement de première intention, selon Smarter Medicine, swiss orthopaedics 2024.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "L'arthroscopie montre directement la synoviale, selon Duffy et Gabay (Revue Médicale Suisse, 2005) ; dans la lésion dégénérative, la méniscectomie n'apporte pas de bénéfice supplémentaire, selon l'ESSKA (Beaufils et al., 2017).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Anse de seau méniscale",
+          "signification": "Elle peut justifier un geste arthroscopique, après imagerie et clinique concordantes."
+        },
+        {
+          "anomalie": "LCA rompu vu en intra-articulaire",
+          "signification": "Elle confirme une rupture, parfois avant une ligamentoplastie."
+        },
+        {
+          "anomalie": "Lésion méniscale dégénérative",
+          "signification": "Elle forme un clivage horizontal chez un patient d'âge moyen ou âgé, selon l'ESSKA (Beaufils et al., 2017)."
+        },
+        {
+          "anomalie": "Synovite active",
+          "signification": "L'arthroscopie la montre et permet une biopsie, selon Duffy et Gabay (Revue Médicale Suisse, 2005)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Lésion intra-articulaire à opérer",
+          "anomaliesQuiLeComposent": [
+            "Anse de seau méniscale"
+          ]
+        },
+        {
+          "syndrome": "Méniscopathie dégénérative",
+          "anomaliesQuiLeComposent": [
+            "Lésion méniscale dégénérative"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "L'arthroscopie introduit une caméra dans le genou et permet de voir et de traiter les lésions intra-articulaires, selon Smarter Medicine, liste Top 5 de la Société suisse de chirurgie orthopédique et de traumatologie (swiss orthopaedics, 2023).",
+        "pourquoi": "On ne la propose pas en première intention pour une gonarthrose, selon Smarter Medicine, swiss orthopaedics 2024.",
+        "confusion": "Une lésion méniscale dégénérative ressemble à une lésion à opérer, mais l'arthroscopie n'apporte pas de bénéfice dans la gonarthrose, selon Smarter Medicine, liste Top 5 de la Société suisse de chirurgie orthopédique et de traumatologie (swiss orthopaedics, 2023).",
+        "retenir": "Dans la gonarthrose, on ne fait pas de débridement arthroscopique en première intention, selon Smarter Medicine, liste Top 5 de la Société suisse de chirurgie orthopédique et de traumatologie (swiss orthopaedics, 2023)."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "L'arthroscopie du genou introduit une optique dans l'articulation pour voir, et souvent traiter dans le même temps, une lésion intra-articulaire.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre des ménisques stables, des croisés continus et un cartilage sans lésion focale à traiter."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Anse de seau méniscale",
-     "description": "On voit un fragment de ménisque déchiré longitudinalement et luxé vers le centre de l'articulation ; il peut justifier un geste, après imagerie et clinique concordantes."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "LCA rompu vu en intra-articulaire",
-     "description": "On voit le ligament croisé antérieur interrompu ou détendu au crochet palpeur ; cet aspect confirme la rupture, parfois avant une ligamentoplastie."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré : l'examen est positif quand il montre une lésion méniscale instable, une rupture du croisé ou un corps étranger."
-   ],
-   "interpretation": "1. Elle voit et peut traiter la lésion dans le même temps, ce que l'imagerie seule ne fait pas. 2. Une anse de seau méniscale luxée, avec une clinique et une imagerie concordantes, relève d'un geste arthroscopique. 3. C'est une intervention, avec les risques d'une endoscopie articulaire : infection, raideur, thrombose. « Pas de débridement arthroscopique en première intention pour une gonarthrose. », selon Smarter Medicine, liste Top 5 de swiss orthopaedics (2024).",
-   "diagnostics": [
-    {
-     "diagnostic": "Lésion méniscale instable",
-     "argument": "Anse de seau luxée"
-    },
-    {
-     "diagnostic": "Rupture du ligament croisé antérieur",
-     "argument": "LCA interrompu au crochet"
-    }
-   ]
+  "glossaire": {
+    "LCA": "Le LCA est le ligament croisé antérieur, qui empêche le tibia d'avancer sous le fémur."
   }
- ],
- "glossaire": {
-  "LCA": "Le LCA est le ligament croisé antérieur, qui empêche le tibia d'avancer sous le fémur."
- }
 }

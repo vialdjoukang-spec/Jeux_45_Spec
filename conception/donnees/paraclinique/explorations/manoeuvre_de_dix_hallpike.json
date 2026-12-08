@@ -1,64 +1,119 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "Selon la Bárány Society (von Brevern et al., 2015), on tourne de 45° la tête du patient assis vers le côté testé, puis on l'allonge vite tête pendante.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Une manœuvre négative ne déclenche ni vertige ni nystagmus positionnel."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Nystagmus torsionnel et vertical supérieur",
+          "description": "Après une latence de quelques secondes et durant moins d'une minute, il signe un VPPB du canal postérieur, selon la Bárány Society (von Brevern et al., 2015)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Nystagmus sans latence ni épuisement",
+          "description": "Il est atypique et doit faire rechercher une cause centrale."
+        }
+      ],
+      "seuils": [
+        "Selon la Bárány Society (von Brevern et al., 2015), le nystagmus apparaît après une latence de quelques secondes et dure moins d'une minute."
+      ],
+      "interpretation": "1. Un nystagmus torsionnel battant vers l'oreille inférieure et vertical vers le haut signe le VPPB du canal postérieur de ce côté. 2. Un nystagmus atypique, sans latence ou qui ne s'épuise pas, doit faire rechercher une cause centrale.",
+      "diagnostics": [
+        {
+          "diagnostic": "VPPB du canal postérieur",
+          "argument": "Nystagmus torsionnel et vertical supérieur",
+          "priseEnCharge": "Conduite clinique devant « VPPB du canal postérieur » (Nystagmus torsionnel et vertical supérieur) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la fait avant l'imagerie, car SSORL (smarter medicine, 2019) place les tests de position avant toute imagerie du vertige) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Vertige positionnel central",
+          "argument": "Nystagmus sans latence ni épuisement",
+          "priseEnCharge": "Conduite clinique devant « Vertige positionnel central » (Nystagmus sans latence ni épuisement) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la fait avant l'imagerie, car SSORL (smarter medicine, 2019) place les tests de position avant toute imagerie du vertige) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Manœuvre de Dix-Hallpike",
+      "categorieModalite": "test_dynamique",
+      "indications": {
+        "indicationClinique": "On la fait devant des vertiges brefs déclenchés par le coucher ou le retournement au lit, pour rechercher un VPPB du canal postérieur.",
+        "positionnement": "On la fait avant l'imagerie, car SSORL (smarter medicine, 2019) place les tests de position avant toute imagerie du vertige.",
+        "referencePour": [
+          "VPPB du canal postérieur"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Un nystagmus torsionnel battant vers l'oreille inférieure et vertical vers le haut signe le VPPB du canal postérieur de ce côté.",
+        "avantageSelectif": "Elle se fait au lit du malade, sans appareil, et la manœuvre libératoire peut suivre immédiatement.",
+        "precautions": "En cas de pathologie cervicale ou de sténose carotidienne connue, on adapte la manœuvre, par exemple sur une table inclinable.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "rapide (< 24 h)",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "La manœuvre ne déclenche ni vertige ni nystagmus, selon la Bárány Society (von Brevern et al., 2015).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Nystagmus rotatoire et vertige provoqués",
+          "signification": "Ils orientent vers un vertige paroxystique positionnel bénin du canal postérieur."
+        },
+        {
+          "anomalie": "Nystagmus torsionnel et vertical supérieur",
+          "signification": "Après une latence de quelques secondes et durant moins d'une minute, il signe un VPPB du canal postérieur, selon von Brevern et al. (2015)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Vertige paroxystique positionnel bénin",
+          "anomaliesQuiLeComposent": [
+            "Nystagmus rotatoire et vertige provoqués"
+          ]
+        },
+        {
+          "syndrome": "VPPB du canal postérieur",
+          "anomaliesQuiLeComposent": [
+            "Nystagmus torsionnel et vertical supérieur"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Selon la Bárány Society (von Brevern et al., 2015), on tourne de 45° la tête du patient assis vers le côté testé, puis on l'allonge vite tête pendante.",
+        "pourquoi": "Des débris d'otolithes dans le canal postérieur se déplacent avec la gravité et stimulent le canal, ce qui déclenche un nystagmus.",
+        "confusion": "Un nystagmus positionnel central ressemble au VPPB, mais il est purement vertical, sans latence et persiste.",
+        "retenir": "Un vertige bref au coucher avec un nystagmus torsionnel qui s'épuise signe un VPPB."
+      }
+    }
   ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Selon la Bárány Society (von Brevern et al., 2015), on tourne de 45° la tête du patient assis vers le côté testé, puis on l'allonge vite tête pendante.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Une manœuvre négative ne déclenche ni vertige ni nystagmus positionnel."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Nystagmus torsionnel et vertical supérieur",
-     "description": "Après une latence de quelques secondes et durant moins d'une minute, il signe un VPPB du canal postérieur, selon la Bárány Society (von Brevern et al., 2015)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Nystagmus sans latence ni épuisement",
-     "description": "Il est atypique et doit faire rechercher une cause centrale."
-    }
-   ],
-   "seuils": [
-    "Selon la Bárány Society (von Brevern et al., 2015), le nystagmus apparaît après une latence de quelques secondes et dure moins d'une minute."
-   ],
-   "interpretation": "1. Un nystagmus torsionnel battant vers l'oreille inférieure et vertical vers le haut signe le VPPB du canal postérieur de ce côté. 2. Un nystagmus atypique, sans latence ou qui ne s'épuise pas, doit faire rechercher une cause centrale.",
-   "diagnostics": [
-    {
-     "diagnostic": "VPPB du canal postérieur",
-     "argument": "Nystagmus torsionnel et vertical supérieur"
-    },
-    {
-     "diagnostic": "Vertige positionnel central",
-     "argument": "Nystagmus sans latence ni épuisement"
-    }
-   ]
+  "glossaire": {
+    "VPPB": "Le vertige positionnel paroxystique bénin est un vertige bref déclenché par les changements de position de la tête."
   }
- ],
- "glossaire": {
-  "VPPB": "Le vertige positionnel paroxystique bénin est un vertige bref déclenché par les changements de position de la tête."
- }
 }

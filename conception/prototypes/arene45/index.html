@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Atkinson Hyperlegible",sans-serif;overflow-x:clip}
 .ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;font-size:20px;line-height:1;display:inline-block;vertical-align:-4px;font-variation-settings:"FILL" 0}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
-aside{position:fixed;inset:0 auto 0 0;width:270px;border-right:1px solid var(--trait);background:var(--carte);display:flex;flex-direction:column}
+aside{position:fixed;top:var(--barre-h,var(--barre-h-fb,0px));bottom:0;left:0;width:270px;z-index:5;overflow:hidden auto;border-right:1px solid var(--trait);background:var(--carte);display:flex;flex-direction:column}
 .marque{display:flex;gap:10px;align-items:center;padding:18px 16px 12px;border-bottom:1px solid var(--trait)}
 .croix{width:30px;height:30px;border-radius:7px;background:var(--rouge);color:#fff;display:grid;place-items:center}
 .marque b{font-family:Fraunces,serif;font-size:17px;display:block}.marque small{color:var(--sous);font-size:12px}
@@ -49,16 +49,22 @@ main{margin-left:270px;padding:28px clamp(16px,3vw,40px) 90px}.col{max-width:110
 ul.notions{list-style:none;padding:0;margin:8px 0}ul.notions li{display:flex;gap:8px;padding:4px 0;font-size:14px}ul.notions .ms{color:var(--ok)}
 #vide{display:none}
 @media(max-width:600px){.opt{flex-wrap:wrap}.vf{margin-left:30px;width:100%}}
-@media(max-width:860px){aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--trait)}#nav{max-height:220px}main{margin:0}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.long{grid-template-columns:1fr}.echelle{grid-template-columns:1fr}}
+@media(max-width:860px){aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--trait);overflow:visible}.marque{padding-left:16px}#nav{max-height:220px}main{margin:0}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.long{grid-template-columns:1fr}.echelle{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.opt,.brouillard div{transition:background .2s,border-color .2s}}
-.liensv{margin:6px 0 10px;font-size:13px}.liensv a{color:#2f6fd0;font-weight:700}
+.liensv{margin:6px 0 10px;padding:0 16px;font-size:13px;overflow-wrap:anywhere}.liensv a{color:#2f6fd0;font-weight:700}
+.aidebar{padding:0 16px 8px}
+.aide-btn{font:700 13px "Atkinson Hyperlegible",system-ui,sans-serif;padding:6px 12px;min-height:32px;border-radius:999px;border:1.5px solid var(--trait);background:var(--carte);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.aide-btn:hover,.aide-btn:focus-visible{border-color:var(--bleu);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--bleu) 25%,transparent)}
+.aide-panneau{margin:0 0 16px;padding:14px 18px;border-radius:12px;border:1.5px solid var(--trait);background:var(--carte);font-size:14px;line-height:1.5}
+.aide-panneau[hidden]{display:none}.aide-panneau h4{margin:0 0 8px;font:600 16px Fraunces,serif}.aide-panneau ol{margin:0;padding-left:18px}.aide-panneau li{margin:4px 0}
 </style></head><body>
 <script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js" defer></script><script src="https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/ponts.js" data-zone=".why,#res" defer></script>
 <aside><div class="marque"><span class="croix"><span class="ms">add</span></span><div><b>MedSuisse Arena 45</b><small>45 spécialités · examen fédéral</small></div></div>
-<p class="liensv"><a href="../veille/index.html">Veille Examen fédéral</a> · <a href="#" onclick="window.Suivi&&Suivi.ouvrir();return false">Ma préparation</a></p><nav id="nav" aria-label="Spécialités"></nav><div class="fonds" id="fonds" title="Fond de page"></div>
+<p class="liensv"><a href="../veille/index.html">Veille Examen fédéral</a> · <a href="#" onclick="window.Suivi&&Suivi.ouvrir();return false">Ma préparation</a></p>
+<div class="aidebar"><button type="button" class="aide-btn" id="aideBtn" aria-expanded="false" aria-controls="aidePanneau">? Mode d'emploi</button></div><nav id="nav" aria-label="Spécialités"></nav><div class="fonds" id="fonds" title="Fond de page"></div>
 <div id="duelSide" aria-live="polite"><div class="pane"><span>Série en cours</span><b id="dEtape">—</b></div><div class="pane"><span>Temps restant</span><b id="dChrono">—</b></div><div class="pane"><span>Score de la série</span><b id="dScore">0</b></div>
 <button class="btn sec" id="abandon"><span class="ms">close</span>Quitter la série</button><p class="note">Aucun intitulé n'apparaît ici pendant la série : le diagnostic se mérite.</p></div></aside>
-<main><div class="col" id="vue"></div></main>
+<main><div class="col"><section id="aidePanneau" class="aide-panneau" hidden aria-label="Mode d'emploi de MedSuisse Arena 45"><h4>Comment jouer à MedSuisse Arena 45 (45 spécialités FMH)</h4><ol><li><b>Choisissez une spécialité FMH</b> dans la barre latérale (de Allergologie à Urologie, 45/45 arènes actives).</li><li><b>Lancez une série zéro spoiler</b> : le nom de la pathologie et son code CIM-10 restent masqués pendant toute la série.</li><li><b>Répondez dans le temps imparti</b> (formats A, K' et Menu long) : votre score et votre progression sont enregistrés localement.</li><li><b>Débloquez la correction en 7 marches</b> à la fin de la série (zéro-D → mécanisme → sémiologie → discriminant → décision → piège → ancre) avec prise en charge suisse.</li></ol></section><div id="vue"></div></div></main>
 <script src="correction.js" data-base=""></script>
 <script>
 {
@@ -114,6 +120,9 @@ function fin(){clearInterval(tick);if(serie.p&&!serie._ok){json('decks/'+serie.p
  <div class="actions"><button class="btn" id="re"><span class="ms">swords</span>Série suivante</button><button class="btn sec" id="carte"><span class="ms">map</span>Retour à la carte</button></div></div>`;
  $('#re').onclick=lancer;$('#carte').onclick=accueil;}
 $('#abandon').onclick=accueil;
+{const b=$('#aideBtn'),p=$('#aidePanneau'),set=o=>{b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o};b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});}
+// La barre commune (#barre-vial) est injectée à distance : la barre latérale fixe se cale sous elle, jamais dessous.
+{const root=document.documentElement,calc=()=>{const e=document.getElementById('barre-vial');let h=0;if(e&&innerWidth>860){const r=e.getBoundingClientRect();h=Math.max(0,Math.round(r.bottom))}root.style.setProperty('--barre-h-fb',h+'px')};calc();addEventListener('resize',calc);addEventListener('scroll',calc,{passive:true});addEventListener('load',calc);new MutationObserver(calc).observe(document.body,{childList:true});setTimeout(calc,500);setTimeout(calc,1500);try{const e=document.getElementById('barre-vial');e&&new ResizeObserver(calc).observe(e)}catch(x){}}
 const FONDS=[['ciel','#e3f2fd','Bleu ciel'],['blanc','#ffffff','Blanc'],['vert','#e8f5e9','Vert pâle'],['or','#fbf3d9','Or pâle'],['champagne','#f7ecdc','Champagne']];
 const fond=f=>{document.documentElement.dataset.fond=f;try{localStorage.setItem('fond',f)}catch(e){}};
 $('#fonds').innerHTML=FONDS.map(([k,c,l])=>`<button style="background:${c}" title="${l}" data-f="${k}"></button>`).join('');$('#fonds').onclick=e=>{const b=e.target.closest('button');if(b)fond(b.dataset.f);};

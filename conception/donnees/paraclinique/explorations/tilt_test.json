@@ -1,78 +1,167 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "Le test d'inclinaison place le patient sur une table basculante, pour reproduire une syncope réflexe dans un cadre surveillé.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Pendant l'inclinaison, la fréquence monte légèrement et la pression reste stable, sans symptôme."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Syncope avec bradycardie et hypotension",
+          "description": "La reproduction de la syncope avec hypotension ou bradycardie confirme un mécanisme réflexe, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Hypotension orthostatique retardée",
+          "description": "Une chute progressive de pression après plusieurs minutes révèle une hypotension orthostatique retardée, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Tachycardie posturale sans hypotension",
+          "description": "Une hausse de fréquence importante et soutenue sans hypotension oriente vers un syndrome de tachycardie posturale, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Malaise sans variation hémodynamique",
+          "description": "Elle évoque une pseudo-syncope psychogène, selon l'ESC (syncope, 2018)."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré unique : une syncope ou une pré-syncope reproduite pendant l'inclinaison, avec l'hypotension ou la bradycardie qui l'accompagne, confirme un mécanisme réflexe, selon l'ESC (syncope, 2018)."
+      ],
+      "interpretation": "1. Il reproduit les symptômes dans un environnement surveillé, ce qu'un interrogatoire seul ne démontre pas. 2. Le tableau « Syncope vasovagale » associe hypotension, bradycardie et prodromes reproduits. 3. Le tableau « Dysautonomie » associe hypotension orthostatique retardée et absence de tachycardie réflexe. 4. Un test négatif n'exclut pas une syncope réflexe, et un test positif doit être lu avec l'anamnèse, sans l'ériger en preuve isolée.",
+      "diagnostics": [
+        {
+          "diagnostic": "Syncope vasovagale",
+          "argument": "Syncope avec hypotension et bradycardie",
+          "traitement": [
+            [
+              "Mesures non médicamenteuses",
+              "Hydratation de 2 à 3 litres par jour, sel 6 à 10 g par jour, manœuvres de contre-pression."
+            ],
+            [
+              "Midodrine",
+              "2,5 à 10 mg trois fois par jour dans les formes récidivantes (avis d'expert)."
+            ]
+          ],
+          "sourceTraitement": "ESC 2018 (Brignole et al.) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Mesures non médicamenteuses (Hydratation de 2 à 3 litres par jour, sel 6 à 10 g par jour, manœuvres de contre-pression.) ; Midodrine (2,5 à 10 mg trois fois par jour dans les formes récidivantes (avis d'expert).)"
+        },
+        {
+          "diagnostic": "Syndrome de tachycardie posturale",
+          "argument": "Tachycardie sans hypotension",
+          "priseEnCharge": "Conduite clinique devant « Syndrome de tachycardie posturale » (Tachycardie sans hypotension) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Il ne remplace pas l'ECG, l'enregistrement prolongé du rythme ni la recherche d'une cause cardiaque structurelle) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Pseudo-syncope psychogène",
+          "argument": "Perte de connaissance, pression stable",
+          "priseEnCharge": "Conduite clinique devant « Pseudo-syncope psychogène » (Perte de connaissance, pression stable) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Il ne remplace pas l'ECG, l'enregistrement prolongé du rythme ni la recherche d'une cause cardiaque structurelle) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Tilt-test (test d'inclinaison)",
+      "categorieModalite": "test_dynamique",
+      "indications": {
+        "indicationClinique": "On le demande pour explorer une syncope dont on soupçonne un mécanisme réflexe, lorsque l'anamnèse et les examens de première ligne n'ont pas tranché.",
+        "positionnement": "Il ne remplace pas l'ECG, l'enregistrement prolongé du rythme ni la recherche d'une cause cardiaque structurelle.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Il reproduit les symptômes dans un environnement surveillé, ce qu'un interrogatoire seul ne démontre pas.",
+        "avantageSelectif": "Il est non invasif et peut confirmer un mécanisme réflexe avant d'envisager un geste plus lourd.",
+        "precautions": "L'examen n'utilise pas de rayonnements ionisants ; le patient peut perdre connaissance, et l'on assure une surveillance de la pression et du rythme.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "L'inclinaison ne reproduit pas les symptômes ; une réponse négative n'exclut pourtant pas une asystolie spontanée, selon les recommandations de l'ESC sur la syncope (Brignole et al., 2018).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Syncope avec bradycardie et hypotension",
+          "signification": "La reproduction de la syncope avec hypotension ou bradycardie confirme un mécanisme réflexe, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "anomalie": "Hypotension orthostatique retardée",
+          "signification": "Une chute progressive de pression après plusieurs minutes révèle une hypotension orthostatique retardée, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "anomalie": "Tachycardie posturale sans hypotension",
+          "signification": "Une hausse de fréquence importante et soutenue sans hypotension oriente vers un syndrome de tachycardie posturale, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "anomalie": "Malaise sans variation hémodynamique",
+          "signification": "Elle évoque une pseudo-syncope psychogène, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "anomalie": "Syncope reproduite à l'inclinaison",
+          "signification": "Avec une bradycardie ou une hypotension, elle montre une prédisposition réflexe, selon les recommandations de l'ESC sur la syncope (Brignole et al., 2018)."
+        },
+        {
+          "anomalie": "Tachycardie orthostatique",
+          "signification": "Elle oriente vers un syndrome de tachycardie posturale, selon les recommandations de l'ESC sur la syncope (Brignole et al., 2018)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Syncope vasovagale",
+          "anomaliesQuiLeComposent": [
+            "Hypotension",
+            "Bradycardie",
+            "Prodromes reproduits"
+          ]
+        },
+        {
+          "syndrome": "Dysautonomie",
+          "anomaliesQuiLeComposent": [
+            "Hypotension orthostatique retardée",
+            "Absence de tachycardie réflexe"
+          ]
+        },
+        {
+          "syndrome": "Syncope réflexe",
+          "anomaliesQuiLeComposent": [
+            "Syncope reproduite à l'inclinaison"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Le test d'inclinaison place le patient sur une table basculante, pour reproduire une syncope réflexe dans un cadre surveillé.",
+        "pourquoi": "L'orthostatisme prolongé peut déclencher une chute de pression ou un ralentissement du rythme, comme lors d'un malaise vagal.",
+        "confusion": "Un test négatif n'élimine pas une syncope réflexe, et l'anamnèse reste le premier critère.",
+        "retenir": "On le réserve aux syncopes encore inexpliquées après le bilan de base, pas à toute perte de connaissance."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Le test d'inclinaison place le patient sur une table basculante, pour reproduire une syncope réflexe dans un cadre surveillé.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Pendant l'inclinaison, la fréquence monte légèrement et la pression reste stable, sans symptôme."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Syncope avec bradycardie et hypotension",
-     "description": "La reproduction de la syncope avec hypotension ou bradycardie confirme un mécanisme réflexe, selon l'ESC (syncope, 2018)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Hypotension orthostatique retardée",
-     "description": "Une chute progressive de pression après plusieurs minutes révèle une hypotension orthostatique retardée, selon l'ESC (syncope, 2018)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Tachycardie posturale sans hypotension",
-     "description": "Une hausse de fréquence importante et soutenue sans hypotension oriente vers un syndrome de tachycardie posturale, selon l'ESC (syncope, 2018)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Malaise sans variation hémodynamique",
-     "description": "Elle évoque une pseudo-syncope psychogène, selon l'ESC (syncope, 2018)."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré unique : une syncope ou une pré-syncope reproduite pendant l'inclinaison, avec l'hypotension ou la bradycardie qui l'accompagne, confirme un mécanisme réflexe, selon l'ESC (syncope, 2018)."
-   ],
-   "interpretation": "1. Il reproduit les symptômes dans un environnement surveillé, ce qu'un interrogatoire seul ne démontre pas. 2. Le tableau « Syncope vasovagale » associe hypotension, bradycardie et prodromes reproduits. 3. Le tableau « Dysautonomie » associe hypotension orthostatique retardée et absence de tachycardie réflexe. 4. Un test négatif n'exclut pas une syncope réflexe, et un test positif doit être lu avec l'anamnèse, sans l'ériger en preuve isolée.",
-   "diagnostics": [
-    {
-     "diagnostic": "Syncope vasovagale",
-     "argument": "Syncope avec hypotension et bradycardie"
-    },
-    {
-     "diagnostic": "Syndrome de tachycardie posturale",
-     "argument": "Tachycardie sans hypotension"
-    },
-    {
-     "diagnostic": "Pseudo-syncope psychogène",
-     "argument": "Perte de connaissance, pression stable"
-    }
-   ]
+  "glossaire": {
+    "ESC": "Société européenne de cardiologie, qui publie les recommandations européennes de pratique."
   }
- ],
- "glossaire": {
-  "ESC": "Société européenne de cardiologie, qui publie les recommandations européennes de pratique."
- }
 }

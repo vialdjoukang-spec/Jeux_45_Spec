@@ -54,12 +54,12 @@ def correction(cid, spec):
 specs = []
 for k, v in ref.items():
     c = v["code"]; N = [json.load(open(f, encoding="utf-8")) for f in glob.glob(f"content/notions/{c}/*.json")]
-    notions = [n for d in N for n in d["notions"]]; qfiles = sorted(glob.glob(f"content/questions/{c}/*.json")); deck = []
+    notions = [n for d in N for n in d["notions"]]; qfiles = sorted(glob.glob(f"content/questions/{c}/*.json")); deck = []; produites = set()
     for i, f in enumerate(qfiles):
         d = json.load(open(f, encoding="utf-8"))
         if (d.get("audit") or {}).get("rejector") == "rejet":
             continue
-        pid = os.path.basename(f)[:-5]; os.makedirs(f"{OUT}/decks/{c}", exist_ok=True)
+        pid = os.path.basename(f)[:-5]; produites.add(pid); os.makedirs(f"{OUT}/decks/{c}", exist_ok=True)
         json.dump({"revele": {"pathologie": d["entite"], "cim10": d.get("cim10"), "notions": {n["id"]: n["enonce"] for n in json.load(open(f.replace("questions", "notions"), encoding="utf-8"))["notions"]} if os.path.exists(f.replace("questions", "notions")) else {}},
                    "correction": correction(pid, c)}, open(f"{OUT}/decks/{c}/{pid}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))   # une fois par pathologie, chargé à la demande
         par = collections.defaultdict(list)
@@ -73,7 +73,7 @@ for k, v in ref.items():
                          "audite": (d.get("audit") or {}).get("rejector") == "pass"})
     if deck:
         json.dump({"code": c, "series": deck}, open(f"{OUT}/decks/{c}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    specs.append({"code": c, "nom": v["nom"], "icone": ICONES.get(c, "medical_services"), "pathologies": canon.get(c, 0),
+    specs.append({"code": c, "nom": v["nom"], "icone": ICONES.get(c, "medical_services"), "pathologies": max(canon.get(c, 0), len(produites)),
                   "notions": len(notions), "cochees": sum(n.get("couverture", {}).get("cochee", False) for n in notions),
                   "questions": sum(len(s["questions"]) for s in deck), "series": len(deck)})
 G = {k: v for k, v in json.load(open("conception/donnees/glossaire_sigles.json", encoding="utf-8")).items() if not k.startswith("_")}

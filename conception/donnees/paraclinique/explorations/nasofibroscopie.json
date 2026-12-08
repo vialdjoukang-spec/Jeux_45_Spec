@@ -1,77 +1,191 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs 0,79, 0,84, 2 relues le 23.11.2026 dans EPOS 2020 (Fokkens et al., Rhinology suppl. 29, PDF relu)."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La nasofibroscopie introduit un endoscope fin par la narine pour regarder les fosses nasales, les méats et le cavum.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs 0,79, 0,84, 2 relues le 23.11.2026 dans EPOS 2020 (Fokkens et al., Rhinology suppl. 29, PDF relu)."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre une muqueuse rose, des méats moyens libres, sans pus ni polype, et un cavum sans masse."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Polypes du méat moyen",
-     "description": "On voit des masses lisses, pâles et translucides qui sortent du méat moyen ; selon EPOS 2020, elles comptent dans le score de Lund-Kennedy."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Pus du méat moyen",
-     "description": "On voit un écoulement épais, jaunâtre, qui descend du méat moyen ; selon EPOS 2020, il signe une rhinosinusite active."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Masse du cavum",
-     "description": "On voit une masse bourgeonnante ou une asymétrie de la paroi du cavum, qui impose une biopsie à la recherche d'un carcinome du nasopharynx."
+      "fonction": "La nasofibroscopie introduit un endoscope fin par la narine pour regarder les fosses nasales, les méats et le cavum.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre une muqueuse rose, des méats moyens libres, sans pus ni polype, et un cavum sans masse."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Polypes du méat moyen",
+          "description": "On voit des masses lisses, pâles et translucides qui sortent du méat moyen ; selon EPOS 2020, elles comptent dans le score de Lund-Kennedy."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Pus du méat moyen",
+          "description": "On voit un écoulement épais, jaunâtre, qui descend du méat moyen ; selon EPOS 2020, il signe une rhinosinusite active."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Masse du cavum",
+          "description": "On voit une masse bourgeonnante ou une asymétrie de la paroi du cavum, qui impose une biopsie à la recherche d'un carcinome du nasopharynx."
+        }
+      ],
+      "seuils": [
+        "Selon EPOS 2020, un score endoscopique de Lund-Kennedy de 2 ou plus a une sensibilité de 0,84 et une spécificité de 0,79 face au CT."
+      ],
+      "interpretation": "1. Elle voit le méat moyen, le récessus sphéno-ethmoïdal et le cavum, que la rhinoscopie antérieure n'atteint pas. 2. Des polypes bilatéraux du méat moyen, avec obstruction ou écoulement depuis plus de 12 semaines, orientent vers une rhinosinusite chronique avec polypes, selon EPOS 2020 ; un score de Lund-Kennedy de 2 ou plus concorde avec le CT. 3. Elle ne montre que les surfaces, sans l'extension en profondeur ni l'os, que seule l'imagerie évalue.",
+      "diagnostics": [
+        {
+          "diagnostic": "Polypose nasosinusienne",
+          "argument": "Polypes du méat moyen",
+          "traitement": [
+            [
+              "Mométasone nasale",
+              "2 pulvérisations (100 µg) par narine 1 fois par jour, 2 fois par jour si la réponse reste insuffisante, au long cours."
+            ],
+            [
+              "Prednisone en cure courte",
+              "0,5 mg/kg par jour pendant 5 à 10 jours, au plus 1 à 2 fois par an."
+            ],
+            [
+              "Chirurgie endoscopique des sinus",
+              "Échec du traitement médical."
+            ],
+            [
+              "Biothérapie",
+              "Dupilumab 300 mg sc toutes les 2 semaines ; en Suisse (Liste des spécialités depuis le 01.08.2023, garantie de prise en charge) : adulte, polypes bilatéraux, échec des corticoïdes et d'au moins une chirurgie, score des polypes d'au moins 5 sur 8 et SNOT-22 d'au moins 50, avec évaluation par un ORL."
+            ]
+          ],
+          "sourceTraitement": "EPOS 2020 (Fokkens, Rhinology 2020;58 Suppl S29) ; information harmonisée de la mométasone (EMA, article 30) ; formulaire de garantie Dupixent pour la polypose (reprend la limitation de la Liste des spécialités) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026 ; l'AIPS de Nasonex commence par 2 pulvérisations 2×/j par narine puis réduit à 1×/j une fois les symptômes contrôlés ; la prednisone à 0,5 mg/kg reprend la recommandation.",
+          "priseEnCharge": "Prise en charge validée : Mométasone nasale (2 pulvérisations (100 µg) par narine 1 fois par jour, 2 fois par jour si la réponse reste insuffisante, au long cours.) ; Prednisone en cure courte (0,5 mg/kg par jour pendant 5 à 10 jours, au plus 1 à 2 fois par an.) ; Chirurgie endoscopique des sinus (Échec du traitement médical.)"
+        },
+        {
+          "diagnostic": "Rhinosinusite chronique",
+          "argument": "Pus du méat moyen",
+          "traitement": [
+            [
+              "Corticothérapie",
+              "2 pulvérisations (100 µg) par narine 1 fois par jour, 2 fois par jour si la réponse reste insuffisante, au long cours ; 0,5 mg/kg par jour pendant 5 à 10 jours, au plus 1 à 2 fois par an ; posologie à vérifier dans l'AIPS (Swissmedic)."
+            ],
+            [
+              "Chirurgie",
+              "Échec du traitement médical."
+            ]
+          ],
+          "sourceTraitement": "Fiche Tétrade « Polypose nasosinusienne » : EPOS 2020 (Fokkens, Rhinology 2020;58 Suppl S29) ; information harmonisée de la mométasone (EMA, article 30) ; formulaire de garantie Dupixent pour la polypose (reprend la limitation de la Liste des spécialités)",
+          "priseEnCharge": "Prise en charge validée : Corticothérapie (2 pulvérisations (100 µg) par narine 1 fois par jour, 2 fois par jour si la réponse reste insuffisante, au long cours ; 0,5 mg/kg par jour pendant 5 à 10 jours, au plus 1 à 2 fois par an ; posologie à vérifier dans l'AIPS (Swissmedic).) ; Chirurgie (Échec du traitement médical.)"
+        },
+        {
+          "diagnostic": "Carcinome du nasopharynx",
+          "argument": "Masse du cavum, à biopsier",
+          "traitement": [
+            [
+              "Radiothérapie avec modulation d'intensité",
+              "Traitement principal, associée au cisplatine dans les stades avancés, décidée par le colloque d'oncologie ORL."
+            ]
+          ],
+          "sourceTraitement": "ESMO-EURACAN 2021 (Bossi, Ann Oncol 2021;32:452) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Radiothérapie avec modulation d'intensité (Traitement principal, associée au cisplatine dans les stades avancés, décidée par le colloque d'oncologie ORL.)"
+        }
+      ],
+      "nom": "Nasofibroscopie",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On la demande devant une obstruction nasale chronique, une rhinosinusite chronique, une épistaxis récidivante ou une otite séreuse unilatérale de l'adulte.",
+        "positionnement": "On la fait avant le CT, car selon EPOS 2020 elle fait partie de chaque examen rhinologique et elle concorde bien avec le CT.",
+        "referencePour": [
+          "Polypose nasosinusienne",
+          "Lésion visible du cavum"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "etiologique",
+          "sortie"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle voit le méat moyen, le récessus sphéno-ethmoïdal et le cavum, que la rhinoscopie antérieure n'atteint pas.",
+        "avantageSelectif": "Elle se fait au cabinet, sans irradiation, et permet de prélever du pus ou de guider une biopsie.",
+        "precautions": "On anesthésie localement la muqueuse ; en cas de trouble de la coagulation, on évite tout geste de biopsie pendant l'examen.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Le méat moyen est libre, sans polype ni pus, avec un score de Lund-Kennedy sous 2, selon EPOS 2020.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Masse ou polype endonasal",
+          "signification": "Il oriente vers une polypose ou une tumeur."
+        },
+        {
+          "anomalie": "Muqueuse inflammatoire ou saignante",
+          "signification": "Elle oriente vers une rhinosinusite."
+        },
+        {
+          "anomalie": "Lésion ulcérée ou bourgeonnante",
+          "signification": "Elle oriente vers une tumeur et impose une biopsie."
+        },
+        {
+          "anomalie": "Lund-Kennedy ≥ 2",
+          "signification": "Il a une sensibilité de 0,84 face au CT, selon EPOS 2020."
+        },
+        {
+          "anomalie": "Polypes nasaux",
+          "signification": "Ils signent une rhinosinusite avec polypes, selon EPOS 2020."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Polypose nasosinusienne",
+          "anomaliesQuiLeComposent": [
+            "Masse ou polype endonasal"
+          ]
+        },
+        {
+          "syndrome": "Tumeur du cavum",
+          "anomaliesQuiLeComposent": [
+            "Lésion ulcérée ou bourgeonnante"
+          ]
+        },
+        {
+          "syndrome": "Rhinosinusite chronique",
+          "anomaliesQuiLeComposent": [
+            "Lund-Kennedy ≥ 2",
+            "Polypes nasaux"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La nasofibroscopie introduit un endoscope fin par la narine pour regarder les fosses nasales, les méats et le cavum.",
+        "pourquoi": "Les polypes et le pus naissent surtout du méat moyen, où s'abouchent les sinus antérieurs.",
+        "confusion": "Un cornet moyen gonflé ressemble à un polype, mais il est rose, sensible et se rétracte sous vasoconstricteur, contrairement au polype pâle.",
+        "retenir": "Une otite séreuse unilatérale de l'adulte impose de regarder le cavum à la recherche d'une tumeur."
+      }
     }
-   ],
-   "seuils": [
-    "Selon EPOS 2020, un score endoscopique de Lund-Kennedy de 2 ou plus a une sensibilité de 0,84 et une spécificité de 0,79 face au CT."
-   ],
-   "interpretation": "1. Elle voit le méat moyen, le récessus sphéno-ethmoïdal et le cavum, que la rhinoscopie antérieure n'atteint pas. 2. Des polypes bilatéraux du méat moyen, avec obstruction ou écoulement depuis plus de 12 semaines, orientent vers une rhinosinusite chronique avec polypes, selon EPOS 2020 ; un score de Lund-Kennedy de 2 ou plus concorde avec le CT. 3. Elle ne montre que les surfaces, sans l'extension en profondeur ni l'os, que seule l'imagerie évalue.",
-   "diagnostics": [
-    {
-     "diagnostic": "Polypose nasosinusienne",
-     "argument": "Polypes du méat moyen"
-    },
-    {
-     "diagnostic": "Rhinosinusite chronique",
-     "argument": "Pus du méat moyen"
-    },
-    {
-     "diagnostic": "Carcinome du nasopharynx",
-     "argument": "Masse du cavum, à biopsier"
-    }
-   ]
+  ],
+  "glossaire": {
+    "CT": "Le CT, ou scanner, est une tomodensitométrie qui produit des coupes du corps par rayons X.",
+    "EPOS": "EPOS est le consensus européen sur la rhinosinusite et la polypose nasale."
   }
- ],
- "glossaire": {
-  "CT": "Le CT, ou scanner, est une tomodensitométrie qui produit des coupes du corps par rayons X.",
-  "EPOS": "EPOS est le consensus européen sur la rhinosinusite et la polypose nasale."
- }
 }

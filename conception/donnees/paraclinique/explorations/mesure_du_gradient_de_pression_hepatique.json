@@ -1,76 +1,171 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée foie__mesure_du_gradient_de_pression_hepatique sans relecture du passage dans cette passe (5, 0,7, 10, 1,3) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Le gradient de pression veineuse hépatique est la différence entre la pression veineuse bloquée et la pression veineuse libre du foie.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée foie__mesure_du_gradient_de_pression_hepatique sans relecture du passage dans cette passe (5, 0,7, 10, 1,3) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal mesure un gradient de 5 mmHg (0,7 kPa) au plus, selon le consensus Baveno VII 2022."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Gradient > 5 mmHg (0,7 kPa)",
-     "description": "Selon Baveno VII 2022, il indique une hypertension portale sinusoïdale."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Gradient ≥ 10 mmHg (1,3 kPa)",
-     "description": "Selon Baveno VII 2022, il définit une hypertension portale cliniquement significative."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Gradient normal avec varices",
-     "description": "Il oriente vers une hypertension portale présinusoïdale."
+      "fonction": "Le gradient de pression veineuse hépatique est la différence entre la pression veineuse bloquée et la pression veineuse libre du foie.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal mesure un gradient de 5 mmHg (0,7 kPa) au plus, selon le consensus Baveno VII 2022."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Gradient > 5 mmHg (0,7 kPa)",
+          "description": "Selon Baveno VII 2022, il indique une hypertension portale sinusoïdale."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Gradient ≥ 10 mmHg (1,3 kPa)",
+          "description": "Selon Baveno VII 2022, il définit une hypertension portale cliniquement significative."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Gradient normal avec varices",
+          "description": "Il oriente vers une hypertension portale présinusoïdale."
+        }
+      ],
+      "seuils": [
+        "Selon le consensus Baveno VII (2022), un gradient > 5 mmHg (0,7 kPa) indique une hypertension portale et un gradient ≥ 10 mmHg (1,3 kPa) une hypertension portale cliniquement significative."
+      ],
+      "interpretation": "1. Elle mesure directement la pression portale sinusoïdale, que l'élastographie et le Doppler n'estiment qu'indirectement. C'est l'examen de référence pour le motif suivant : hypertension portale sinusoïdale. 2. Le tableau « Hypertension portale significative » associe gradient ≥ 10 mmHg (1,3 kPa), varices et splénomégalie. 3. Selon le consensus Baveno VII (2022), elle sous-estime l'hypertension portale présinusoïdale, par exemple dans la cholangite biliaire primitive.",
+      "diagnostics": [
+        {
+          "diagnostic": "Cirrhose",
+          "argument": "Gradient ≥ 10 mmHg (1,3 kPa)",
+          "traitement": [
+            [
+              "Traitement de la cause",
+              "Abstinence complète d'alcool, antiviraux, perte de poids."
+            ],
+            [
+              "Lactulose",
+              "25 ml 2×/j, ajustés pour obtenir 2 à 3 selles molles par jour, en cas d'encéphalopathie hépatique."
+            ],
+            [
+              "Rifaximine",
+              "550 mg 2×/j, ajoutée au lactulose après une récidive d'encéphalopathie."
+            ],
+            [
+              "Spironolactone puis furosémide",
+              "100 mg/j, augmentée jusqu'à 400 mg/j ; furosémide 40 mg/j, augmenté jusqu'à 160 mg/j, en cas d'ascite."
+            ]
+          ],
+          "sourceTraitement": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis (J Hepatol 2018) ; EASL 2022 sur l'encéphalopathie hépatique ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Traitement de la cause (Abstinence complète d'alcool, antiviraux, perte de poids.) ; Lactulose (25 ml 2×/j, ajustés pour obtenir 2 à 3 selles molles par jour, en cas d'encéphalopathie hépatique.) ; Rifaximine (550 mg 2×/j, ajoutée au lactulose après une récidive d'encéphalopathie.)"
+        },
+        {
+          "diagnostic": "Hypertension portale présinusoïdale",
+          "argument": "Gradient normal malgré des varices",
+          "priseEnCharge": "Conduite clinique devant « Hypertension portale présinusoïdale » (Gradient normal malgré des varices) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la fait à la place de l'élastographie quand celle-ci reste en zone grise, et on peut l'associer à une biopsie transjugulaire) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Cholangite biliaire primitive",
+          "argument": "Gradient qui sous-estime la pression",
+          "traitement": [
+            [
+              "Acide ursodésoxycholique",
+              "13 à 15 mg/kg/j, à vie."
+            ],
+            [
+              "Deuxième ligne",
+              "Agoniste PPAR (élafibranor, seladelpar) ou bézafibrate, après avis hépatologique ; en Suisse, le seladelpar (Lyvdelzi®, 10 mg/j) est autorisé dans la CBP, l'élafibranor n'a ni AIPS ni article Refdata et le bézafibrate (Cedur®) n'est autorisé que dans les hyperlipidémies (AIPS lues le 28.11.2026)."
+            ],
+            [
+              "Cholestyramine",
+              "4 g 1 à 4×/j contre le prurit, à distance des autres médicaments."
+            ],
+            [
+              "Rifampicine",
+              "150 à 300 mg/j en deuxième ligne contre le prurit, avec surveillance des transaminases."
+            ]
+          ],
+          "sourceTraitement": "EASL Clinical Practice Guidelines: The diagnosis and management of patients with primary biliary cholangitis (J Hepatol 2017) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026 ; la rifampicine contre le prurit sort de son AIPS et reprend la recommandation.",
+          "priseEnCharge": "Prise en charge validée : Acide ursodésoxycholique (13 à 15 mg/kg/j, à vie.) ; Deuxième ligne (Agoniste PPAR (élafibranor, seladelpar) ou bézafibrate, après avis hépatologique ; en Suisse, le seladelpar (Lyvdelzi®, 10 mg/j) est autorisé dans la CBP, l'élafibranor n'a ni AIPS ni article Refdata et le bézafibrate (Cedur®) n'est autorisé que dans les hyperlipidémies (AIPS lues le 28.11.2026).) ; Cholestyramine (4 g 1 à 4×/j contre le prurit, à distance des autres médicaments.)"
+        }
+      ],
+      "nom": "Mesure du gradient de pression hépatique veineuse",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On la demande dans un centre de référence pour confirmer une hypertension portale, préciser son niveau ou juger la réponse aux bêtabloquants, selon le consensus Baveno VII (2022).",
+        "positionnement": "On la fait à la place de l'élastographie quand celle-ci reste en zone grise, et on peut l'associer à une biopsie transjugulaire.",
+        "referencePour": [
+          "Hypertension portale sinusoïdale"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "complications",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle mesure directement la pression portale sinusoïdale, que l'élastographie et le Doppler n'estiment qu'indirectement.",
+        "avantageSelectif": "Selon le consensus Baveno VII (2022), elle est l'examen de référence de l'hypertension portale des cirrhoses virales et alcooliques.",
+        "precautions": "Elle passe par la veine jugulaire sous radioscopie, et la dose efficace médiane vaut 5,4 mSv quand on l'associe à une biopsie transjugulaire selon Hari et al. 2017 (Inselspital) ; on limite le produit iodé en cas d'insuffisance rénale.",
+        "irradiation_mSv": 5.4,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "L'examen normal mesure un gradient de 5 mmHg (0,7 kPa) au plus, selon le consensus Baveno VII 2022.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Gradient > 5 mmHg (0,7 kPa)",
+          "signification": "Selon Baveno VII 2022, il indique une hypertension portale sinusoïdale."
+        },
+        {
+          "anomalie": "Gradient ≥ 10 mmHg (1,3 kPa)",
+          "signification": "Selon Baveno VII 2022, il définit une hypertension portale cliniquement significative."
+        },
+        {
+          "anomalie": "Gradient normal avec varices",
+          "signification": "Il oriente vers une hypertension portale présinusoïdale, selon le consensus de Baveno VII (2022)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Hypertension portale significative",
+          "anomaliesQuiLeComposent": [
+            "Gradient ≥ 10 mmHg (1,3 kPa)",
+            "Varices",
+            "Splénomégalie"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Le gradient de pression veineuse hépatique est la différence entre la pression veineuse bloquée et la pression veineuse libre du foie.",
+        "pourquoi": "La pression bloquée reflète la pression des sinusoïdes, qui monte quand la fibrose freine le passage du sang.",
+        "confusion": "Un gradient normal fait penser à une absence d'hypertension portale, mais un obstacle présinusoïdal reste invisible, et l'imagerie des varices tranche.",
+        "retenir": "Selon le consensus Baveno VII (2022), un gradient d'au moins 10 mmHg (1,3 kPa) annonce le risque de varices et de décompensation."
+      }
     }
-   ],
-   "seuils": [
-    "Selon le consensus Baveno VII (2022), un gradient > 5 mmHg (0,7 kPa) indique une hypertension portale et un gradient ≥ 10 mmHg (1,3 kPa) une hypertension portale cliniquement significative."
-   ],
-   "interpretation": "1. Elle mesure directement la pression portale sinusoïdale, que l'élastographie et le Doppler n'estiment qu'indirectement. C'est l'examen de référence pour le motif suivant : hypertension portale sinusoïdale. 2. Le tableau « Hypertension portale significative » associe gradient ≥ 10 mmHg (1,3 kPa), varices et splénomégalie. 3. Selon le consensus Baveno VII (2022), elle sous-estime l'hypertension portale présinusoïdale, par exemple dans la cholangite biliaire primitive.",
-   "diagnostics": [
-    {
-     "diagnostic": "Cirrhose",
-     "argument": "Gradient ≥ 10 mmHg (1,3 kPa)"
-    },
-    {
-     "diagnostic": "Hypertension portale présinusoïdale",
-     "argument": "Gradient normal malgré des varices"
-    },
-    {
-     "diagnostic": "Cholangite biliaire primitive",
-     "argument": "Gradient qui sous-estime la pression"
-    }
-   ]
+  ],
+  "glossaire": {
+    "VII": "Chiffre romain sept, ici la septième conférence de consensus de Baveno (2022)."
   }
- ],
- "glossaire": {
-  "VII": "Chiffre romain sept, ici la septième conférence de consensus de Baveno (2022)."
- }
 }

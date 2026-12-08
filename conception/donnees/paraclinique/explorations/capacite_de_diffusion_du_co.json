@@ -1,88 +1,185 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "La DLCO mesure, pendant une apnée, le passage du monoxyde de carbone de l'alvéole vers l'hémoglobine.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Selon l'ERS/ATS (Stanojevic et al., 2022), la DLCO normale, corrigée pour l'hémoglobine, se situe au-dessus de la LIN."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "DLCO basse avec restriction",
+          "description": "Elle oriente vers une pneumopathie interstitielle, qui épaissit la membrane alvéolo-capillaire."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "DLCO basse avec obstruction",
+          "description": "Elle distingue l'emphysème, qui détruit les alvéoles, de l'asthme, où elle reste normale."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "DLCO basse isolée",
+          "description": "Avec une spirométrie et des volumes normaux, elle fait chercher une maladie vasculaire pulmonaire."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "DLCO élevée",
+          "description": "Elle évoque une hémorragie alvéolaire ou une polyglobulie, car le sang en plus capte davantage de CO."
+        }
+      ],
+      "seuils": [
+        "Selon l'ERS/ATS (Stanojevic et al., 2022), une DLCO inférieure à la LIN, corrigée pour l'hémoglobine, est anormale."
+      ],
+      "interpretation": "1. Elle distingue l'emphysème, où elle baisse, de l'asthme, où elle reste normale. 2. Le tableau « Atteinte de la membrane alvéolo-capillaire » associe DLCO basse, désaturation à l'effort et CPT basse. 3. L'anémie, le tabac récent et l'hémorragie alvéolaire faussent la valeur, et une baisse isolée ne dit pas la cause.",
+      "diagnostics": [
+        {
+          "diagnostic": "BPCO avec emphysème",
+          "argument": "DLCO basse et obstruction",
+          "traitement": [
+            [
+              "Tiotropium-olodatérol (Spiolto®)",
+              "Anticholinergique et bêta-2-agoniste de longue durée : 2 bouffées 1×/j."
+            ],
+            [
+              "Arrêt du tabac avec varénicline",
+              "1 mg 2×/j pendant 12 semaines après une phase de titration."
+            ],
+            [
+              "Réadaptation respiratoire",
+              "Après une exacerbation ou en cas de dyspnée limitante."
+            ],
+            [
+              "Exacerbation",
+              "Prednisone 40 mg/j pendant 5 jours ; antibiotique si les crachats sont purulents."
+            ]
+          ],
+          "sourceTraitement": "GOLD 2025 ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Tiotropium-olodatérol (Spiolto®) (Anticholinergique et bêta-2-agoniste de longue durée : 2 bouffées 1×/j.) ; Arrêt du tabac avec varénicline (1 mg 2×/j pendant 12 semaines après une phase de titration.) ; Réadaptation respiratoire (Après une exacerbation ou en cas de dyspnée limitante.)"
+        },
+        {
+          "diagnostic": "Fibrose pulmonaire",
+          "argument": "DLCO basse et restriction",
+          "traitement": [
+            [
+              "Nintédanib (Ofev®)",
+              "Antifibrosant : 150 mg 2×/j."
+            ],
+            [
+              "Pirfénidone (Esbriet®)",
+              "Antifibrosant : 801 mg 3×/j après titration."
+            ],
+            [
+              "Oxygène et réadaptation",
+              "Selon la désaturation et la dyspnée."
+            ],
+            [
+              "Évaluation pour une greffe",
+              "Chez le patient éligible."
+            ]
+          ],
+          "sourceTraitement": "ATS/ERS/JRS/ALAT 2022 sur la fibrose pulmonaire idiopathique ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Nintédanib (Ofev®) (Antifibrosant : 150 mg 2×/j.) ; Pirfénidone (Esbriet®) (Antifibrosant : 801 mg 3×/j après titration.) ; Oxygène et réadaptation (Selon la désaturation et la dyspnée.)"
+        },
+        {
+          "diagnostic": "Hypertension artérielle pulmonaire",
+          "argument": "DLCO basse isolée",
+          "priseEnCharge": "Conduite clinique devant « Hypertension artérielle pulmonaire » (DLCO basse isolée) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle complète la spirométrie quand la dyspnée dépasse ce qu'explique l'obstruction) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Hémorragie alvéolaire",
+          "argument": "DLCO élevée",
+          "priseEnCharge": "Conduite clinique devant « Hémorragie alvéolaire » (DLCO élevée) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle complète la spirométrie quand la dyspnée dépasse ce qu'explique l'obstruction) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Capacité de diffusion du CO (DLCO)",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On la demande devant une pneumopathie interstitielle, un emphysème, une dyspnée inexpliquée ou une suspicion d'hypertension pulmonaire, et avant une résection pulmonaire selon l'ERS/ESTS (Brunelli et al., 2009).",
+        "positionnement": "Elle complète la spirométrie quand la dyspnée dépasse ce qu'explique l'obstruction.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "retentissement"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle distingue l'emphysème, où elle baisse, de l'asthme, où elle reste normale.",
+        "avantageSelectif": "Elle détecte une atteinte de la membrane alvéolo-capillaire avant que les volumes ne baissent.",
+        "precautions": "L'examen n'utilise pas de rayonnements ionisants.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Selon l'ERS/ATS (Stanojevic et al., 2022), la DLCO normale, corrigée pour l'hémoglobine, se situe au-dessus de la LIN.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "DLCO basse avec restriction",
+          "signification": "Elle oriente vers une pneumopathie interstitielle, qui épaissit la membrane alvéolo-capillaire."
+        },
+        {
+          "anomalie": "DLCO basse avec obstruction",
+          "signification": "Elle distingue l'emphysème, qui détruit les alvéoles, de l'asthme, où elle reste normale."
+        },
+        {
+          "anomalie": "DLCO basse isolée",
+          "signification": "Avec une spirométrie et des volumes normaux, elle fait chercher une maladie vasculaire pulmonaire."
+        },
+        {
+          "anomalie": "DLCO élevée",
+          "signification": "Elle évoque une hémorragie alvéolaire ou une polyglobulie, car le sang en plus capte davantage de CO."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Atteinte de la membrane alvéolo-capillaire",
+          "anomaliesQuiLeComposent": [
+            "DLCO basse",
+            "Désaturation à l'effort",
+            "CPT basse"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La DLCO mesure, pendant une apnée, le passage du monoxyde de carbone de l'alvéole vers l'hémoglobine.",
+        "pourquoi": "Le CO traverse la membrane alvéolo-capillaire comme l'oxygène, si bien qu'une membrane épaissie ou détruite en réduit le transfert.",
+        "confusion": "Une anémie abaisse aussi la DLCO, mais la correction pour l'hémoglobine la normalise.",
+        "retenir": "Une DLCO basse avec une spirométrie normale fait chercher une maladie interstitielle ou vasculaire."
+      }
+    }
   ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La DLCO mesure, pendant une apnée, le passage du monoxyde de carbone de l'alvéole vers l'hémoglobine.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Selon l'ERS/ATS (Stanojevic et al., 2022), la DLCO normale, corrigée pour l'hémoglobine, se situe au-dessus de la LIN."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "DLCO basse avec restriction",
-     "description": "Elle oriente vers une pneumopathie interstitielle, qui épaissit la membrane alvéolo-capillaire."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "DLCO basse avec obstruction",
-     "description": "Elle distingue l'emphysème, qui détruit les alvéoles, de l'asthme, où elle reste normale."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "DLCO basse isolée",
-     "description": "Avec une spirométrie et des volumes normaux, elle fait chercher une maladie vasculaire pulmonaire."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "DLCO élevée",
-     "description": "Elle évoque une hémorragie alvéolaire ou une polyglobulie, car le sang en plus capte davantage de CO."
-    }
-   ],
-   "seuils": [
-    "Selon l'ERS/ATS (Stanojevic et al., 2022), une DLCO inférieure à la LIN, corrigée pour l'hémoglobine, est anormale."
-   ],
-   "interpretation": "1. Elle distingue l'emphysème, où elle baisse, de l'asthme, où elle reste normale. 2. Le tableau « Atteinte de la membrane alvéolo-capillaire » associe DLCO basse, désaturation à l'effort et CPT basse. 3. L'anémie, le tabac récent et l'hémorragie alvéolaire faussent la valeur, et une baisse isolée ne dit pas la cause.",
-   "diagnostics": [
-    {
-     "diagnostic": "BPCO avec emphysème",
-     "argument": "DLCO basse et obstruction"
-    },
-    {
-     "diagnostic": "Fibrose pulmonaire",
-     "argument": "DLCO basse et restriction"
-    },
-    {
-     "diagnostic": "Hypertension artérielle pulmonaire",
-     "argument": "DLCO basse isolée"
-    },
-    {
-     "diagnostic": "Hémorragie alvéolaire",
-     "argument": "DLCO élevée"
-    }
-   ]
+  "glossaire": {
+    "ATS": "Société thoracique américaine (American Thoracic Society).",
+    "BPCO": "Bronchopneumopathie chronique obstructive : obstruction bronchique persistante, surtout due au tabac.",
+    "CO": "Monoxyde de carbone : gaz traceur de la mesure de la diffusion pulmonaire.",
+    "CPT": "Capacité pulmonaire totale",
+    "DLCO": "Capacité de diffusion du monoxyde de carbone : mesure du transfert des gaz à travers la membrane alvéolo-capillaire.",
+    "ERS": "Société européenne de pneumologie (European Respiratory Society).",
+    "LIN": "Limite inférieure de la normale : 5e percentile des valeurs d'une population saine."
   }
- ],
- "glossaire": {
-  "ATS": "Société thoracique américaine (American Thoracic Society).",
-  "BPCO": "Bronchopneumopathie chronique obstructive : obstruction bronchique persistante, surtout due au tabac.",
-  "CO": "Monoxyde de carbone : gaz traceur de la mesure de la diffusion pulmonaire.",
-  "CPT": "Capacité pulmonaire totale",
-  "DLCO": "Capacité de diffusion du monoxyde de carbone : mesure du transfert des gaz à travers la membrane alvéolo-capillaire.",
-  "ERS": "Société européenne de pneumologie (European Respiratory Society).",
-  "LIN": "Limite inférieure de la normale : 5e percentile des valeurs d'une population saine."
- }
 }

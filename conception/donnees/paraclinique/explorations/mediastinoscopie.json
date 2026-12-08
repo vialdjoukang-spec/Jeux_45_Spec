@@ -1,76 +1,168 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "La médiastinoscopie explore le médiastin par une courte incision sus-sternale et biopsie les ganglions sous contrôle de la vue.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "La médiastinoscopie normale ne trouve que des ganglions souples, dont l'histologie ne montre pas de cellule tumorale."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Ganglion dur et fixé",
+          "description": "Un ganglion induré dont l'histologie est maligne confirme l'atteinte médiastinale, selon l'ESGE, l'ERS et l'ESTS (Vilmann et al., 2015)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Granulomes sans nécrose",
+          "description": "Des granulomes épithélioïdes sans nécrose orientent vers une sarcoïdose."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Ganglion envahi en rupture capsulaire",
+          "description": "Une extension au-delà de la capsule ganglionnaire aggrave le pronostic."
+        }
+      ],
+      "seuils": [
+        "Une histologie maligne d'un ganglion médiastinal confirme l'atteinte. Selon l'ERS, l'ESGE et l'ESTS (Korevaar et al., 2026), l'échoendoscopie est recommandée plutôt que la médiastinoscopie pour la stadification ganglionnaire médiastinale, et une médiastinoscopie de complément après une échoendoscopie négative n'est pas recommandée."
+      ],
+      "interpretation": "1. Elle fournit une histologie chirurgicale des ganglions accessibles par voie cervicale. 2. Le tableau « Stadification N2 chirurgicale » associe ganglion homolatéral envahi et histologie maligne. 3. C'est un geste chirurgical plus invasif que l'échoendoscopie. Selon Korevaar et al. (2026), l'échoendoscopie lui est préférée et la médiastinoscopie de complément après une échoendoscopie négative n'est pas recommandée, alors que la version de 2015 (Vilmann et al.) recommandait cette stadification chirurgicale.",
+      "diagnostics": [
+        {
+          "diagnostic": "Cancer bronchique N2",
+          "argument": "Ganglion médiastinal envahi",
+          "traitement": [
+            [
+              "Traitement combiné",
+              "Le stade TNM et le profil moléculaire décident ; lobectomie aux stades précoces, chimio-immunothérapie aux stades avancés [Tétrade, ESMO 2023]."
+            ]
+          ],
+          "sourceTraitement": "ESGE/ERS/ESTS, Vilmann et al. 2015 (fiche topographique du dépôt) ; classification TNM, 9e édition.",
+          "priseEnCharge": "Prise en charge validée : Traitement combiné (Le stade TNM et le profil moléculaire décident ; lobectomie aux stades précoces, chimio-immunothérapie aux stades avancés [Tétrade, ESMO 2023].)"
+        },
+        {
+          "diagnostic": "Sarcoïdose",
+          "argument": "Granulomes sans nécrose",
+          "traitement": [
+            [
+              "Glucocorticoïdes",
+              "Ils restent le premier choix de la maladie symptomatique [ERS 2021] ; dose à vérifier ; posologie à vérifier dans l'AIPS (Swissmedic)."
+            ],
+            [
+              "Épargneurs de corticoïdes",
+              "Ils limitent la toxicité d'une corticothérapie prolongée [ERS 2021] ; molécule et dose à vérifier ; posologie à vérifier dans l'AIPS (Swissmedic)."
+            ]
+          ],
+          "sourceTraitement": "ERS clinical practice guidelines on treatment of sarcoidosis, Eur Respir J 2021 (DOI 10.1183/13993003.04079-2020) ; Arkema et al., Eur Respir J 2016 (DOI 10.1183/13993003.00477-2016).",
+          "priseEnCharge": "Prise en charge validée : Glucocorticoïdes (Ils restent le premier choix de la maladie symptomatique [ERS 2021] ; dose à vérifier ; posologie à vérifier dans l'AIPS (Swissmedic).) ; Épargneurs de corticoïdes (Ils limitent la toxicité d'une corticothérapie prolongée [ERS 2021] ; molécule et dose à vérifier ; posologie à vérifier dans l'AIPS (Swissmedic).)"
+        },
+        {
+          "diagnostic": "Lymphome",
+          "argument": "Architecture ganglionnaire détruite",
+          "traitement": [
+            [
+              "Chimio-immunothérapie",
+              "L'oncologue la décide et la dose ; posologie à vérifier dans l'AIPS (Swissmedic)."
+            ],
+            [
+              "Radiothérapie",
+              "L'oncologue la décide."
+            ]
+          ],
+          "sourceTraitement": "Fiche Tétrade « Lymphome de Hodgkin » : ESMO 2018 (Eichenauer) ; Borchmann, Lancet 2024 (HD21) ; Fiche Tétrade « Lymphome B diffus à grandes cellules » : ESMO 2015 (Tilly) ; Tilly, N Engl J Med 2022 (POLARIX) ; Ligue suisse contre le cancer, « Krebs in der Schweiz » 2017, tableau 1 (NICER, moyenne annuelle 2009–2013)",
+          "priseEnCharge": "Prise en charge validée : Chimio-immunothérapie (L'oncologue la décide et la dose ; posologie à vérifier dans l'AIPS (Swissmedic).) ; Radiothérapie (L'oncologue la décide.)"
+        }
+      ],
+      "nom": "Médiastinoscopie",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "Selon l'ESGE/ERS/ESTS (Vilmann et al., 2015) et l'ESTS (De Leyn et al., 2014), on la fait après une échoendoscopie négative lorsque le soupçon d'atteinte ganglionnaire médiastinale demeure.",
+        "positionnement": "Selon Vilmann et al. (2015), on ne la place pas en premier : l'échoendoscopie est recommandée comme geste initial de stadification.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "retentissement"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle fournit une histologie chirurgicale des ganglions accessibles par voie cervicale, après un premier geste endoscopique négatif.",
+        "avantageSelectif": "Selon De Leyn et al. (2014), la médiastinoscopie vidéo-assistée est préférée à la médiastinoscopie classique, et l'association à l'endosonographie donne la meilleure exactitude.",
+        "precautions": "L'examen n'utilise pas de rayonnements ionisants ; il se fait au bloc opératoire, après l'échoendoscopie lorsqu'elle n'a pas montré d'envahissement, selon Vilmann et al. (2015).",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Les ganglions prélevés ne contiennent aucune cellule maligne, selon l'ESGE/ERS/ESTS (Vilmann et al., 2015).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Ganglion dur et fixé",
+          "signification": "Un ganglion induré dont l'histologie est maligne confirme l'atteinte médiastinale, selon l'ESGE, l'ERS et l'ESTS (Vilmann et al., 2015)."
+        },
+        {
+          "anomalie": "Granulomes sans nécrose",
+          "signification": "Des granulomes épithélioïdes sans nécrose orientent vers une sarcoïdose."
+        },
+        {
+          "anomalie": "Ganglion envahi en rupture capsulaire",
+          "signification": "Une extension au-delà de la capsule ganglionnaire aggrave le pronostic."
+        },
+        {
+          "anomalie": "Histologie ganglionnaire maligne",
+          "signification": "Elle confirme l'atteinte, surtout après une échoendoscopie négative, selon l'ESGE/ERS/ESTS (Vilmann et al., 2015)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Stadification N2 chirurgicale",
+          "anomaliesQuiLeComposent": [
+            "Ganglion homolatéral envahi",
+            "Histologie maligne"
+          ]
+        },
+        {
+          "syndrome": "Atteinte ganglionnaire médiastinale",
+          "anomaliesQuiLeComposent": [
+            "Histologie ganglionnaire maligne"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La médiastinoscopie explore le médiastin par une courte incision sus-sternale et biopsie les ganglions sous contrôle de la vue.",
+        "pourquoi": "L'opérateur atteint les relais paratrachéaux et sous-carinaires pour obtenir une histologie quand l'aiguille n'a pas montré de métastase.",
+        "confusion": "Une échoendoscopie négative semble rassurante, mais Vilmann et al. (2015) recommandent encore un geste chirurgical si le soupçon d'envahissement reste fort.",
+        "retenir": "La médiastinoscopie vient après l'EBUS et l'EUS, pas en première intention."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La médiastinoscopie explore le médiastin par une courte incision sus-sternale et biopsie les ganglions sous contrôle de la vue.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "La médiastinoscopie normale ne trouve que des ganglions souples, dont l'histologie ne montre pas de cellule tumorale."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Ganglion dur et fixé",
-     "description": "Un ganglion induré dont l'histologie est maligne confirme l'atteinte médiastinale, selon l'ESGE, l'ERS et l'ESTS (Vilmann et al., 2015)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Granulomes sans nécrose",
-     "description": "Des granulomes épithélioïdes sans nécrose orientent vers une sarcoïdose."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Ganglion envahi en rupture capsulaire",
-     "description": "Une extension au-delà de la capsule ganglionnaire aggrave le pronostic."
-    }
-   ],
-   "seuils": [
-    "Une histologie maligne d'un ganglion médiastinal confirme l'atteinte. Selon l'ERS, l'ESGE et l'ESTS (Korevaar et al., 2026), l'échoendoscopie est recommandée plutôt que la médiastinoscopie pour la stadification ganglionnaire médiastinale, et une médiastinoscopie de complément après une échoendoscopie négative n'est pas recommandée."
-   ],
-   "interpretation": "1. Elle fournit une histologie chirurgicale des ganglions accessibles par voie cervicale. 2. Le tableau « Stadification N2 chirurgicale » associe ganglion homolatéral envahi et histologie maligne. 3. C'est un geste chirurgical plus invasif que l'échoendoscopie. Selon Korevaar et al. (2026), l'échoendoscopie lui est préférée et la médiastinoscopie de complément après une échoendoscopie négative n'est pas recommandée, alors que la version de 2015 (Vilmann et al.) recommandait cette stadification chirurgicale.",
-   "diagnostics": [
-    {
-     "diagnostic": "Cancer bronchique N2",
-     "argument": "Ganglion médiastinal envahi"
-    },
-    {
-     "diagnostic": "Sarcoïdose",
-     "argument": "Granulomes sans nécrose"
-    },
-    {
-     "diagnostic": "Lymphome",
-     "argument": "Architecture ganglionnaire détruite"
-    }
-   ]
+  "glossaire": {
+    "ERS": "Société européenne de pneumologie (European Respiratory Society).",
+    "ESGE": "Société européenne d'endoscopie digestive.",
+    "ESTS": "Société européenne de chirurgie thoracique.",
+    "N2": "Catégorie TNM : atteinte des ganglions médiastinaux homolatéraux."
   }
- ],
- "glossaire": {
-  "ERS": "Société européenne de pneumologie (European Respiratory Society).",
-  "ESGE": "Société européenne d'endoscopie digestive.",
-  "ESTS": "Société européenne de chirurgie thoracique.",
-  "N2": "Catégorie TNM : atteinte des ganglions médiastinaux homolatéraux."
- }
 }

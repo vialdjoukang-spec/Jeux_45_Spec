@@ -1,72 +1,156 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "La capillaroscopie péri-unguéale étudie la morphologie des capillaires du repli unguéal, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique).",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre des anses régulières, sans mégacapillaires ni raréfaction franche, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Mégacapillaires",
+          "description": "Ils définissent notamment le stade précoce du paysage sclérodermique, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Raréfaction capillaire",
+          "description": "Elle s'associe aux mégacapillaires dans le paysage sclérodermique, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Plages désertes et néovaisseaux",
+          "description": "Ils évoquent un stade tardif, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
+        }
+      ],
+      "seuils": [
+        "Des mégacapillaires, une raréfaction et une désorganisation des anses définissent un paysage sclérodermique, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique). Des capillaires unguéaux anormaux comptent pour deux points dans les critères ACR/EULAR 2013, le seuil de classification étant de neuf points, selon les critères de classification ACR/EULAR 2013 de la sclérodermie systémique."
+      ],
+      "interpretation": "1. Elle montre une microangiopathie organique que le seul examen clinique des mains ne visualise pas, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique). 2. Le tableau « Paysage sclérodermique » associe mégacapillaires et raréfaction capillaire. 3. Le paysage sclérodermique n'est pas complètement spécifique : on le voit aussi dans certaines dermatomyosites et connectivites mixtes, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique).",
+      "diagnostics": [
+        {
+          "diagnostic": "Sclérodermie systémique",
+          "argument": "Paysage sclérodermique",
+          "traitement": [
+            [
+              "Phénomène de Raynaud",
+              "Nifédipine à libération prolongée 20 à 60 mg par voie orale une fois par jour."
+            ],
+            [
+              "Ulcères digitaux",
+              "Iloprost intraveineux ou bosentan, décidés par le spécialiste."
+            ],
+            [
+              "Atteinte pulmonaire",
+              "Mycophénolate, nintédanib, rituximab ou tocilizumab, décidés par le spécialiste."
+            ],
+            [
+              "Crise rénale",
+              "Inhibiteur de l'enzyme de conversion à dose croissante, en urgence."
+            ]
+          ],
+          "sourceTraitement": "EULAR 2023 (Del Galdo et al., Ann Rheum Dis 2025;84:29, remplace la version 2017) ; ACR/EULAR 2013 (van den Hoogen, critères) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026 ; la nifédipine dans le phénomène de Raynaud sort des indications de son AIPS.",
+          "priseEnCharge": "Prise en charge validée : Phénomène de Raynaud (Nifédipine à libération prolongée 20 à 60 mg par voie orale une fois par jour.) ; Ulcères digitaux (Iloprost intraveineux ou bosentan, décidés par le spécialiste.) ; Atteinte pulmonaire (Mycophénolate, nintédanib, rituximab ou tocilizumab, décidés par le spécialiste.)"
+        },
+        {
+          "diagnostic": "Phénomène de Raynaud secondaire",
+          "argument": "Paysage sclérodermique",
+          "priseEnCharge": "Conduite clinique devant « Phénomène de Raynaud secondaire » (Paysage sclérodermique) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle complète les anticorps antinucléaires, dont la seule présence a une valeur prédictive basse, selon Bart et Waeber (Revue Médicale Suisse, 2006)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Capillaroscopie (phénomène de Raynaud)",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On la demande devant un phénomène de Raynaud pour distinguer une forme primaire d'une forme secondaire, notamment d'un trouble du spectre de la sclérodermie, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020).",
+        "positionnement": "Elle complète les anticorps antinucléaires, dont la seule présence a une valeur prédictive basse, selon Bart et Waeber (Revue Médicale Suisse, 2006).",
+        "referencePour": [
+          "Profil capillaroscopique sclérodermique"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "etiologique",
+          "diagnostique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Le profil sclérodermique, gradé précoce, actif ou tardif, distingue un Raynaud secondaire d'un Raynaud primaire, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020).",
+        "avantageSelectif": "C'est un examen non invasif et sûr, intégré aux critères de classification ACR/EULAR 2013 de la sclérodermie systémique, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020). L'examen n'irradie pas ; la dose efficace typique retenue est 0 mSv.",
+        "precautions": "La technique de référence est la vidéocapillaroscopie au grossissement 200, sur au moins deux champs adjacents de 1 mm au milieu du repli unguéal, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020). L'examen n'irradie pas ; la dose efficace typique retenue est 0 mSv.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "On voit au moins 7 capillaires par mm, en épingle à cheveux, tortueux ou croisés, de largeur inférieure à 20 µm, sans grande hémorragie confluente, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Mégacapillaire d'au moins 50 µm",
+          "signification": "Il oriente vers un profil sclérodermique, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020)."
+        },
+        {
+          "anomalie": "Raréfaction capillaire marquée",
+          "signification": "Associée à des formes anormales, elle oriente vers un profil sclérodermique, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020)."
+        },
+        {
+          "anomalie": "Hémorragies capillaires",
+          "signification": "Elles font partie des caractéristiques évaluées par unité de longueur, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020)."
+        },
+        {
+          "anomalie": "Profil sclérodermique",
+          "signification": "Il est fortement associé à la sclérose systémique et entre dans ses critères de classification, selon Vedova et al. (Revue Médicale Suisse, 2026)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Profil sclérodermique",
+          "anomaliesQuiLeComposent": [
+            "Mégacapillaire d'au moins 50 µm",
+            "Raréfaction capillaire marquée",
+            "Hémorragies capillaires"
+          ]
+        },
+        {
+          "syndrome": "Microangiopathie organique",
+          "anomaliesQuiLeComposent": [
+            "Profil sclérodermique"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La capillaroscopie examine au microscope les capillaires du repli unguéal, sans danger pour le patient, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020).",
+        "pourquoi": "On la demande devant un Raynaud pour distinguer une forme primaire d'une forme secondaire, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020).",
+        "confusion": "On confond une anomalie isolée non spécifique avec un profil sclérodermique ; le mégacapillaire tranche, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020).",
+        "retenir": "Un Raynaud primaire exige une capillaroscopie normale, selon le consensus du groupe d'étude EULAR sur la microcirculation (Smith et al., Autoimmunity Reviews, 2020)."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La capillaroscopie péri-unguéale étudie la morphologie des capillaires du repli unguéal, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique).",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre des anses régulières, sans mégacapillaires ni raréfaction franche, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Mégacapillaires",
-     "description": "Ils définissent notamment le stade précoce du paysage sclérodermique, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Raréfaction capillaire",
-     "description": "Elle s'associe aux mégacapillaires dans le paysage sclérodermique, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Plages désertes et néovaisseaux",
-     "description": "Ils évoquent un stade tardif, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique)."
-    }
-   ],
-   "seuils": [
-    "Des mégacapillaires, une raréfaction et une désorganisation des anses définissent un paysage sclérodermique, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique). Des capillaires unguéaux anormaux comptent pour deux points dans les critères ACR/EULAR 2013, le seuil de classification étant de neuf points, selon les critères de classification ACR/EULAR 2013 de la sclérodermie systémique."
-   ],
-   "interpretation": "1. Elle montre une microangiopathie organique que le seul examen clinique des mains ne visualise pas, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique). 2. Le tableau « Paysage sclérodermique » associe mégacapillaires et raréfaction capillaire. 3. Le paysage sclérodermique n'est pas complètement spécifique : on le voit aussi dans certaines dermatomyosites et connectivites mixtes, selon le PNDS de la sclérodermie systémique (guide HAS, définition du paysage sclérodermique).",
-   "diagnostics": [
-    {
-     "diagnostic": "Sclérodermie systémique",
-     "argument": "Paysage sclérodermique"
-    },
-    {
-     "diagnostic": "Phénomène de Raynaud secondaire",
-     "argument": "Paysage sclérodermique"
-    }
-   ]
+  "glossaire": {
+    "ACR": "L'ACR est l'American College of Rheumatology, société américaine de rhumatologie qui a établi avec l'EULAR les critères de classification 2013 de la sclérodermie systémique.",
+    "EULAR": "Alliance européenne des associations de rhumatologie.",
+    "HAS": "Haute Autorité de santé, qui publie notamment les protocoles nationaux de diagnostic et de soins.",
+    "PNDS": "Protocole national de diagnostic et de soins, guide français de référence pour une maladie rare."
   }
- ],
- "glossaire": {
-  "ACR": "L'ACR est l'American College of Rheumatology, société américaine de rhumatologie qui a établi avec l'EULAR les critères de classification 2013 de la sclérodermie systémique.",
-  "EULAR": "Alliance européenne des associations de rhumatologie.",
-  "HAS": "Haute Autorité de santé, qui publie notamment les protocoles nationaux de diagnostic et de soins.",
-  "PNDS": "Protocole national de diagnostic et de soins, guide français de référence pour une maladie rare."
- }
 }

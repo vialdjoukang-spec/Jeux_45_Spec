@@ -1,79 +1,156 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "Le contrôle d'un stimulateur ou d'un défibrillateur interroge le boîtier pour lire les seuils, l'état de la pile, les sondes et les mémoires.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Le contrôle normal montre une batterie suffisante, des seuils de stimulation stables, des impédances de sonde normales et aucun événement arythmique récent."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Seuil de stimulation élevé",
+          "description": "Un seuil qui monte traduit un déplacement ou une dysfonction de sonde et menace la capture, selon l'ESC (stimulation cardiaque, 2021)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Impédance de sonde anormale",
+          "description": "Une impédance très basse évoque une rupture d'isolant et une impédance très haute une fracture de conducteur, selon l'ESC (stimulation cardiaque, 2021)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Indicateur de remplacement",
+          "description": "Il signale une batterie proche de l'épuisement et impose de programmer le changement du boîtier, selon l'ESC (stimulation cardiaque, 2021)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Choc ou thérapie délivrés",
+          "description": "Une thérapie délivrée par le défibrillateur impose de vérifier si l'arythmie était réelle ou s'il s'agissait d'un choc inapproprié."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré universel : un seuil de stimulation qui monte, une pile proche de l'épuisement, une sonde défaillante ou une arythmie enregistrée par le boîtier imposent une action, selon l'ESC (stimulation cardiaque, 2021)."
+      ],
+      "interpretation": "1. Il interroge le boîtier lui-même, ce qu'un ECG de surface ne fait que partiellement. 2. Le tableau « Dysfonction de sonde » associe seuil de stimulation élevé, impédance anormale et perte de capture. 3. Un contrôle normal n'exclut pas un événement survenu après la dernière interrogation, et certains patients relèvent aussi d'une télésurveillance.",
+      "diagnostics": [
+        {
+          "diagnostic": "Déplacement de sonde",
+          "argument": "Seuil élevé, perte de capture",
+          "priseEnCharge": "Conduite clinique devant « Déplacement de sonde » (Seuil élevé, perte de capture) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Un ECG isolé ne remplace pas le contrôle du boîtier, qui lit les mémoires et les seuils) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Fracture de sonde",
+          "argument": "Impédance très élevée",
+          "priseEnCharge": "Conduite clinique devant « Fracture de sonde » (Impédance très élevée) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Un ECG isolé ne remplace pas le contrôle du boîtier, qui lit les mémoires et les seuils) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Fin de vie de la batterie",
+          "argument": "Indicateur de remplacement",
+          "priseEnCharge": "Conduite clinique devant « Fin de vie de la batterie » (Indicateur de remplacement) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Un ECG isolé ne remplace pas le contrôle du boîtier, qui lit les mémoires et les seuils) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Contrôle de pacemaker et de défibrillateur",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On le programme à intervalles réguliers, et dès qu'un symptôme, un choc ou une alerte du boîtier le justifie, pour vérifier un stimulateur ou un défibrillateur.",
+        "positionnement": "Un ECG isolé ne remplace pas le contrôle du boîtier, qui lit les mémoires et les seuils.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "therapeutique",
+          "complications"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Il interroge le boîtier lui-même, ce qu'un ECG de surface ne fait que partiellement.",
+        "avantageSelectif": "Il est non irradiant, ambulatoire, et il permet d'ajuster la programmation sans réintervenir.",
+        "precautions": "Le contrôle par télémétrie n'utilise pas de rayonnements ionisants ; il ne s'agit pas de l'implantation, qui, elle, se fait sous radioscopie.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "La pile, l'impédance des sondes, la détection et les seuils de stimulation restent stables, selon le consensus HRS/EHRA/APHRS/LAHRS (2023).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Seuil de stimulation élevé",
+          "signification": "Un seuil qui monte traduit un déplacement ou une dysfonction de sonde et menace la capture, selon l'ESC (stimulation cardiaque, 2021)."
+        },
+        {
+          "anomalie": "Impédance de sonde anormale",
+          "signification": "Une impédance très basse évoque une rupture d'isolant et une impédance très haute une fracture de conducteur, selon l'ESC (stimulation cardiaque, 2021)."
+        },
+        {
+          "anomalie": "Indicateur de remplacement",
+          "signification": "Il signale une batterie proche de l'épuisement et impose de programmer le changement du boîtier, selon l'ESC (stimulation cardiaque, 2021)."
+        },
+        {
+          "anomalie": "Choc ou thérapie délivrés",
+          "signification": "Une thérapie délivrée par le défibrillateur impose de vérifier si l'arythmie était réelle ou s'il s'agissait d'un choc inapproprié."
+        },
+        {
+          "anomalie": "Indicateur de remplacement atteint",
+          "signification": "Il impose un suivi mensuel, car il ne reste qu'environ 90 jours, selon le consensus HRS/EHRA/APHRS/LAHRS (2023)."
+        },
+        {
+          "anomalie": "Variation brusque d'impédance",
+          "signification": "Elle fait suspecter une sonde défaillante, selon le consensus HRS/EHRA/APHRS/LAHRS (2023)."
+        },
+        {
+          "anomalie": "Arythmie enregistrée",
+          "signification": "Elle impose une action, selon le consensus HRS/EHRA/APHRS/LAHRS (2023)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Dysfonction de sonde",
+          "anomaliesQuiLeComposent": [
+            "Seuil de stimulation élevé",
+            "Impédance anormale",
+            "Perte de capture"
+          ]
+        },
+        {
+          "syndrome": "Dysfonction du dispositif",
+          "anomaliesQuiLeComposent": [
+            "Indicateur de remplacement atteint",
+            "Variation brusque d'impédance"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Le contrôle d'un stimulateur ou d'un défibrillateur interroge le boîtier pour lire les seuils, l'état de la pile, les sondes et les mémoires.",
+        "pourquoi": "Le boîtier enregistre des arythmies et signale une pile faible ou une sonde défaillante avant que le patient ne le ressente.",
+        "confusion": "Un ECG qui montre des spikes n'assure pas que les seuils et la pile sont encore corrects.",
+        "retenir": "On distingue ce contrôle, non irradiant, de l'implantation, qui se fait sous radioscopie."
+      }
+    }
   ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Le contrôle d'un stimulateur ou d'un défibrillateur interroge le boîtier pour lire les seuils, l'état de la pile, les sondes et les mémoires.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Le contrôle normal montre une batterie suffisante, des seuils de stimulation stables, des impédances de sonde normales et aucun événement arythmique récent."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Seuil de stimulation élevé",
-     "description": "Un seuil qui monte traduit un déplacement ou une dysfonction de sonde et menace la capture, selon l'ESC (stimulation cardiaque, 2021)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Impédance de sonde anormale",
-     "description": "Une impédance très basse évoque une rupture d'isolant et une impédance très haute une fracture de conducteur, selon l'ESC (stimulation cardiaque, 2021)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Indicateur de remplacement",
-     "description": "Il signale une batterie proche de l'épuisement et impose de programmer le changement du boîtier, selon l'ESC (stimulation cardiaque, 2021)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Choc ou thérapie délivrés",
-     "description": "Une thérapie délivrée par le défibrillateur impose de vérifier si l'arythmie était réelle ou s'il s'agissait d'un choc inapproprié."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré universel : un seuil de stimulation qui monte, une pile proche de l'épuisement, une sonde défaillante ou une arythmie enregistrée par le boîtier imposent une action, selon l'ESC (stimulation cardiaque, 2021)."
-   ],
-   "interpretation": "1. Il interroge le boîtier lui-même, ce qu'un ECG de surface ne fait que partiellement. 2. Le tableau « Dysfonction de sonde » associe seuil de stimulation élevé, impédance anormale et perte de capture. 3. Un contrôle normal n'exclut pas un événement survenu après la dernière interrogation, et certains patients relèvent aussi d'une télésurveillance.",
-   "diagnostics": [
-    {
-     "diagnostic": "Déplacement de sonde",
-     "argument": "Seuil élevé, perte de capture"
-    },
-    {
-     "diagnostic": "Fracture de sonde",
-     "argument": "Impédance très élevée"
-    },
-    {
-     "diagnostic": "Fin de vie de la batterie",
-     "argument": "Indicateur de remplacement"
-    }
-   ]
+  "glossaire": {
+    "ECG": "Électrocardiogramme : enregistrement de l'activité électrique du cœur.",
+    "ESC": "Société européenne de cardiologie, qui publie les recommandations européennes de pratique."
   }
- ],
- "glossaire": {
-  "ECG": "Électrocardiogramme : enregistrement de l'activité électrique du cœur.",
-  "ESC": "Société européenne de cardiologie, qui publie les recommandations européennes de pratique."
- }
 }

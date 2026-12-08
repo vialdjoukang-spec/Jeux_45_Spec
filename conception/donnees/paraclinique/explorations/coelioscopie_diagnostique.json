@@ -1,69 +1,152 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "La cœlioscopie diagnostique explore la cavité abdominale et le pelvis avec une caméra introduite par de petites incisions.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre un péritoine pelvien, un utérus, des trompes et des ovaires d'aspect normal, sans implant ni adhérence."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Implants péritonéaux",
+          "description": "On voit de petites lésions sur le péritoine pelvien ; elles évoquent une endométriose, à confirmer par l'histologie, selon l'ESHRE (endométriose, 2022)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Adhérences pelviennes",
+          "description": "On voit des brides qui collent les organes pelviens entre eux ; elles peuvent accompagner une endométriose, selon l'ESHRE (endométriose, 2022)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Kyste ovarien endométriosique",
+          "description": "On voit un kyste de l'ovaire ; il fait partie des lésions identifiées en cœlioscopie, à confirmer par l'histologie, selon l'ESHRE (endométriose, 2022)."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré : selon l'ESHRE (2022), le critère de positivité est la lésion vue, confirmée par l'histologie, mais une histologie négative n'écarte pas complètement la maladie."
+      ],
+      "interpretation": "1. Elle voit directement les implants, les adhérences et les kystes, et permet de les prélever pour l'histologie, selon l'ESHRE (2022). 2. Le tableau « Endométriose pelvienne » associe implants péritonéaux, adhérences et douleurs pelviennes. 3. Selon l'ESHRE (2022), elle n'est plus l'examen de référence pour diagnostiquer une endométriose, et l'on ne dispose pas de preuve de supériorité entre cœlioscopie diagnostique et imagerie associée à un traitement hormonal empirique ; selon l'ESHRE (2023), on ne la fait pas de façon systématique devant une infertilité inexpliquée.",
+      "diagnostics": [
+        {
+          "diagnostic": "Endométriose",
+          "argument": "Implants péritonéaux",
+          "traitement": [
+            [
+              "AINS",
+              "Pendant les règles."
+            ],
+            [
+              "Diénogest (Visanne®)",
+              "2 mg/j en continu."
+            ],
+            [
+              "Chirurgie",
+              "Douleur réfractaire ou infertilité."
+            ]
+          ],
+          "sourceTraitement": "Becker et al., ESHRE guideline on endometriosis, Hum Reprod Open 2022 ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : AINS (Pendant les règles.) ; Diénogest (Visanne®) (2 mg/j en continu.) ; Chirurgie (Douleur réfractaire ou infertilité.)"
+        },
+        {
+          "diagnostic": "Kyste endométriosique",
+          "argument": "Kyste ovarien",
+          "priseEnCharge": "Conduite clinique devant « Kyste endométriosique » (Kyste ovarien) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle ne remplace pas l'échographie ou l'IRM dans le bilan d'une endométriose, examens à utiliser même si l'examen clinique est normal, selon l'ESHRE (2022)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Cœlioscopie diagnostique",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On la considère pour diagnostiquer et traiter une endométriose lorsque l'imagerie est négative ou qu'un traitement hormonal empirique a échoué ou n'est pas approprié, selon l'ESHRE (2022).",
+        "positionnement": "Elle ne remplace pas l'échographie ou l'IRM dans le bilan d'une endométriose, examens à utiliser même si l'examen clinique est normal, selon l'ESHRE (2022).",
+        "referencePour": [],
+        "smarterMedicine": "« Pas d'ablation chirurgicale de kystes ovariens bénins sans symptômes aigus. », selon Smarter Medicine, liste Top 5 de la SSGO (2022), recommandation 5.",
+        "visees": [
+          "diagnostique",
+          "etiologique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "L'identification cœlioscopique doit être confirmée par l'histologie, mais une histologie négative n'écarte pas complètement la maladie, selon l'ESHRE (2022).",
+        "avantageSelectif": "Elle permet un traitement dans le même temps qu'un diagnostic, selon l'ESHRE (2022).",
+        "precautions": "On confirme par une histologie les lésions identifiées, selon l'ESHRE (2022).",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Le péritoine et les annexes paraissent sains ; la cœlioscopie n'est plus la référence pour l'endométriose, selon l'ESHRE (2022).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Implants péritonéaux",
+          "signification": "Ils évoquent une endométriose, à confirmer par l'histologie, selon l'ESHRE (endométriose, 2022)."
+        },
+        {
+          "anomalie": "Adhérences pelviennes",
+          "signification": "Elles peuvent accompagner une endométriose, et une histologie négative n'écarte pas la maladie, selon l'ESHRE (endométriose, 2022)."
+        },
+        {
+          "anomalie": "Kyste ovarien endométriosique",
+          "signification": "Il fait partie des lésions identifiées en cœlioscopie, à confirmer par l'histologie, selon l'ESHRE (endométriose, 2022)."
+        },
+        {
+          "anomalie": "Lésions péritonéales d'endométriose",
+          "signification": "Elles se voient en cœlioscopie, qui n'est pourtant plus l'examen de référence, selon l'ESHRE (2022)."
+        },
+        {
+          "anomalie": "Obstruction tubaire à la chromopertubation",
+          "signification": "Elle explique une infertilité tubaire, selon l'ESHRE (2023)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Endométriose pelvienne",
+          "anomaliesQuiLeComposent": [
+            "Implants péritonéaux",
+            "Adhérences",
+            "Douleurs pelviennes"
+          ]
+        },
+        {
+          "syndrome": "Endométriose péritonéale",
+          "anomaliesQuiLeComposent": [
+            "Lésions péritonéales d'endométriose"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Exploration chirurgicale de la cavité abdominale et du pelvis, par de petites incisions.",
+        "pourquoi": "On la réserve à une endométriose possible après une imagerie négative ou un traitement empirique insuffisant.",
+        "confusion": "Ce n'est plus l'examen de référence de l'endométriose, ni un geste de routine d'une infertilité inexpliquée.",
+        "retenir": "Une histologie négative n'élimine pas complètement une endométriose, selon l'ESHRE (2022)."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La cœlioscopie diagnostique explore la cavité abdominale et le pelvis avec une caméra introduite par de petites incisions.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre un péritoine pelvien, un utérus, des trompes et des ovaires d'aspect normal, sans implant ni adhérence."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Implants péritonéaux",
-     "description": "On voit de petites lésions sur le péritoine pelvien ; elles évoquent une endométriose, à confirmer par l'histologie, selon l'ESHRE (endométriose, 2022)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Adhérences pelviennes",
-     "description": "On voit des brides qui collent les organes pelviens entre eux ; elles peuvent accompagner une endométriose, selon l'ESHRE (endométriose, 2022)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Kyste ovarien endométriosique",
-     "description": "On voit un kyste de l'ovaire ; il fait partie des lésions identifiées en cœlioscopie, à confirmer par l'histologie, selon l'ESHRE (endométriose, 2022)."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré : selon l'ESHRE (2022), le critère de positivité est la lésion vue, confirmée par l'histologie, mais une histologie négative n'écarte pas complètement la maladie."
-   ],
-   "interpretation": "1. Elle voit directement les implants, les adhérences et les kystes, et permet de les prélever pour l'histologie, selon l'ESHRE (2022). 2. Le tableau « Endométriose pelvienne » associe implants péritonéaux, adhérences et douleurs pelviennes. 3. Selon l'ESHRE (2022), elle n'est plus l'examen de référence pour diagnostiquer une endométriose, et l'on ne dispose pas de preuve de supériorité entre cœlioscopie diagnostique et imagerie associée à un traitement hormonal empirique ; selon l'ESHRE (2023), on ne la fait pas de façon systématique devant une infertilité inexpliquée.",
-   "diagnostics": [
-    {
-     "diagnostic": "Endométriose",
-     "argument": "Implants péritonéaux"
-    },
-    {
-     "diagnostic": "Kyste endométriosique",
-     "argument": "Kyste ovarien"
-    }
-   ]
+  "glossaire": {
+    "ESHRE": "Société européenne de reproduction humaine et d'embryologie."
   }
- ],
- "glossaire": {
-  "ESHRE": "Société européenne de reproduction humaine et d'embryologie."
- }
 }

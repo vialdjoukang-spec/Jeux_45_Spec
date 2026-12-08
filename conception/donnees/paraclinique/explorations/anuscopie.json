@@ -1,65 +1,133 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "L'anuscopie explore tout le canal anal avec un anuscope, un proctoscope ou un rectoscope rigide, pour voir des hémorroïdes ou une autre lésion.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre tout le canal anal, avec une muqueuse lisse et des coussinets hémorroïdaires non pathologiques."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Hémorroïdes internes congestives",
+          "description": "On voit des coussinets gonflés qui bombent dans la lumière du canal anal ; selon l'ESCP 2020, on les classe selon leur sévérité."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Lésion anale non hémorroïdaire",
+          "description": "On voit une lésion qui n'est pas un coussinet, comme une fissure ou une masse ; selon l'ESCP 2020, l'examen sert aussi à écarter une autre pathologie anale."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré n'existe pour cet examen. Son critère de qualité est de voir tout le canal anal : selon l'ESCP 2020, c'est la condition pour diagnostiquer et classer une maladie hémorroïdaire et pour écarter une autre pathologie anale."
+      ],
+      "interpretation": "1. Elle visualise le canal anal, que le seul toucher rectal palpe sans le voir, et que la coloscopie peut mal éclairer à ce niveau. C'est l'examen de référence pour le motif suivant : diagnostic de la maladie hémorroïdaire. 2. Le tableau « Maladie hémorroïdaire » associe hémorroïdes internes et saignement au contact. 3. Elle ne voit pas le côlon d'amont. Selon l'ESCP 2020, un saignement attribué à des hémorroïdes peut coexister avec un cancer ou une MICI, et les recommandations de ces maladies s'appliquent dès que l'histoire ou l'examen les suggèrent.",
+      "diagnostics": [
+        {
+          "diagnostic": "Maladie hémorroïdaire",
+          "argument": "Coussinets internes congestifs",
+          "traitement": [
+            [
+              "Fibres et hydratation",
+              "Psyllium 3 à 10 g/j pour ramollir les selles et limiter la poussée."
+            ],
+            [
+              "Ligature élastique",
+              "Traitement instrumental des hémorroïdes internes de grade I à III."
+            ],
+            [
+              "Topiques et veinotoniques",
+              "Traitement bref des poussées symptomatiques."
+            ],
+            [
+              "Hémorroïdectomie",
+              "Grades III à IV, ou échec des traitements instrumentaux."
+            ]
+          ],
+          "sourceTraitement": "Van Tol et al., European Society of Coloproctology guideline for haemorrhoidal disease, Colorectal Dis 2020 ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026 ; aucun psyllium seul n'a d'AIPS en Suisse.",
+          "priseEnCharge": "Prise en charge validée : Fibres et hydratation (Psyllium 3 à 10 g/j pour ramollir les selles et limiter la poussée.) ; Ligature élastique (Traitement instrumental des hémorroïdes internes de grade I à III.) ; Topiques et veinotoniques (Traitement bref des poussées symptomatiques.)"
+        },
+        {
+          "diagnostic": "Autre lésion du canal anal",
+          "argument": "Fissure ou masse visible",
+          "priseEnCharge": "Conduite clinique devant « Autre lésion du canal anal » (Fissure ou masse visible) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle précède souvent une rectosigmoïdoscopie ou une coloscopie quand le tableau est celui d'une lésion du canal anal, sans remplacer ces examens si l'ESCP 2020 ) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Anuscopie",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On la demande devant une suspicion de maladie hémorroïdaire ou une autre lésion du canal anal, selon l'ESCP 2020, qui exige de voir tout le canal anal pour poser le diagnostic et classer la sévérité. Si l'histoire ou l'examen font craindre un cancer colorectal ou une MICI, on applique les recommandations propres à ces maladies, selon la même source. On la demande aussi pour écarter une lésion organique avant un bilan fonctionnel, selon l'IAPWG 2019.",
+        "positionnement": "Elle précède souvent une rectosigmoïdoscopie ou une coloscopie quand le tableau est celui d'une lésion du canal anal, sans remplacer ces examens si l'ESCP 2020 fait craindre un cancer ou une MICI.",
+        "referencePour": [
+          "Diagnostic de la maladie hémorroïdaire"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle visualise le canal anal, que le seul toucher rectal palpe sans le voir, et que la coloscopie peut mal éclairer à ce niveau.",
+        "avantageSelectif": "Selon l'ESCP 2020, elle peut être faite en consultation, en décubitus latéral gauche, position jugée confortable et fiable ; la lithotomie et la position genu-pectorale sont des alternatives.",
+        "precautions": "Selon l'ESCP 2020, l'examen se fait de préférence en décubitus latéral gauche. Une lésion organique vue ici doit aussi être prise en compte avant d'attribuer les symptômes à un trouble fonctionnel, selon l'IAPWG 2019.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "L'examen normal montre tout le canal anal, avec une muqueuse lisse et des coussinets hémorroïdaires non pathologiques, selon l'ESCP 2020.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Hémorroïdes internes congestives",
+          "signification": "Selon l'ESCP 2020, on les classe selon leur sévérité."
+        },
+        {
+          "anomalie": "Autre lésion du canal anal",
+          "signification": "Elle fait écarter une autre pathologie anale, selon l'ESCP 2020."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Maladie hémorroïdaire",
+          "anomaliesQuiLeComposent": [
+            "Hémorroïdes internes",
+            "Saignement au contact"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "L'anuscopie explore tout le canal anal avec un anuscope, un proctoscope ou un rectoscope rigide, pour voir des hémorroïdes ou une autre lésion.",
+        "pourquoi": "Selon l'ESCP 2020, voir tout le canal anal est indispensable pour diagnostiquer et classer une maladie hémorroïdaire et écarter une autre pathologie anale.",
+        "confusion": "Un saignement anal fait penser à des hémorroïdes, mais un cancer du côlon peut donner le même signe, et l'ESCP 2020 demande alors de suivre les recommandations du cancer colorectal.",
+        "retenir": "L'examen se fait de préférence en décubitus latéral gauche, selon l'ESCP 2020."
+      }
+    }
   ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "L'anuscopie explore tout le canal anal avec un anuscope, un proctoscope ou un rectoscope rigide, pour voir des hémorroïdes ou une autre lésion.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre tout le canal anal, avec une muqueuse lisse et des coussinets hémorroïdaires non pathologiques."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Hémorroïdes internes congestives",
-     "description": "On voit des coussinets gonflés qui bombent dans la lumière du canal anal ; selon l'ESCP 2020, on les classe selon leur sévérité."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Lésion anale non hémorroïdaire",
-     "description": "On voit une lésion qui n'est pas un coussinet, comme une fissure ou une masse ; selon l'ESCP 2020, l'examen sert aussi à écarter une autre pathologie anale."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré n'existe pour cet examen. Son critère de qualité est de voir tout le canal anal : selon l'ESCP 2020, c'est la condition pour diagnostiquer et classer une maladie hémorroïdaire et pour écarter une autre pathologie anale."
-   ],
-   "interpretation": "1. Elle visualise le canal anal, que le seul toucher rectal palpe sans le voir, et que la coloscopie peut mal éclairer à ce niveau. C'est l'examen de référence pour le motif suivant : diagnostic de la maladie hémorroïdaire. 2. Le tableau « Maladie hémorroïdaire » associe hémorroïdes internes et saignement au contact. 3. Elle ne voit pas le côlon d'amont. Selon l'ESCP 2020, un saignement attribué à des hémorroïdes peut coexister avec un cancer ou une MICI, et les recommandations de ces maladies s'appliquent dès que l'histoire ou l'examen les suggèrent.",
-   "diagnostics": [
-    {
-     "diagnostic": "Maladie hémorroïdaire",
-     "argument": "Coussinets internes congestifs"
-    },
-    {
-     "diagnostic": "Autre lésion du canal anal",
-     "argument": "Fissure ou masse visible"
-    }
-   ]
+  "glossaire": {
+    "ESCP": "L'ESCP est la société européenne de coloproctologie.",
+    "MICI": "Les MICI sont les maladies inflammatoires chroniques de l'intestin, principalement la maladie de Crohn et la rectocolite hémorragique."
   }
- ],
- "glossaire": {
-  "ESCP": "L'ESCP est la société européenne de coloproctologie.",
-  "MICI": "Les MICI sont les maladies inflammatoires chroniques de l'intestin, principalement la maladie de Crohn et la rectocolite hémorragique."
- }
 }

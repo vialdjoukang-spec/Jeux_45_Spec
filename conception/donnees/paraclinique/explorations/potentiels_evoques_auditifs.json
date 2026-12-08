@@ -1,65 +1,130 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "Les potentiels évoqués auditifs enregistrent sur le scalp les réponses électriques du nerf auditif et du tronc cérébral à des clics.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Un tracé normal montre les ondes I à V à des latences normales et un seuil électrophysiologique normal."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Seuil électrophysiologique élevé",
+          "description": "Il confirme une surdité chez le nourrisson dépisté positif, selon pédiatrie suisse (2019)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "PEA absents avec OEA présentes",
+          "description": "Ils évoquent une neuropathie auditive, que les OEA seules manquent, selon pédiatrie suisse (2019)."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré retenu : selon pédiatrie suisse (2019), un échec répété des OEA impose des PEA, qui chiffrent le seuil auditif électrophysiologique et complètent les OEA chez l'enfant à risque de surdité neurale."
+      ],
+      "interpretation": "1. Ils détectent une neuropathie auditive que les OEA manquent, car selon pédiatrie suisse (2019) les OEA ne testent que la cochlée. 2. Ils demandent un enfant endormi ou calme, et ils testent surtout les fréquences aiguës.",
+      "diagnostics": [
+        {
+          "diagnostic": "Surdité congénitale",
+          "argument": "Seuil électrophysiologique élevé",
+          "priseEnCharge": "Conduite clinique devant « Surdité congénitale » (Seuil électrophysiologique élevé) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Pour le schwannome vestibulaire, on préfère l'IRM, car l'EANO 2020 la considère comme la méthode de choix) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Neuropathie auditive",
+          "argument": "PEA absents avec OEA présentes",
+          "priseEnCharge": "Conduite clinique devant « Neuropathie auditive » (PEA absents avec OEA présentes) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Pour le schwannome vestibulaire, on préfère l'IRM, car l'EANO 2020 la considère comme la méthode de choix) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Potentiels évoqués auditifs (PEA)",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On les demande chez le nourrisson à risque ou après un dépistage échoué, et chez le patient qui ne peut pas faire d'audiométrie.",
+        "positionnement": "Pour le schwannome vestibulaire, on préfère l'IRM, car l'EANO 2020 la considère comme la méthode de choix.",
+        "referencePour": [
+          "Neuropathie auditive"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "etiologique",
+          "sortie"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Ils détectent une neuropathie auditive que les OEA manquent, car selon pédiatrie suisse (2019) les OEA ne testent que la cochlée.",
+        "avantageSelectif": "Ils estiment le seuil auditif sans coopération du patient et explorent la voie auditive jusqu'au tronc cérébral.",
+        "precautions": "Chez le nourrisson, on les fait pendant le sommeil spontané ou après une sédation surveillée.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Les ondes I à V apparaissent avec un seuil normal, selon pédiatrie suisse (2019).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Allongement de l'intervalle I-III",
+          "signification": "Il traduit une atteinte de la voie auditive, souvent rétrocochléaire."
+        },
+        {
+          "anomalie": "Absence de réponse",
+          "signification": "Elle traduit une surdité sévère ou une atteinte du nerf auditif."
+        },
+        {
+          "anomalie": "Seuil électrophysiologique élevé",
+          "signification": "Il signe une surdité chez l'enfant à risque, selon pédiatrie suisse (2019)."
+        },
+        {
+          "anomalie": "Allongement I-V",
+          "signification": "Il oriente vers une atteinte rétrocochléaire, selon pédiatrie suisse (2019)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Atteinte rétrocochléaire",
+          "anomaliesQuiLeComposent": [
+            "Allongement de l'intervalle I-III"
+          ]
+        },
+        {
+          "syndrome": "Surdité neurale",
+          "anomaliesQuiLeComposent": [
+            "Seuil électrophysiologique élevé",
+            "Allongement I-V"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Les potentiels évoqués auditifs enregistrent sur le scalp les réponses électriques du nerf auditif et du tronc cérébral à des clics.",
+        "pourquoi": "Chaque onde naît d'un relais de la voie auditive, donc un retard situe la lésion le long de cette voie.",
+        "confusion": "Des OEA présents avec des PEA anormaux ne signent pas une audition normale : ils évoquent une neuropathie auditive.",
+        "retenir": "Les PEA explorent le nerf et le tronc cérébral là où les OEA s'arrêtent à la cochlée."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Les potentiels évoqués auditifs enregistrent sur le scalp les réponses électriques du nerf auditif et du tronc cérébral à des clics.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Un tracé normal montre les ondes I à V à des latences normales et un seuil électrophysiologique normal."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Seuil électrophysiologique élevé",
-     "description": "Il confirme une surdité chez le nourrisson dépisté positif, selon pédiatrie suisse (2019)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "PEA absents avec OEA présentes",
-     "description": "Ils évoquent une neuropathie auditive, que les OEA seules manquent, selon pédiatrie suisse (2019)."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré retenu : selon pédiatrie suisse (2019), un échec répété des OEA impose des PEA, qui chiffrent le seuil auditif électrophysiologique et complètent les OEA chez l'enfant à risque de surdité neurale."
-   ],
-   "interpretation": "1. Ils détectent une neuropathie auditive que les OEA manquent, car selon pédiatrie suisse (2019) les OEA ne testent que la cochlée. 2. Ils demandent un enfant endormi ou calme, et ils testent surtout les fréquences aiguës.",
-   "diagnostics": [
-    {
-     "diagnostic": "Surdité congénitale",
-     "argument": "Seuil électrophysiologique élevé"
-    },
-    {
-     "diagnostic": "Neuropathie auditive",
-     "argument": "PEA absents avec OEA présentes"
-    }
-   ]
+  "glossaire": {
+    "OEA": "Les otoémissions acoustiques sont des sons émis par la cochlée, enregistrés dans le conduit auditif.",
+    "PEA": "Les potentiels évoqués auditifs enregistrent la réponse électrique des voies auditives à un son."
   }
- ],
- "glossaire": {
-  "OEA": "Les otoémissions acoustiques sont des sons émis par la cochlée, enregistrés dans le conduit auditif.",
-  "PEA": "Les potentiels évoqués auditifs enregistrent la réponse électrique des voies auditives à un son."
- }
 }

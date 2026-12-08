@@ -1,77 +1,161 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "Le fond d'œil observe la rétine, la papille et les vaisseaux à travers la pupille.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Un fond d'œil normal montre une papille aux bords nets, des vaisseaux réguliers et une macula sans hémorragie."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Hémorragies rétiniennes",
+          "description": "Elles rendent l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Œdème papillaire",
+          "description": "Il rend l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Drusens papillaires enfouis",
+          "description": "Ils imitent un œdème papillaire, selon le consortium ODDS sur les drusens papillaires (2018)."
+        }
+      ],
+      "seuils": [
+        "Des hémorragies, des exsudats ou un œdème papillaire rendent l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
+      ],
+      "interpretation": "1. Le segment postérieur révèle des signes d'hypertension, de diabète, d'infection, de vascularite et d'hypertension intracrânienne, selon l'AAO (PPP examen ophtalmologique complet de l'adulte, 2020). C'est l'examen de référence pour le motif suivant : œdème papillaire. 2. Le tableau « Rétinopathie hypertensive sévère » associe hémorragies rétiniennes et œdème papillaire. 3. Il distingue mal des drusens papillaires enfouis d'un vrai œdème papillaire, et l'OCT, l'autofluorescence et l'échographie aident alors, selon le consortium ODDS sur les drusens papillaires (2018).",
+      "diagnostics": [
+        {
+          "diagnostic": "Urgence hypertensive",
+          "argument": "Œdème papillaire",
+          "priseEnCharge": "Conduite clinique devant « Urgence hypertensive » (Œdème papillaire) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Il précède l'OCT et l'angiographie, que l'on réserve aux anomalies ou aux pertes de vision inexpliquées, selon l'AAO (PPP rétinopathie diabétique, 2024)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Rétinopathie hypertensive",
+          "argument": "Hémorragies rétiniennes",
+          "priseEnCharge": "Conduite clinique devant « Rétinopathie hypertensive » (Hémorragies rétiniennes) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Il précède l'OCT et l'angiographie, que l'on réserve aux anomalies ou aux pertes de vision inexpliquées, selon l'AAO (PPP rétinopathie diabétique, 2024)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Pseudo-œdème papillaire",
+          "argument": "Drusens papillaires enfouis",
+          "priseEnCharge": "Conduite clinique devant « Pseudo-œdème papillaire » (Drusens papillaires enfouis) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Il précède l'OCT et l'angiographie, que l'on réserve aux anomalies ou aux pertes de vision inexpliquées, selon l'AAO (PPP rétinopathie diabétique, 2024)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Fond d'œil",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On l'examine à chaque examen complet, selon l'AAO (PPP examen ophtalmologique complet de l'adulte, 2020), et devant une hypertension sévère ou une urgence hypertensive ou une hypertension chez le diabétique, selon les recommandations ESC 2024 sur l'hypertension.",
+        "positionnement": "Il précède l'OCT et l'angiographie, que l'on réserve aux anomalies ou aux pertes de vision inexpliquées, selon l'AAO (PPP rétinopathie diabétique, 2024).",
+        "referencePour": [
+          "Œdème papillaire"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "retentissement",
+          "complications",
+          "sortie"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Le segment postérieur révèle des signes d'hypertension, de diabète, d'infection, de vascularite et d'hypertension intracrânienne, selon l'AAO (PPP examen ophtalmologique complet de l'adulte, 2020).",
+        "avantageSelectif": "Il explore dans le même temps la papille, la macula et la périphérie rétinienne, au mieux à l'ophtalmoscope indirect ou à la lampe à fente avec une lentille, selon l'AAO (PPP examen ophtalmologique complet de l'adulte, 2020).",
+        "precautions": "Chez le patient à angle étroit, on dilate la pupille avec prudence, car la dilatation peut déclencher une crise de fermeture de l'angle, selon l'AAO (PPP fermeture primitive de l'angle, 2025).",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "rapide (< 24 h)",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Le fond d'œil ne montre ni hémorragie, ni exsudat, ni œdème papillaire, selon l'ESC (hypertension, 2024).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Papille pâle",
+          "signification": "Elle traduit une atteinte du nerf optique."
+        },
+        {
+          "anomalie": "Œdème papillaire",
+          "signification": "Il rend l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
+        },
+        {
+          "anomalie": "Hémorragie rétinienne",
+          "signification": "Elle oriente vers une rétinopathie diabétique ou hypertensive."
+        },
+        {
+          "anomalie": "Hémorragies rétiniennes",
+          "signification": "Elles rendent l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
+        },
+        {
+          "anomalie": "Drusens papillaires enfouis",
+          "signification": "Ils imitent un œdème papillaire, selon le consortium ODDS sur les drusens papillaires (2018)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Neuropathie optique",
+          "anomaliesQuiLeComposent": [
+            "Papille pâle"
+          ]
+        },
+        {
+          "syndrome": "Hypertension intracrânienne",
+          "anomaliesQuiLeComposent": [
+            "Œdème papillaire"
+          ]
+        },
+        {
+          "syndrome": "Rétinopathie hypertensive sévère",
+          "anomaliesQuiLeComposent": [
+            "Hémorragies rétiniennes",
+            "Œdème papillaire"
+          ]
+        },
+        {
+          "syndrome": "Rétinopathie hypertensive",
+          "anomaliesQuiLeComposent": [
+            "Œdème papillaire",
+            "Hémorragies rétiniennes"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Le fond d'œil observe la rétine, la papille et les vaisseaux à travers la pupille.",
+        "pourquoi": "Le segment postérieur montre directement les lésions de l'hypertension, du diabète et de l'hypertension intracrânienne, selon l'AAO (PPP examen ophtalmologique complet de l'adulte, 2020).",
+        "confusion": "Les drusens papillaires imitent un œdème papillaire, et l'OCT en profondeur aide à les reconnaître, selon le consortium ODDS sur les drusens papillaires (2018).",
+        "retenir": "Une pression artérielle supérieure ou égale à 180/110 mmHg (24,0/14,7 kPa) impose un fond d'œil, selon les recommandations ESC 2024 sur l'hypertension."
+      }
+    }
   ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Le fond d'œil observe la rétine, la papille et les vaisseaux à travers la pupille.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Un fond d'œil normal montre une papille aux bords nets, des vaisseaux réguliers et une macula sans hémorragie."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Hémorragies rétiniennes",
-     "description": "Elles rendent l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Œdème papillaire",
-     "description": "Il rend l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Drusens papillaires enfouis",
-     "description": "Ils imitent un œdème papillaire, selon le consortium ODDS sur les drusens papillaires (2018)."
-    }
-   ],
-   "seuils": [
-    "Des hémorragies, des exsudats ou un œdème papillaire rendent l'examen positif chez l'hypertendu, selon les recommandations ESC 2024 sur l'hypertension."
-   ],
-   "interpretation": "1. Le segment postérieur révèle des signes d'hypertension, de diabète, d'infection, de vascularite et d'hypertension intracrânienne, selon l'AAO (PPP examen ophtalmologique complet de l'adulte, 2020). C'est l'examen de référence pour le motif suivant : œdème papillaire. 2. Le tableau « Rétinopathie hypertensive sévère » associe hémorragies rétiniennes et œdème papillaire. 3. Il distingue mal des drusens papillaires enfouis d'un vrai œdème papillaire, et l'OCT, l'autofluorescence et l'échographie aident alors, selon le consortium ODDS sur les drusens papillaires (2018).",
-   "diagnostics": [
-    {
-     "diagnostic": "Urgence hypertensive",
-     "argument": "Œdème papillaire"
-    },
-    {
-     "diagnostic": "Rétinopathie hypertensive",
-     "argument": "Hémorragies rétiniennes"
-    },
-    {
-     "diagnostic": "Pseudo-œdème papillaire",
-     "argument": "Drusens papillaires enfouis"
-    }
-   ]
+  "glossaire": {
+    "AAO": "L'AAO est l'American Academy of Ophthalmology.",
+    "ESC": "L'ESC est la Société européenne de cardiologie.",
+    "OCT": "La tomographie par cohérence optique produit des coupes de la rétine par la lumière.",
+    "ODDS": "Le consortium ODDS est le groupe international d'étude des drusens papillaires.",
+    "PPP": "Un PPP est un guide de pratique clinique publié par l'AAO."
   }
- ],
- "glossaire": {
-  "AAO": "L'AAO est l'American Academy of Ophthalmology.",
-  "ESC": "L'ESC est la Société européenne de cardiologie.",
-  "OCT": "La tomographie par cohérence optique produit des coupes de la rétine par la lumière.",
-  "ODDS": "Le consortium ODDS est le groupe international d'étude des drusens papillaires.",
-  "PPP": "Un PPP est un guide de pratique clinique publié par l'AAO."
- }
 }

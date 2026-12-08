@@ -1,63 +1,148 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "L’EEG de sommeil enregistre l’activité électrique pendant au moins 30 minutes, hors préparation ; l’enregistrement prolongé dure davantage (Peltola et al., recommandations ILAE-IFCN 2023).",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Un EEG de sommeil normal montre les figures physiologiques du sommeil, sans potentiel épileptiforme."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Anomalies épileptiformes du sommeil",
+          "description": "Le tracé montre, pendant le sommeil, des pointes ou des pointes-ondes qui se détachent du rythme de fond ; elles soutiennent le diagnostic quand l'EEG de routine était normal, selon le guide NICE NG217 sur les épilepsies (2022)."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré de positivité : l'examen est positif s'il montre des potentiels épileptiformes intercritiques. Selon les recommandations ILAE-IFCN 2023 (Peltola et al.), l'enregistrement de sommeil dure au moins 30 minutes, hors préparation."
+      ],
+      "interpretation": "1. Le sommeil augmente la sensibilité de détection des anomalies épileptiformes par rapport à l’enregistrement de veille. C'est l'examen de référence pour le motif suivant : épilepsie à anomalies intermittentes. 2. Il reste intermittent et peut manquer des crises rares ; un EEG de sommeil normal n'exclut pas le diagnostic, et l'on peut ensuite envisager un EEG ambulatoire, selon le guide NICE NG217 sur les épilepsies (2022).",
+      "diagnostics": [
+        {
+          "diagnostic": "Épilepsie",
+          "argument": "Anomalies épileptiformes du sommeil",
+          "traitement": [
+            [
+              "Lévétiracétam",
+              "500 mg deux fois par jour, augmenté jusqu'à 1 000 à 1 500 mg deux fois par jour."
+            ],
+            [
+              "Lamotrigine",
+              "25 mg par jour, titration lente par paliers vers 100 à 200 mg par jour en une ou deux prises, jusqu'à 500 mg par jour si nécessaire (risque d'éruption cutanée grave)."
+            ],
+            [
+              "Valproate",
+              "À éviter chez la femme en âge d'avoir des enfants (risque de malformations et de troubles du neurodéveloppement)."
+            ]
+          ],
+          "sourceTraitement": "ILAE 2017 (Fisher et al.) ; NICE 2022 ; Ligue suisse contre l'épilepsie ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026 ; la lamotrigine à 500 mg/j dépasse l'entretien usuel de l'AIPS (200 à 400 mg/j).",
+          "priseEnCharge": "Prise en charge validée : Lévétiracétam (500 mg deux fois par jour, augmenté jusqu'à 1 000 à 1 500 mg deux fois par jour.) ; Lamotrigine (25 mg par jour, titration lente par paliers vers 100 à 200 mg par jour en une ou deux prises, jusqu'à 500 mg par jour si nécessaire (risque d'éruption cutanée grave).) ; Valproate (À éviter chez la femme en âge d'avoir des enfants (risque de malformations et de troubles du neurodéveloppement).)"
+        },
+        {
+          "diagnostic": "Crises nocturnes épileptiques",
+          "argument": "Pointes pendant le sommeil",
+          "priseEnCharge": "Conduite clinique devant « Crises nocturnes épileptiques » (Pointes pendant le sommeil) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Il remplace ou complète l’EEG standard quand celui-ci est négatif et que la suspicion clinique reste élevée) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "EEG de sommeil et EEG prolongé",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On le demande quand l’EEG standard est normal ou non concluant devant une forte suspicion d’épilepsie, surtout pour les crises nocturnes ou les syndromes à activation pendant le sommeil.",
+        "positionnement": "Il remplace ou complète l’EEG standard quand celui-ci est négatif et que la suspicion clinique reste élevée.",
+        "referencePour": [
+          "Épilepsie à anomalies intermittentes"
+        ],
+        "smarterMedicine": "« Ne pas pratiquer d’électroencéphalographie (EEG) pour les céphalées », selon Smarter Medicine, liste Top 5 de la Société Suisse de Neurologie (SSN, 2018).",
+        "visees": [
+          "diagnostique",
+          "etiologique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Le sommeil augmente la sensibilité de détection des anomalies épileptiformes par rapport à l’enregistrement de veille.",
+        "avantageSelectif": "Il capture des périodes plus longues et des stades de sommeil où les décharges sont plus fréquentes.",
+        "precautions": "On évite la privation de sommeil sévère chez les patients à haut risque de crises généralisées fréquentes.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Le sommeil n'active aucune anomalie épileptiforme, selon l'ILAE-IFCN (Tatum et al., 2022).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Pointes-ondes activées par le sommeil",
+          "signification": "Elles orientent vers une épilepsie généralisée ou focale."
+        },
+        {
+          "anomalie": "Fragmentation du sommeil",
+          "signification": "Elle oriente vers un trouble du sommeil."
+        },
+        {
+          "anomalie": "Anomalies épileptiformes du sommeil",
+          "signification": "Elles soutiennent le diagnostic quand l'EEG de routine était normal, selon le guide NICE NG217 sur les épilepsies (2022)."
+        },
+        {
+          "anomalie": "EEG de sommeil normal",
+          "signification": "Il n'exclut pas le diagnostic ; on peut ensuite envisager un EEG ambulatoire, selon le guide NICE NG217 sur les épilepsies (2022)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Épilepsie activée par le sommeil",
+          "anomaliesQuiLeComposent": [
+            "Pointes-ondes activées par le sommeil",
+            "Anomalies épileptiformes du sommeil"
+          ]
+        },
+        {
+          "syndrome": "Trouble du sommeil",
+          "anomaliesQuiLeComposent": [
+            "Fragmentation du sommeil"
+          ]
+        },
+        {
+          "syndrome": "Épilepsie à anomalies intermittentes",
+          "anomaliesQuiLeComposent": [
+            "Anomalies épileptiformes du sommeil"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "L’EEG de sommeil enregistre l’activité électrique pendant au moins 30 minutes, hors préparation ; l’enregistrement prolongé dure davantage (Peltola et al., recommandations ILAE-IFCN 2023).",
+        "pourquoi": "Le sommeil active les potentiels épileptiformes et augmente la probabilité de les capturer.",
+        "confusion": "Une décharge physiologique du sommeil (complexes K, fuseaux) peut imiter une anomalie, mais elle a une morphologie et une distribution caractéristiques.",
+        "retenir": "On le propose après un EEG standard normal quand la suspicion d’épilepsie reste forte."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "L’EEG de sommeil enregistre l’activité électrique pendant au moins 30 minutes, hors préparation ; l’enregistrement prolongé dure davantage (Peltola et al., recommandations ILAE-IFCN 2023).",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Un EEG de sommeil normal montre les figures physiologiques du sommeil, sans potentiel épileptiforme."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Anomalies épileptiformes du sommeil",
-     "description": "Le tracé montre, pendant le sommeil, des pointes ou des pointes-ondes qui se détachent du rythme de fond ; elles soutiennent le diagnostic quand l'EEG de routine était normal, selon le guide NICE NG217 sur les épilepsies (2022)."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré de positivité : l'examen est positif s'il montre des potentiels épileptiformes intercritiques. Selon les recommandations ILAE-IFCN 2023 (Peltola et al.), l'enregistrement de sommeil dure au moins 30 minutes, hors préparation."
-   ],
-   "interpretation": "1. Le sommeil augmente la sensibilité de détection des anomalies épileptiformes par rapport à l’enregistrement de veille. C'est l'examen de référence pour le motif suivant : épilepsie à anomalies intermittentes. 2. Il reste intermittent et peut manquer des crises rares ; un EEG de sommeil normal n'exclut pas le diagnostic, et l'on peut ensuite envisager un EEG ambulatoire, selon le guide NICE NG217 sur les épilepsies (2022).",
-   "diagnostics": [
-    {
-     "diagnostic": "Épilepsie",
-     "argument": "Anomalies épileptiformes du sommeil"
-    },
-    {
-     "diagnostic": "Crises nocturnes épileptiques",
-     "argument": "Pointes pendant le sommeil"
-    }
-   ]
+  "glossaire": {
+    "EEG": "Électroencéphalogramme : enregistrement de l’activité électrique cérébrale par électrodes de surface.",
+    "IFCN": "Fédération internationale de neurophysiologie clinique : elle publie les normes des potentiels évoqués et de la stimulation magnétique.",
+    "ILAE-IFCN": "Ligue internationale contre l’épilepsie et Fédération internationale de neurophysiologie clinique : elles ont publié en 2022 les normes de la vidéo-EEG.",
+    "NG217": "NG217 est le numéro du guide NICE sur les épilepsies.",
+    "NICE": "Le National Institute for Health and Care Excellence publie les recommandations cliniques britanniques."
   }
- ],
- "glossaire": {
-  "EEG": "Électroencéphalogramme : enregistrement de l’activité électrique cérébrale par électrodes de surface.",
-  "IFCN": "Fédération internationale de neurophysiologie clinique : elle publie les normes des potentiels évoqués et de la stimulation magnétique.",
-  "ILAE-IFCN": "Ligue internationale contre l’épilepsie et Fédération internationale de neurophysiologie clinique : elles ont publié en 2022 les normes de la vidéo-EEG.",
-  "NG217": "NG217 est le numéro du guide NICE sur les épilepsies.",
-  "NICE": "Le National Institute for Health and Care Excellence publie les recommandations cliniques britanniques."
- }
 }

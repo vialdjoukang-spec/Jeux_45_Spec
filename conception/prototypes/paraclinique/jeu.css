@@ -207,3 +207,21 @@ body:not([data-onglet=biologie]) #bioOutils{display:none}
 .fcli ol.les .lz b{color:#7a5b00;font-weight:700}
 .fcli ol.les .lz.mini{font-size:.8em;opacity:.85}
 @media (max-width:700px){.fcli ol.les .lz{grid-template-columns:1fr;gap:0}}
+
+/* ---------- Pôle 1 (08.12) : compensation de la barre commune #barre-vial (--barre-h) et infobulle strictement non bloquante ---------- */
+#cote{top:var(--barre-h,0px);bottom:0}
+#ouvrirCote{top:calc(var(--barre-h,0px) + 10px)!important}
+#scene{position:fixed;top:var(--barre-h,0px);bottom:0;left:var(--cote);right:0;height:calc(100vh - var(--barre-h,0px))}
+body[data-mode=pratique] #scene{right:360px}
+#pratique{top:var(--barre-h,0px)}
+#fen,#fdet{top:calc(var(--barre-h,0px) + 70px);max-height:calc(100vh - var(--barre-h,0px) - 90px)}
+#zoom{bottom:max(14px,env(safe-area-inset-bottom,0px) + 14px)}
+#bulle{pointer-events:none!important;user-select:none;width:auto;max-width:min(360px,44vw);max-height:min(300px,42vh);overflow:hidden;font-size:12px;line-height:1.36;padding:8px 11px}
+#bulle h4{font-size:12.5px;margin-bottom:4px}#bulle dl{grid-template-columns:96px 1fr;gap:3px 7px}#bulle dt{font-size:9.8px}
+#bulle .pied{margin-top:5px;padding-top:4px;font-size:10.8px}
+@media (max-width:760px){
+ #scene{left:0}
+ body[data-mode=pratique] #scene{right:0;bottom:58vh}
+ #fen,#fdet{top:calc(var(--barre-h,0px) + 50px)}
+ #bulle{max-width:calc(100vw - 20px);width:auto}
+}

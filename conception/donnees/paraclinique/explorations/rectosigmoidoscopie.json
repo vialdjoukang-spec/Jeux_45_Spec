@@ -1,67 +1,126 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "La rectosigmoïdoscopie explore le rectum et le sigmoïde avec un endoscope souple, sans parcourir tout le côlon.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'examen normal montre une muqueuse rectale et sigmoïdienne rose, lisse et vascularisée, sans juger du côlon d'amont."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Polype ou tumeur distale",
+          "description": "On voit une excroissance ou une masse de la muqueuse du rectum ou du sigmoïde ; on la biopsie, et une lésion distale peut s'accompagner d'une lésion proximale."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Rectite",
+          "description": "On voit une muqueuse rectale rouge, fragile ou ulcérée ; elle évoque une MICI ou une infection et appelle des biopsies."
+        }
+      ],
+      "seuils": [
+        "Aucun seuil chiffré propre à cet examen. En Suisse, l'article 12e lettre d de l'OPAS, dans sa teneur en vigueur depuis le 1er juillet 2025, rembourse comme méthodes de dépistage le test de sang occulte et la coloscopie, et non la seule rectosigmoïdoscopie ; selon l'ESGE 2020, la sigmoïdoscopie reste une option de dépistage primaire selon l'adhésion de la population et la capacité d'endoscopie."
+      ],
+      "interpretation": "1. Elle voit le rectum et le sigmoïde et permet des biopsies ou un geste distal, plus rapidement qu'une coloscopie totale, mais sans explorer le côlon d'amont. 2. Le tableau « Atteinte du côlon distal » associe rectite ou lésion sigmoïdienne et côlon d'amont non vu. 3. Elle ne voit pas le côlon d'amont. Un cancer ou un polype proximal échappent à l'examen, et l'ESGE 2020 rappelle que la participation à une sigmoïdoscopie de dépistage est souvent plus basse que pour le FIT.",
+      "diagnostics": [
+        {
+          "diagnostic": "Rectite ulcéreuse",
+          "argument": "Muqueuse rectale ulcérée",
+          "priseEnCharge": "Conduite clinique devant « Rectite ulcéreuse » (Muqueuse rectale ulcérée) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle ne remplace pas la coloscopie totale pour un dépistage remboursé en Suisse, ni après un FIT positif, où l'OPAS prévoit une coloscopie) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Cancer du rectum",
+          "argument": "Tumeur rectale",
+          "traitement": [
+            [
+              "Traitement néoadjuvant",
+              "Stratégie à vérifier dans l'ESMO 2025."
+            ],
+            [
+              "Chirurgie",
+              "À vérifier dans l'ESMO 2025."
+            ]
+          ],
+          "sourceTraitement": "ESMO 2025, cancer du rectum (fiche topographique auditée).",
+          "priseEnCharge": "Prise en charge validée : Traitement néoadjuvant (Stratégie à vérifier dans l'ESMO 2025.) ; Chirurgie (À vérifier dans l'ESMO 2025.)"
+        }
+      ],
+      "nom": "Rectosigmoïdoscopie",
+      "categorieModalite": "endoscopie",
+      "indications": {
+        "indicationClinique": "On peut la demander pour examiner le rectum et le sigmoïde lorsqu'une exploration distale suffit, ou, selon l'ESGE 2020, comme alternative de dépistage primaire selon les conditions locales. En Suisse, pour le dépistage organisé remboursé, on s'appuie sur le FIT ou la coloscopie totale, selon l'OPAS.",
+        "positionnement": "Elle ne remplace pas la coloscopie totale pour un dépistage remboursé en Suisse, ni après un FIT positif, où l'OPAS prévoit une coloscopie.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle voit le rectum et le sigmoïde et permet des biopsies ou un geste distal, plus rapidement qu'une coloscopie totale, mais sans explorer le côlon d'amont.",
+        "avantageSelectif": "Elle est plus courte et souvent plus simple à préparer qu'une coloscopie totale, ce qui peut convenir à une question limitée au côlon distal.",
+        "precautions": "On explique que l'examen n'explore pas tout le côlon. Pour un dépistage en Suisse, on suit l'OPAS : FIT ou coloscopie totale.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "L'examen normal montre une muqueuse rectale et sigmoïdienne rose, lisse et vascularisée, sans juger du côlon d'amont, selon l'ESGE 2020.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Lésion rectale ou sigmoïdienne",
+          "signification": "On la biopsie ; une lésion distale peut en cacher une proximale, selon l'ESGE 2020."
+        },
+        {
+          "anomalie": "Rectite",
+          "signification": "Elle évoque une MICI ou une infection et appelle des biopsies, selon l'ESGE 2020."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Atteinte du côlon distal",
+          "anomaliesQuiLeComposent": [
+            "Rectite ou lésion sigmoïdienne",
+            "Côlon d'amont non vu"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La rectosigmoïdoscopie explore le rectum et le sigmoïde avec un endoscope souple, sans parcourir tout le côlon.",
+        "pourquoi": "Une lésion distale, un saignement ou une inflammation du bas côlon se voient et peuvent être biopsiés.",
+        "confusion": "Un rectorragie fait penser à une lésion rectale, mais un cancer plus haut dans le côlon peut aussi saigner, et seule une coloscopie totale voit tout l'amont.",
+        "retenir": "En Suisse, le dépistage remboursé repose sur le FIT ou la coloscopie totale, pas sur la seule rectosigmoïdoscopie."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La rectosigmoïdoscopie explore le rectum et le sigmoïde avec un endoscope souple, sans parcourir tout le côlon.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'examen normal montre une muqueuse rectale et sigmoïdienne rose, lisse et vascularisée, sans juger du côlon d'amont."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Polype ou tumeur distale",
-     "description": "On voit une excroissance ou une masse de la muqueuse du rectum ou du sigmoïde ; on la biopsie, et une lésion distale peut s'accompagner d'une lésion proximale."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Rectite",
-     "description": "On voit une muqueuse rectale rouge, fragile ou ulcérée ; elle évoque une MICI ou une infection et appelle des biopsies."
-    }
-   ],
-   "seuils": [
-    "Aucun seuil chiffré propre à cet examen. En Suisse, l'article 12e lettre d de l'OPAS, dans sa teneur en vigueur depuis le 1er juillet 2025, rembourse comme méthodes de dépistage le test de sang occulte et la coloscopie, et non la seule rectosigmoïdoscopie ; selon l'ESGE 2020, la sigmoïdoscopie reste une option de dépistage primaire selon l'adhésion de la population et la capacité d'endoscopie."
-   ],
-   "interpretation": "1. Elle voit le rectum et le sigmoïde et permet des biopsies ou un geste distal, plus rapidement qu'une coloscopie totale, mais sans explorer le côlon d'amont. 2. Le tableau « Atteinte du côlon distal » associe rectite ou lésion sigmoïdienne et côlon d'amont non vu. 3. Elle ne voit pas le côlon d'amont. Un cancer ou un polype proximal échappent à l'examen, et l'ESGE 2020 rappelle que la participation à une sigmoïdoscopie de dépistage est souvent plus basse que pour le FIT.",
-   "diagnostics": [
-    {
-     "diagnostic": "Rectite ulcéreuse",
-     "argument": "Muqueuse rectale ulcérée"
-    },
-    {
-     "diagnostic": "Cancer du rectum",
-     "argument": "Tumeur rectale"
-    }
-   ]
+  "glossaire": {
+    "ESGE": "L'ESGE est la société européenne d'endoscopie digestive.",
+    "FIT": "Le FIT est le test immunologique fécal, qui dose l'hémoglobine humaine dans les selles.",
+    "MICI": "Les MICI sont les maladies inflammatoires chroniques de l'intestin, principalement la maladie de Crohn et la rectocolite hémorragique.",
+    "OPAS": "L'OPAS est l'ordonnance suisse sur les prestations de l'assurance des soins, qui fixe notamment le dépistage du cancer du côlon."
   }
- ],
- "glossaire": {
-  "ESGE": "L'ESGE est la société européenne d'endoscopie digestive.",
-  "FIT": "Le FIT est le test immunologique fécal, qui dose l'hémoglobine humaine dans les selles.",
-  "MICI": "Les MICI sont les maladies inflammatoires chroniques de l'intestin, principalement la maladie de Crohn et la rectocolite hémorragique.",
-  "OPAS": "L'OPAS est l'ordonnance suisse sur les prestations de l'assurance des soins, qui fixe notamment le dépistage du cancer du côlon."
- }
 }

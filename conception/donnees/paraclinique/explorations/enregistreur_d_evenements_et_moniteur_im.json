@@ -1,75 +1,162 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "L'enregistreur d'événements et le moniteur implantable prolongent la surveillance du rythme au-delà du Holter habituel.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "L'enregistrement montre un rythme sinusal au moment des symptômes, ce qui écarte une cause rythmique à cet épisode, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Asystolie au moment de la syncope",
+          "description": "Le tracé montre une pause sans QRS pendant la syncope ; elle pose le diagnostic de syncope rythmique et l'indication de stimulation, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Fibrillation auriculaire infraclinique",
+          "description": "Le moniteur détecte des épisodes irréguliers sans onde P, sans symptôme, après un AVC cryptogénique ; ils modifient la prévention secondaire."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Tachycardie ventriculaire",
+          "description": "Le tracé montre des QRS larges et rapides pendant un symptôme ; cette tachycardie impose une évaluation rythmologique, selon l'ESC (syncope, 2018)."
+        }
+      ],
+      "seuils": [
+        "Un trouble du rythme ou une pause documentés au moment d'un symptôme, ou une syncope avec un rythme enregistré, posent le diagnostic."
+      ],
+      "interpretation": "1. Il allonge la fenêtre d'enregistrement bien au-delà d'une semaine, ce que le Holter classique ne permet pas. 2. Le tableau « Syncope rythmique » associe asystolie au moment de la syncope, bloc paroxystique et tachycardie rapide. 3. Un moniteur implantable est un geste invasif minime, et un enregistreur externe dépend de l'observance du patient.",
+      "diagnostics": [
+        {
+          "diagnostic": "Syncope rythmique",
+          "argument": "Asystolie pendant la syncope",
+          "priseEnCharge": "Conduite clinique devant « Syncope rythmique » (Asystolie pendant la syncope) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On le réserve aux symptômes rares, après un Holter non contributif ou d'emblée lorsque la rareté des événements est évidente) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "AVC cryptogénique",
+          "argument": "Fibrillation auriculaire infraclinique",
+          "traitement": [
+            [
+              "Antiagrégation",
+              "300 mg le premier jour puis 100 mg/j [Tétrade, ESO 2021] ; l'anticoagulation empirique n'a pas fait mieux (NAVIGATE-ESUS, RESPECT-ESUS) ; posologie à vérifier dans l'AIPS (Swissmedic)."
+            ],
+            [
+              "Recherche prolongée de FA",
+              "Une FA découverte impose l'anticoagulation [Int J Stroke 2023 ; Tétrade, ESO 2021]."
+            ],
+            [
+              "Fermeture du foramen ovale perméable",
+              "Elle se discute quand le foramen ovale semble causal, après la recherche de FA [Int J Stroke 2023]."
+            ]
+          ],
+          "sourceTraitement": "Curr Treat Options Cardiovasc Med 2019 (PMID 31792625, doi 10.1007/s11936-019-0786-4) ; Int J Stroke 2023 (PMID 36050817, doi 10.1177/17474930221124412) ; ESO 2021 (fiche Tétrade)",
+          "priseEnCharge": "Prise en charge validée : Antiagrégation (300 mg le premier jour puis 100 mg/j [Tétrade, ESO 2021] ; l'anticoagulation empirique n'a pas fait mieux (NAVIGATE-ESUS, RESPECT-ESUS) ; posologie à vérifier dans l'AIPS (Swissmedic).) ; Recherche prolongée de FA (Une FA découverte impose l'anticoagulation [Int J Stroke 2023 ; Tétrade, ESO 2021].) ; Fermeture du foramen ovale perméable (Elle se discute quand le foramen ovale semble causal, après la recherche de FA [Int J Stroke 2023].)"
+        },
+        {
+          "diagnostic": "Bloc paroxystique",
+          "argument": "Pause au moment du symptôme",
+          "priseEnCharge": "Conduite clinique devant « Bloc paroxystique » (Pause au moment du symptôme) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On le réserve aux symptômes rares, après un Holter non contributif ou d'emblée lorsque la rareté des événements est évidente) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Enregistreur d'événements et moniteur implantable (loop recorder)",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On le demande lorsque les malaises ou les palpitations sont trop rares pour un Holter de quelques jours, afin d'enregistrer le rythme sur une période plus longue, y compris avec un moniteur implantable.",
+        "positionnement": "On le réserve aux symptômes rares, après un Holter non contributif ou d'emblée lorsque la rareté des événements est évidente.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Il allonge la fenêtre d'enregistrement bien au-delà d'une semaine, ce que le Holter classique ne permet pas.",
+        "avantageSelectif": "Le moniteur implantable peut surveiller le rythme pendant des mois et capter une syncope isolée.",
+        "precautions": "L'enregistrement lui-même n'utilise pas de rayonnements ionisants ; l'implantation d'un moniteur se fait sous anesthésie locale et comporte un faible risque d'infection ou d'hématome.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Une syncope enregistrée en rythme sinusal écarte un mécanisme arythmique, selon les recommandations de l'ESC sur la syncope (Brignole et al., 2018).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Asystolie au moment de la syncope",
+          "signification": "Une pause enregistrée pendant la syncope pose le diagnostic de syncope rythmique et l'indication de stimulation, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "anomalie": "Rythme sinusal pendant la syncope",
+          "signification": "Un rythme normal pendant la syncope écarte une cause rythmique, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "anomalie": "Fibrillation auriculaire infraclinique",
+          "signification": "Des épisodes de fibrillation auriculaire détectés après un AVC cryptogénique modifient la prévention secondaire."
+        },
+        {
+          "anomalie": "Tachycardie ventriculaire",
+          "signification": "Une tachycardie ventriculaire enregistrée pendant un symptôme impose une évaluation rythmologique, selon l'ESC (syncope, 2018)."
+        },
+        {
+          "anomalie": "Arythmie au moment du symptôme",
+          "signification": "Elle pose le diagnostic, selon les recommandations de l'ESC sur la syncope (Brignole et al., 2018)."
+        },
+        {
+          "anomalie": "Pause pendant une syncope",
+          "signification": "Elle pose le diagnostic de syncope arythmique, selon les recommandations de l'ESC sur la syncope (Brignole et al., 2018)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Syncope rythmique",
+          "anomaliesQuiLeComposent": [
+            "Asystolie au moment de la syncope",
+            "Bloc paroxystique",
+            "Tachycardie rapide"
+          ]
+        },
+        {
+          "syndrome": "Syncope arythmique",
+          "anomaliesQuiLeComposent": [
+            "Arythmie au moment du symptôme",
+            "Pause pendant une syncope"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "L'enregistreur d'événements et le moniteur implantable prolongent la surveillance du rythme au-delà du Holter habituel.",
+        "pourquoi": "Une syncope rare peut enfin tomber pendant la période d'enregistrement et révéler une pause ou une tachycardie.",
+        "confusion": "Un Holter de 24 heures rassurant n'exclut pas une cause rythmique si les malaises sont mensuels.",
+        "retenir": "On allonge l'enregistrement quand les symptômes sont rares, pas d'emblée chez tout patient."
+      }
+    }
   ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "L'enregistreur d'événements et le moniteur implantable prolongent la surveillance du rythme au-delà du Holter habituel.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "L'enregistrement montre un rythme sinusal au moment des symptômes, ce qui écarte une cause rythmique à cet épisode, selon l'ESC (syncope, 2018)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Asystolie au moment de la syncope",
-     "description": "Le tracé montre une pause sans QRS pendant la syncope ; elle pose le diagnostic de syncope rythmique et l'indication de stimulation, selon l'ESC (syncope, 2018)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Fibrillation auriculaire infraclinique",
-     "description": "Le moniteur détecte des épisodes irréguliers sans onde P, sans symptôme, après un AVC cryptogénique ; ils modifient la prévention secondaire."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Tachycardie ventriculaire",
-     "description": "Le tracé montre des QRS larges et rapides pendant un symptôme ; cette tachycardie impose une évaluation rythmologique, selon l'ESC (syncope, 2018)."
-    }
-   ],
-   "seuils": [
-    "Un trouble du rythme ou une pause documentés au moment d'un symptôme, ou une syncope avec un rythme enregistré, posent le diagnostic."
-   ],
-   "interpretation": "1. Il allonge la fenêtre d'enregistrement bien au-delà d'une semaine, ce que le Holter classique ne permet pas. 2. Le tableau « Syncope rythmique » associe asystolie au moment de la syncope, bloc paroxystique et tachycardie rapide. 3. Un moniteur implantable est un geste invasif minime, et un enregistreur externe dépend de l'observance du patient.",
-   "diagnostics": [
-    {
-     "diagnostic": "Syncope rythmique",
-     "argument": "Asystolie pendant la syncope"
-    },
-    {
-     "diagnostic": "AVC cryptogénique",
-     "argument": "Fibrillation auriculaire infraclinique"
-    },
-    {
-     "diagnostic": "Bloc paroxystique",
-     "argument": "Pause au moment du symptôme"
-    }
-   ]
+  "glossaire": {
+    "AVC": "Accident vasculaire cérébral.",
+    "ESC": "Société européenne de cardiologie, qui publie les recommandations européennes de pratique.",
+    "QRS": "Complexe de dépolarisation ventriculaire"
   }
- ],
- "glossaire": {
-  "AVC": "Accident vasculaire cérébral.",
-  "ESC": "Société européenne de cardiologie, qui publie les recommandations européennes de pratique.",
-  "QRS": "Complexe de dépolarisation ventriculaire"
- }
 }

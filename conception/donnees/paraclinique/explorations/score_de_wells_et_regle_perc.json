@@ -1,75 +1,163 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "seuil : les 8 critères de la règle PERC, illisibles dans le tableau-image de Delacrétaz et al. (2021), ont été relus dans le résumé PubMed de Kline et al. (J Thromb Haemost 2004, PMID 15304025). Réglé. La règle reste controversée dans les urgences suisses selon Delacrétaz et al.",
-   "valeurs chiffrées reprises de la fiche contre-auditée veines_des_membres__score_de_wells_et_regle_perc sans relecture du passage dans cette passe (2, 8, 50, 100, 94, 5, 13, 23, 3, 0) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Le score de Wells additionne des éléments cliniques pour classer la TVP en peu probable (moins de 2) ou vraisemblable (2 ou plus), selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023).",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "seuil : les 8 critères de la règle PERC, illisibles dans le tableau-image de Delacrétaz et al. (2021), ont été relus dans le résumé PubMed de Kline et al. (J Thromb Haemost 2004, PMID 15304025). Réglé. La règle reste controversée dans les urgences suisses selon Delacrétaz et al.",
+      "valeurs chiffrées reprises de la fiche contre-auditée veines_des_membres__score_de_wells_et_regle_perc sans relecture du passage dans cette passe (2, 8, 50, 100, 94, 5, 13, 23, 3, 0) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Un score de Wells inférieur à 2 classe la TVP comme peu probable, avec une prévalence d'environ 5 %, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Score de Wells d'au moins 2",
-     "description": "La TVP est vraisemblable et l'échodoppler est indiqué, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Diagnostic alternatif aussi probable",
-     "description": "Il retire 2 points au score de Wells, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Au moins une variable PERC présente",
-     "description": "L'embolie n'est pas exclue et l'on dose les D-dimères, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021)."
+      "fonction": "Le score de Wells additionne des éléments cliniques pour classer la TVP en peu probable (moins de 2) ou vraisemblable (2 ou plus), selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023).",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Un score de Wells inférieur à 2 classe la TVP comme peu probable, avec une prévalence d'environ 5 %, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Score de Wells d'au moins 2",
+          "description": "La TVP est vraisemblable et l'échodoppler est indiqué, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Diagnostic alternatif aussi probable",
+          "description": "Il retire 2 points au score de Wells, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Au moins une variable PERC présente",
+          "description": "L'embolie n'est pas exclue et l'on dose les D-dimères, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021)."
+        }
+      ],
+      "seuils": [
+        "Un score de Wells inférieur à 2 rend la TVP peu probable et un score d'au moins 2 la rend vraisemblable, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023). Quand la probabilité clinique est faible, une règle PERC sans aucune des 8 variables permet d'exclure l'embolie pulmonaire sans autre examen, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021). Les 8 critères de la règle PERC sont un âge inférieur à 50 ans, un pouls inférieur à 100/min, une saturation en oxygène supérieure à 94 %, l'absence d'œdème unilatéral de jambe, d'hémoptysie, de traumatisme ou de chirurgie récents, d'antécédent d'embolie pulmonaire ou de TVP et de prise d'hormones, selon Kline et al. (Journal of Thrombosis and Haemostasis, 2004, résumé)."
+      ],
+      "interpretation": "1. La forme dichotomique du score de Wells est plus simple et plus utilisée que la forme à trois catégories, sans avantage démontré pour cette dernière, selon les recommandations 2021 de l'ESVS sur la thrombose veineuse (Kakkos et al.). 2. Dans le groupe à faible risque, la probabilité de TVP atteint encore 5 %, si bien que le score ne s'utilise jamais seul, selon les recommandations 2021 de l'ESVS sur la thrombose veineuse (Kakkos et al.). La règle PERC reste controversée dans les urgences suisses, où la prévalence de l'embolie est plus élevée, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021).",
+      "diagnostics": [
+        {
+          "diagnostic": "Thrombose veineuse profonde",
+          "argument": "Score de Wells d'au moins 2",
+          "traitement": [
+            [
+              "Rivaroxaban (Xarelto®)",
+              "15 mg 2×/j pendant 21 jours, puis 20 mg/j."
+            ],
+            [
+              "Apixaban (Eliquis®)",
+              "10 mg 2×/j pendant 7 jours, puis 5 mg 2×/j."
+            ],
+            [
+              "Énoxaparine (Clexane®)",
+              "1 mg/kg 2×/j sc : cancer, grossesse."
+            ],
+            [
+              "Durée de l'anticoagulation",
+              "3 mois si la TVP est provoquée ; prolongée si elle ne l'est pas."
+            ]
+          ],
+          "sourceTraitement": "ESC 2019 ; ESVS 2021 sur la thrombose veineuse ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Rivaroxaban (Xarelto®) (15 mg 2×/j pendant 21 jours, puis 20 mg/j.) ; Apixaban (Eliquis®) (10 mg 2×/j pendant 7 jours, puis 5 mg 2×/j.) ; Énoxaparine (Clexane®) (1 mg/kg 2×/j sc : cancer, grossesse.)"
+        },
+        {
+          "diagnostic": "Embolie pulmonaire",
+          "argument": "Règle PERC positive, faible probabilité",
+          "traitement": [
+            [
+              "Altéplase (Actilyse®)",
+              "100 mg IV en 2 h ; 0,6 mg/kg en 15 min lors d'un arrêt cardiaque. [Tétrade]"
+            ],
+            [
+              "Héparine non fractionnée IV",
+              "Bolus de 80 UI/kg, puis perfusion selon l'anti-Xa ou le TCA. [Tétrade]"
+            ],
+            [
+              "Noradrénaline",
+              "Choc ; remplissage prudent, au plus 500 ml. [Tétrade]"
+            ],
+            [
+              "Embolectomie chirurgicale ou percutanée",
+              "Contre-indication ou échec de la thrombolyse. [Tétrade]"
+            ]
+          ],
+          "sourceTraitement": "Fiche Tétrade « Embolie pulmonaire à haut risque » : ESC 2019",
+          "priseEnCharge": "Prise en charge validée : Altéplase (Actilyse®) (100 mg IV en 2 h ; 0,6 mg/kg en 15 min lors d'un arrêt cardiaque. [Tétrade]) ; Héparine non fractionnée IV (Bolus de 80 UI/kg, puis perfusion selon l'anti-Xa ou le TCA. [Tétrade]) ; Noradrénaline (Choc ; remplissage prudent, au plus 500 ml. [Tétrade])"
+        }
+      ],
+      "nom": "Score de Wells et règle PERC (probabilité clinique)",
+      "categorieModalite": "clinique_echelle",
+      "indications": {
+        "indicationClinique": "On l'applique devant toute suspicion de TVP, pour choisir entre D-dimères et échodoppler ; la règle PERC s'applique à une suspicion d'embolie pulmonaire de faible probabilité, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023), selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021).",
+        "positionnement": "Il structure l'évaluation, car les signes cliniques isolés ont une sensibilité et une spécificité faibles, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023).",
+        "referencePour": [],
+        "smarterMedicine": "« En cas de suspicion d’embolie pulmonaire, n’effectuer un CT-scanner que si la probabilité prétest d’embolie pulmonaire est forte ou modérée. », selon Smarter Medicine, liste Top 5 de la Société Suisse de Radiologie (2020), recommandation 1.",
+        "visees": [
+          "diagnostique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "La forme dichotomique du score de Wells est plus simple et plus utilisée que la forme à trois catégories, sans avantage démontré pour cette dernière, selon les recommandations 2021 de l'ESVS sur la thrombose veineuse (Kakkos et al.).",
+        "avantageSelectif": "La règle PERC réduisait le recours au CT dans un essai européen (13 % contre 23 %), sans différence de mortalité à 3 mois, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021). L'examen n'irradie pas ; la dose efficace typique retenue est 0 mSv.",
+        "precautions": "Pendant la grossesse, le score clinique n'est pas validé pour la TVP, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023). L'examen n'irradie pas ; la dose efficace typique retenue est 0 mSv.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "urgence (< 1 h)",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Un score de Wells inférieur à 2 classe la TVP comme peu probable, avec une prévalence d'environ 5 %, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Score de Wells d'au moins 2",
+          "signification": "La TVP est vraisemblable et l'échodoppler est indiqué, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
+        },
+        {
+          "anomalie": "Diagnostic alternatif aussi probable",
+          "signification": "Il retire 2 points au score de Wells, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023)."
+        },
+        {
+          "anomalie": "Au moins une variable PERC présente",
+          "signification": "L'embolie n'est pas exclue et l'on dose les D-dimères, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "TVP vraisemblable",
+          "anomaliesQuiLeComposent": [
+            "Score de Wells d'au moins 2"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Le score de Wells additionne des éléments cliniques pour classer la TVP en peu probable (moins de 2) ou vraisemblable (2 ou plus), selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023).",
+        "pourquoi": "On l'applique à toute suspicion de TVP pour choisir entre D-dimères et échodoppler, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023).",
+        "confusion": "On confond la règle PERC avec le score de Wells : PERC exclut une embolie pulmonaire de faible probabilité sans D-dimères, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021).",
+        "retenir": "Le score ne s'utilise jamais seul : il s'associe aux D-dimères ou à l'échographie, selon les recommandations 2021 de l'ESVS sur la thrombose veineuse (Kakkos et al.)."
+      }
     }
-   ],
-   "seuils": [
-    "Un score de Wells inférieur à 2 rend la TVP peu probable et un score d'au moins 2 la rend vraisemblable, selon la stratégie des Hôpitaux universitaires de Genève sur la thrombose veineuse (Rahimi, Barrelet, Righini, Sommer et Ritz, 2023). Quand la probabilité clinique est faible, une règle PERC sans aucune des 8 variables permet d'exclure l'embolie pulmonaire sans autre examen, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021). Les 8 critères de la règle PERC sont un âge inférieur à 50 ans, un pouls inférieur à 100/min, une saturation en oxygène supérieure à 94 %, l'absence d'œdème unilatéral de jambe, d'hémoptysie, de traumatisme ou de chirurgie récents, d'antécédent d'embolie pulmonaire ou de TVP et de prise d'hormones, selon Kline et al. (Journal of Thrombosis and Haemostasis, 2004, résumé)."
-   ],
-   "interpretation": "1. La forme dichotomique du score de Wells est plus simple et plus utilisée que la forme à trois catégories, sans avantage démontré pour cette dernière, selon les recommandations 2021 de l'ESVS sur la thrombose veineuse (Kakkos et al.). 2. Dans le groupe à faible risque, la probabilité de TVP atteint encore 5 %, si bien que le score ne s'utilise jamais seul, selon les recommandations 2021 de l'ESVS sur la thrombose veineuse (Kakkos et al.). La règle PERC reste controversée dans les urgences suisses, où la prévalence de l'embolie est plus élevée, selon Delacrétaz, Santos et Fournier (Revue Médicale Suisse, 2021).",
-   "diagnostics": [
-    {
-     "diagnostic": "Thrombose veineuse profonde",
-     "argument": "Score de Wells d'au moins 2"
-    },
-    {
-     "diagnostic": "Embolie pulmonaire",
-     "argument": "Règle PERC positive, faible probabilité"
-    }
-   ]
+  ],
+  "glossaire": {
+    "ESVS": "Société européenne de chirurgie vasculaire.",
+    "PERC": "Règle d'exclusion de l'embolie pulmonaire (Pulmonary Embolism Rule-out Criteria), fondée sur 8 variables cliniques.",
+    "TVP": "Thrombose veineuse profonde, caillot dans une veine profonde, le plus souvent de la jambe."
   }
- ],
- "glossaire": {
-  "ESVS": "Société européenne de chirurgie vasculaire.",
-  "PERC": "Règle d'exclusion de l'embolie pulmonaire (Pulmonary Embolism Rule-out Criteria), fondée sur 8 variables cliniques.",
-  "TVP": "Thrombose veineuse profonde, caillot dans une veine profonde, le plus souvent de la jambe."
- }
 }

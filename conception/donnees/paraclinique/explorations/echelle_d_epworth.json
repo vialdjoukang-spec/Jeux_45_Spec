@@ -1,76 +1,144 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée sommeil_et_vigilance__echelle_d_epworth sans relecture du passage dans cette passe (10, 5, 15, 30, 0, 24) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "L’échelle d’Epworth est un questionnaire où le patient estime sa tendance à s’assoupir dans des situations de la vie quotidienne.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée sommeil_et_vigilance__echelle_d_epworth sans relecture du passage dans cette passe (10, 5, 15, 30, 0, 24) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Selon Johns (1991), le score va de 0 à 24 ; selon la SSSSC (2020), un score de 10 ou moins ne signale pas de somnolence diurne excessive."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Score supérieur à 10",
-     "description": "Selon la SSSSC (2020), il indique une somnolence diurne."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Score de 15 ou plus",
-     "description": "Selon la SSSSC (2017), s’il n’est pas maîtrisé, il fait adresser le patient à un centre accrédité pour la conduite."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Score bas malgré des accidents",
-     "description": "Selon la SSSSC (2017), un score bas n’exclut pas une somnolence pertinente au volant."
+      "fonction": "L’échelle d’Epworth est un questionnaire où le patient estime sa tendance à s’assoupir dans des situations de la vie quotidienne.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Selon Johns (1991), le score va de 0 à 24 ; selon la SSSSC (2020), un score de 10 ou moins ne signale pas de somnolence diurne excessive."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Score supérieur à 10",
+          "description": "Selon la SSSSC (2020), il indique une somnolence diurne."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Score de 15 ou plus",
+          "description": "Selon la SSSSC (2017), s’il n’est pas maîtrisé, il fait adresser le patient à un centre accrédité pour la conduite."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Score bas malgré des accidents",
+          "description": "Selon la SSSSC (2017), un score bas n’exclut pas une somnolence pertinente au volant."
+        }
+      ],
+      "seuils": [
+        "Un score d’Epworth supérieur à 10 est un indicateur de somnolence diurne ; la SSSSC l’utilise, avec un index d’apnées-hypopnées supérieur à 5 par heure, dans la définition épidémiologique du syndrome (SSSSC, 2020 ; SSSSC, 2017). Un score d’au moins 15, ou un index d’apnées-hypopnées supérieur à 30 par heure, non maîtrisé, doit faire adresser le patient à un centre accrédité pour préciser la somnolence, notamment par un test de maintien de l’éveil (SSSSC, 2017)."
+      ],
+      "interpretation": "1. Elle résume, en un score unique, la tendance déclarée à s’assoupir dans des situations quotidiennes, ce qu’un index d’apnées-hypopnées ne reflète pas (SSSSC, 2020 ; SSSSC, 2017). 2. Le tableau « Somnolence diurne excessive » associe score supérieur à 10 et assoupissements en situation passive. 3. La somnolence est mal corrélée à l’index d’apnées-hypopnées, et un score normal n’élimine pas un trouble du sommeil (SSSSC, 2020). Les questionnaires standardisés, dont cette échelle, ne permettent pas une décision définitive d’aptitude à la conduite (SSSSC, 2017).",
+      "diagnostics": [
+        {
+          "diagnostic": "Apnées obstructives du sommeil",
+          "argument": "Score supérieur à 10",
+          "traitement": [
+            [
+              "Pression positive continue",
+              "Appareil autopiloté, réglé selon le télésuivi."
+            ],
+            [
+              "Orthèse d'avancée mandibulaire",
+              "Alternative dans les formes légères à modérées."
+            ],
+            [
+              "Réduction pondérale et éviction de l'alcool le soir",
+              "Mesures associées dans tous les cas."
+            ]
+          ],
+          "sourceTraitement": "AASM 2017 sur le diagnostic ; ERS 2021 sur la prise en charge ; Société suisse de pneumologie, recommandations sur les apnées du sommeil.",
+          "priseEnCharge": "Prise en charge validée : Pression positive continue (Appareil autopiloté, réglé selon le télésuivi.) ; Orthèse d'avancée mandibulaire (Alternative dans les formes légères à modérées.) ; Réduction pondérale et éviction de l'alcool le soir (Mesures associées dans tous les cas.)"
+        },
+        {
+          "diagnostic": "Narcolepsie",
+          "argument": "Score supérieur à 10",
+          "priseEnCharge": "Conduite clinique devant « Narcolepsie » (Score supérieur à 10) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle ne remplace ni l’anamnèse ni un enregistrement nocturne pour diagnostiquer des apnées-hypopnées, et elle ne tranche pas à elle seule l’aptitude à la condui) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Manque de sommeil chronique",
+          "argument": "Score élevé",
+          "priseEnCharge": "Conduite clinique devant « Manque de sommeil chronique » (Score élevé) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Elle ne remplace ni l’anamnèse ni un enregistrement nocturne pour diagnostiquer des apnées-hypopnées, et elle ne tranche pas à elle seule l’aptitude à la condui) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Échelle d'Epworth",
+      "categorieModalite": "clinique_echelle",
+      "indications": {
+        "indicationClinique": "On la demande pour quantifier une somnolence diurne devant une suspicion d’apnées-hypopnées ou un autre trouble de la vigilance, et pour suivre son évolution. Elle n’est qu’un instrument de dépistage utile, et ne suffit pas à juger définitivement de l’aptitude à la conduite (SSSSC, 2017).",
+        "positionnement": "Elle ne remplace ni l’anamnèse ni un enregistrement nocturne pour diagnostiquer des apnées-hypopnées, et elle ne tranche pas à elle seule l’aptitude à la conduite (SSSSC, 2020 ; SSSSC, 2017).",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "retentissement"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle résume, en un score unique, la tendance déclarée à s’assoupir dans des situations quotidiennes, ce qu’un index d’apnées-hypopnées ne reflète pas (SSSSC, 2020 ; SSSSC, 2017).",
+        "avantageSelectif": "Elle est brève, standardisée et largement utilisée en Suisse, y compris dans les études de prévalence de Lausanne (SSSSC, 2020).",
+        "precautions": "L’examen n’irradie pas. On l’interprète avec la clinique : un score élevé oriente, un score bas n’exclut pas une somnolence pertinente au volant (SSSSC, 2017).",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Selon Johns (1991), le score va de 0 à 24 ; selon la SSSSC (2020), un score de 10 ou moins ne signale pas de somnolence diurne excessive.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Score supérieur à 10",
+          "signification": "Selon la SSSSC (2020), il indique une somnolence diurne."
+        },
+        {
+          "anomalie": "Score de 15 ou plus",
+          "signification": "Selon la SSSSC (2017), s’il n’est pas maîtrisé, il fait adresser le patient à un centre accrédité pour la conduite."
+        },
+        {
+          "anomalie": "Score bas malgré des accidents",
+          "signification": "Selon la SSSSC (2017), un score bas n’exclut pas une somnolence pertinente au volant."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Somnolence diurne excessive",
+          "anomaliesQuiLeComposent": [
+            "Score supérieur à 10",
+            "Assoupissements en situation passive"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "L’échelle d’Epworth est un questionnaire où le patient estime sa tendance à s’assoupir dans des situations de la vie quotidienne.",
+        "pourquoi": "Elle quantifie une somnolence diurne déclarée, souvent associée aux apnées-hypopnées, mais mal corrélée à l’index horaire.",
+        "confusion": "On la prend pour un test d’aptitude à la conduite : un score supérieur à 10 alerte, mais la décision repose sur l’évaluation clinique et, au besoin, sur un test de maintien de l’éveil.",
+        "retenir": "Un score supérieur à 10 indique une somnolence ; à partir de 15, ou si l’index d’apnées dépasse 30 par heure, on discute un avis spécialisé."
+      }
     }
-   ],
-   "seuils": [
-    "Un score d’Epworth supérieur à 10 est un indicateur de somnolence diurne ; la SSSSC l’utilise, avec un index d’apnées-hypopnées supérieur à 5 par heure, dans la définition épidémiologique du syndrome (SSSSC, 2020 ; SSSSC, 2017). Un score d’au moins 15, ou un index d’apnées-hypopnées supérieur à 30 par heure, non maîtrisé, doit faire adresser le patient à un centre accrédité pour préciser la somnolence, notamment par un test de maintien de l’éveil (SSSSC, 2017)."
-   ],
-   "interpretation": "1. Elle résume, en un score unique, la tendance déclarée à s’assoupir dans des situations quotidiennes, ce qu’un index d’apnées-hypopnées ne reflète pas (SSSSC, 2020 ; SSSSC, 2017). 2. Le tableau « Somnolence diurne excessive » associe score supérieur à 10 et assoupissements en situation passive. 3. La somnolence est mal corrélée à l’index d’apnées-hypopnées, et un score normal n’élimine pas un trouble du sommeil (SSSSC, 2020). Les questionnaires standardisés, dont cette échelle, ne permettent pas une décision définitive d’aptitude à la conduite (SSSSC, 2017).",
-   "diagnostics": [
-    {
-     "diagnostic": "Apnées obstructives du sommeil",
-     "argument": "Score supérieur à 10"
-    },
-    {
-     "diagnostic": "Narcolepsie",
-     "argument": "Score supérieur à 10"
-    },
-    {
-     "diagnostic": "Manque de sommeil chronique",
-     "argument": "Score élevé"
-    }
-   ]
+  ],
+  "glossaire": {
+    "SSSSC": "La SSSSC, ou Swiss Society for Sleep Research, Sleep Medicine and Chronobiology, est la société suisse de recherche sur le sommeil, de médecine du sommeil et de chronobiologie."
   }
- ],
- "glossaire": {
-  "SSSSC": "La SSSSC, ou Swiss Society for Sleep Research, Sleep Medicine and Chronobiology, est la société suisse de recherche sur le sommeil, de médecine du sommeil et de chronobiologie."
- }
 }

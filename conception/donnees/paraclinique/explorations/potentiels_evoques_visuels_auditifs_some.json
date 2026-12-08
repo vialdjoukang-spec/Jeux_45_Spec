@@ -1,72 +1,178 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "Les potentiels évoqués enregistrent une réponse électrique à une stimulation sensorielle ; les PEM évaluent la voie motrice par stimulation magnétique (Groppa et al., IFCN 2012).",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Des potentiels évoqués normaux ont des latences et des amplitudes dans les normes du laboratoire."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Latence P100 allongée",
+          "description": "L'onde positive P100 du PEV arrive plus tard que la norme du laboratoire ou que l'autre œil ; elle signe un ralentissement de la conduction visuelle."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Conduction corticomotrice ralentie",
+          "description": "Le temps de conduction motrice centrale, mesuré par stimulation magnétique du cortex, est allongé ; il traduit une atteinte de la voie pyramidale, selon le rapport IFCN de Groppa et al. (Clin Neurophysiol, 2012)."
+        }
+      ],
+      "seuils": [
+        "Une latence P100 allongée au-delà des normes du laboratoire, ou une asymétrie entre les deux yeux, signe un ralentissement de la conduction visuelle."
+      ],
+      "interpretation": "1. Ils mesurent objectivement la conduction dans des voies spécifiques que l’examen clinique peut sous-estimer. C'est l'examen de référence pour les motifs suivants : névrite optique (PEV) ; atteinte des voies somesthésiques (PES). 2. Ils ne localisent pas la lésion avec précision anatomique et sont influencés par la coopération et la température.",
+      "diagnostics": [
+        {
+          "diagnostic": "Névrite optique",
+          "argument": "Latence P100 allongée",
+          "traitement": [
+            [
+              "Méthylprednisolone",
+              "1 g par jour IV pendant 3 jours : la récupération est plus rapide, sans gain final."
+            ],
+            [
+              "Avis neurologique",
+              "Pour le traitement de fond si une sclérose en plaques est probable."
+            ]
+          ],
+          "sourceTraitement": "ONTT (Beck, N Engl J Med 1992) ; Petzold, Lancet Neurol 2022;21:1120 (critères diagnostiques) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Méthylprednisolone (1 g par jour IV pendant 3 jours : la récupération est plus rapide, sans gain final.) ; Avis neurologique (Pour le traitement de fond si une sclérose en plaques est probable.)"
+        },
+        {
+          "diagnostic": "Sclérose en plaques",
+          "argument": "Latence P100 allongée",
+          "traitement": [
+            [
+              "Méthylprednisolone",
+              "1 g par voie intraveineuse par jour pendant 3 à 5 jours pour une poussée invalidante."
+            ],
+            [
+              "Traitement de fond",
+              "Diméthylfumarate 240 mg deux fois par jour, ou ocrélizumab 600 mg par voie intraveineuse tous les 6 mois, selon l'activité."
+            ]
+          ],
+          "sourceTraitement": "Thompson et al., Lancet Neurol 2018 (critères de McDonald 2017) ; ECTRIMS/EAN 2018 ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Méthylprednisolone (1 g par voie intraveineuse par jour pendant 3 à 5 jours pour une poussée invalidante.) ; Traitement de fond (Diméthylfumarate 240 mg deux fois par jour, ou ocrélizumab 600 mg par voie intraveineuse tous les 6 mois, selon l'activité.)"
+        },
+        {
+          "diagnostic": "Atteinte du faisceau pyramidal",
+          "argument": "Conduction corticomotrice ralentie",
+          "priseEnCharge": "Conduite clinique devant « Atteinte du faisceau pyramidal » (Conduction corticomotrice ralentie) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Ils complètent l’IRM en quantifiant le retentissement fonctionnel d’une lésion des voies) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Potentiels évoqués visuels, auditifs, somesthésiques, moteurs",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On les demande pour objectiver une atteinte visuelle (PEV), auditive (PEA) ou somesthésique (PES) ; les PEM par stimulation magnétique transcrânienne évaluent la conduction corticomotrice (Groppa et al., rapport IFCN, Clin Neurophysiol 2012).",
+        "positionnement": "Ils complètent l’IRM en quantifiant le retentissement fonctionnel d’une lésion des voies.",
+        "referencePour": [
+          "Névrite optique (PEV)",
+          "Atteinte des voies somesthésiques (PES)"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "retentissement"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Ils mesurent objectivement la conduction dans des voies spécifiques que l’examen clinique peut sous-estimer.",
+        "avantageSelectif": "Ils sont non invasifs et détectent des lésions subcliniques des voies sensorielles.",
+        "precautions": "On évite les PEV chez les patients avec photophobie sévère ; les PES nécessitent une stimulation électrique tolérable.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "La latence de la P100 reste dans les normes du laboratoire sans asymétrie entre les yeux, selon l'ISCEV (Odom et al., 2016).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Latence allongée",
+          "signification": "Elle traduit une démyélinisation le long de la voie testée."
+        },
+        {
+          "anomalie": "Amplitude diminuée",
+          "signification": "Elle traduit une perte axonale."
+        },
+        {
+          "anomalie": "Absence de réponse",
+          "signification": "Elle traduit une atteinte sévère de la voie."
+        },
+        {
+          "anomalie": "Latence P100 allongée",
+          "signification": "Elle signe un ralentissement de la conduction visuelle."
+        },
+        {
+          "anomalie": "Conduction corticomotrice ralentie",
+          "signification": "Les PEM par stimulation magnétique la mesurent, selon le rapport IFCN de Groppa et al. (Clin Neurophysiol, 2012)."
+        },
+        {
+          "anomalie": "P100 allongée",
+          "signification": "Elle signe un ralentissement de la conduction visuelle, selon l'ISCEV (Odom et al., 2016)."
+        },
+        {
+          "anomalie": "Asymétrie interoculaire",
+          "signification": "Elle localise l'atteinte à un nerf optique, selon l'ISCEV (Odom et al., 2016)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Atteinte démyélinisante de la voie",
+          "anomaliesQuiLeComposent": [
+            "Latence allongée"
+          ]
+        },
+        {
+          "syndrome": "Démyélinisation des voies optiques",
+          "anomaliesQuiLeComposent": [
+            "Latence P100 allongée"
+          ]
+        },
+        {
+          "syndrome": "Atteinte démyélinisante des voies visuelles",
+          "anomaliesQuiLeComposent": [
+            "P100 allongée",
+            "Asymétrie interoculaire"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Les potentiels évoqués enregistrent une réponse électrique à une stimulation sensorielle ; les PEM évaluent la voie motrice par stimulation magnétique (Groppa et al., IFCN 2012).",
+        "pourquoi": "Ils objectivent un ralentissement de conduction dans les voies visuelles, auditives ou somesthésiques.",
+        "confusion": "Un allongement de latence peut être technique (mauvaise stimulation), mais il est reproductible et bilatéral ou topographiquement cohérent en cas de lésion réelle.",
+        "retenir": "On les utilise surtout pour objectiver une névrite optique ou une atteinte des voies longues dans la sclérose en plaques."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Les potentiels évoqués enregistrent une réponse électrique à une stimulation sensorielle ; les PEM évaluent la voie motrice par stimulation magnétique (Groppa et al., IFCN 2012).",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Des potentiels évoqués normaux ont des latences et des amplitudes dans les normes du laboratoire."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Latence P100 allongée",
-     "description": "L'onde positive P100 du PEV arrive plus tard que la norme du laboratoire ou que l'autre œil ; elle signe un ralentissement de la conduction visuelle."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Conduction corticomotrice ralentie",
-     "description": "Le temps de conduction motrice centrale, mesuré par stimulation magnétique du cortex, est allongé ; il traduit une atteinte de la voie pyramidale, selon le rapport IFCN de Groppa et al. (Clin Neurophysiol, 2012)."
-    }
-   ],
-   "seuils": [
-    "Une latence P100 allongée au-delà des normes du laboratoire, ou une asymétrie entre les deux yeux, signe un ralentissement de la conduction visuelle."
-   ],
-   "interpretation": "1. Ils mesurent objectivement la conduction dans des voies spécifiques que l’examen clinique peut sous-estimer. C'est l'examen de référence pour les motifs suivants : névrite optique (PEV) ; atteinte des voies somesthésiques (PES). 2. Ils ne localisent pas la lésion avec précision anatomique et sont influencés par la coopération et la température.",
-   "diagnostics": [
-    {
-     "diagnostic": "Névrite optique",
-     "argument": "Latence P100 allongée"
-    },
-    {
-     "diagnostic": "Sclérose en plaques",
-     "argument": "Latence P100 allongée"
-    },
-    {
-     "diagnostic": "Atteinte du faisceau pyramidal",
-     "argument": "Conduction corticomotrice ralentie"
-    }
-   ]
+  "glossaire": {
+    "IFCN": "Fédération internationale de neurophysiologie clinique : elle publie les normes des potentiels évoqués et de la stimulation magnétique.",
+    "P100": "Onde P100 : composante positive des potentiels évoqués visuels dont on mesure la latence ; on la compare aux normes du laboratoire et à celle de l'autre œil.",
+    "PEM": "Potentiels évoqués moteurs : réponse musculaire à une stimulation magnétique du cortex moteur.",
+    "PES": "Potentiels évoqués somesthésiques : réponse électrique à une stimulation électrique d’un nerf périphérique.",
+    "PEV": "Potentiels évoqués visuels : réponse électrique du cortex visuel à une stimulation visuelle."
   }
- ],
- "glossaire": {
-  "IFCN": "Fédération internationale de neurophysiologie clinique : elle publie les normes des potentiels évoqués et de la stimulation magnétique.",
-  "P100": "Onde P100 : composante positive des potentiels évoqués visuels dont on mesure la latence ; on la compare aux normes du laboratoire et à celle de l'autre œil.",
-  "PEM": "Potentiels évoqués moteurs : réponse musculaire à une stimulation magnétique du cortex moteur.",
-  "PES": "Potentiels évoqués somesthésiques : réponse électrique à une stimulation électrique d’un nerf périphérique.",
-  "PEV": "Potentiels évoqués visuels : réponse électrique du cortex visuel à une stimulation visuelle."
- }
 }

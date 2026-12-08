@@ -1,74 +1,135 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ — à vérifier",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée urgences_et_point_of_care__capnographie sans relecture du passage dans cette passe (1,33) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La capnographie mesure et trace en continu le CO2 expiré ; l’ETCO2 est sa valeur en fin d’expiration.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ — à vérifier",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée urgences_et_point_of_care__capnographie sans relecture du passage dans cette passe (1,33) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Chez le patient intubé dont la sonde est dans la trachée, la courbe de CO2 réapparaît à chaque expiration et persiste après six ventilations (ERC, 2021)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Absence de courbe de CO2",
-     "description": "Après une intubation, elle fait suspecter une sonde dans l’œsophage (ERC, 2021)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Hausse brutale de l’ETCO2",
-     "description": "Pendant la réanimation, elle signale un retour de circulation spontanée (ERC, 2021)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "ETCO2 inférieure à 1,33 kPa",
-     "description": "Pendant la réanimation prolongée, elle s’associe à un pronostic plus sombre (ERC, 2021)."
+      "fonction": "La capnographie mesure et trace en continu le CO2 expiré ; l’ETCO2 est sa valeur en fin d’expiration.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Chez le patient intubé dont la sonde est dans la trachée, la courbe de CO2 réapparaît à chaque expiration et persiste après six ventilations (ERC, 2021)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Absence de courbe de CO2",
+          "description": "Après une intubation, elle fait suspecter une sonde dans l’œsophage (ERC, 2021)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Hausse brutale de l’ETCO2",
+          "description": "Pendant la réanimation, elle signale un retour de circulation spontanée (ERC, 2021)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "ETCO2 inférieure à 1,33 kPa",
+          "description": "Pendant la réanimation prolongée, elle s’associe à un pronostic plus sombre (ERC, 2021)."
+        }
+      ],
+      "seuils": [
+        "La persistance d’un tracé de CO2 après six ventilations confirme la position de la sonde dans la trachée, et l’absence de tracé fait suspecter une intubation œsophagienne (ERC, 2021). Une ETCO2 supérieure à 1,33 kPa pendant la réanimation s’associe à un meilleur pronostic, sans pouvoir servir seule à arrêter la réanimation (ERC, 2021)."
+      ],
+      "interpretation": "1. La capnographie avec courbe est la méthode la plus sensible et la plus spécifique pour confirmer qu’une sonde est dans la trachée, y compris pendant un arrêt cardiaque (ERC, 2021). C'est l'examen de référence pour le motif suivant : position de la sonde d’intubation. 2. Le tableau « Intubation œsophagienne » associe absence de courbe de CO2 et absence de tracé après six ventilations. 3. Le tableau « Retour de circulation spontanée » associe hausse brutale de l’ETCO2 et pouls palpable. 4. La valeur pronostique de l’ETCO2 pendant la réanimation repose sur des études non aveugles ; aucune valeur seuil ne permet seule de décider l’arrêt de la réanimation (ERC, 2021).",
+      "diagnostics": [
+        {
+          "diagnostic": "Intubation œsophagienne",
+          "argument": "Absence de courbe de CO2",
+          "priseEnCharge": "Conduite clinique devant « Intubation œsophagienne » (Absence de courbe de CO2) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la préfère à l’auscultation et à l’observation du thorax pour confirmer la position de la sonde, car elle mesure directement le CO2 expiré (ERC, 2021)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Arrêt cardiaque réanimé",
+          "argument": "Hausse brutale de l’ETCO2",
+          "priseEnCharge": "Conduite clinique devant « Arrêt cardiaque réanimé » (Hausse brutale de l’ETCO2) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la préfère à l’auscultation et à l’observation du thorax pour confirmer la position de la sonde, car elle mesure directement le CO2 expiré (ERC, 2021)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Capnographie",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On l’utilise pour confirmer la position de la sonde d’intubation, surveiller la qualité de la réanimation cardiopulmonaire et repérer un retour de circulation spontanée (ERC, 2021).",
+        "positionnement": "On la préfère à l’auscultation et à l’observation du thorax pour confirmer la position de la sonde, car elle mesure directement le CO2 expiré (ERC, 2021).",
+        "referencePour": [
+          "position de la sonde d’intubation"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "La capnographie avec courbe est la méthode la plus sensible et la plus spécifique pour confirmer qu’une sonde est dans la trachée, y compris pendant un arrêt cardiaque (ERC, 2021).",
+        "avantageSelectif": "Elle est continue et immédiate : une hausse brutale de l’ETCO2 pendant la réanimation est un signe de retour de circulation spontanée (ERC, 2021).",
+        "precautions": "L’examen n’irradie pas. Après une intubation, on confirme toujours la position de la sonde par capnographie avec courbe, selon la règle « pas de tracé, mauvaise place » (ERC, 2021).",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "urgence (< 1 h)",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Chez le patient intubé dont la sonde est dans la trachée, la courbe de CO2 réapparaît à chaque expiration et persiste après six ventilations (ERC, 2021).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Absence de courbe de CO2",
+          "signification": "Après une intubation, elle fait suspecter une sonde dans l’œsophage (ERC, 2021)."
+        },
+        {
+          "anomalie": "Hausse brutale de l’ETCO2",
+          "signification": "Pendant la réanimation, elle signale un retour de circulation spontanée (ERC, 2021)."
+        },
+        {
+          "anomalie": "ETCO2 inférieure à 1,33 kPa",
+          "signification": "Pendant la réanimation prolongée, elle s’associe à un pronostic plus sombre (ERC, 2021)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Intubation œsophagienne",
+          "anomaliesQuiLeComposent": [
+            "Absence de courbe de CO2",
+            "Absence de tracé après six ventilations"
+          ]
+        },
+        {
+          "syndrome": "Retour de circulation spontanée",
+          "anomaliesQuiLeComposent": [
+            "Hausse brutale de l’ETCO2",
+            "Pouls palpable"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La capnographie mesure et trace en continu le CO2 expiré ; l’ETCO2 est sa valeur en fin d’expiration.",
+        "pourquoi": "Elle confirme qu’une sonde d’intubation est dans la trachée et suit la réanimation cardiopulmonaire.",
+        "confusion": "On se fie à l’auscultation pour la sonde ; or seule la courbe de CO2 confirme sa place de façon fiable.",
+        "retenir": "Pas de tracé, mauvaise place ; hausse brutale de l’ETCO2 = retour de circulation probable."
+      }
     }
-   ],
-   "seuils": [
-    "La persistance d’un tracé de CO2 après six ventilations confirme la position de la sonde dans la trachée, et l’absence de tracé fait suspecter une intubation œsophagienne (ERC, 2021). Une ETCO2 supérieure à 1,33 kPa pendant la réanimation s’associe à un meilleur pronostic, sans pouvoir servir seule à arrêter la réanimation (ERC, 2021)."
-   ],
-   "interpretation": "1. La capnographie avec courbe est la méthode la plus sensible et la plus spécifique pour confirmer qu’une sonde est dans la trachée, y compris pendant un arrêt cardiaque (ERC, 2021). C'est l'examen de référence pour le motif suivant : position de la sonde d’intubation. 2. Le tableau « Intubation œsophagienne » associe absence de courbe de CO2 et absence de tracé après six ventilations. 3. Le tableau « Retour de circulation spontanée » associe hausse brutale de l’ETCO2 et pouls palpable. 4. La valeur pronostique de l’ETCO2 pendant la réanimation repose sur des études non aveugles ; aucune valeur seuil ne permet seule de décider l’arrêt de la réanimation (ERC, 2021).",
-   "diagnostics": [
-    {
-     "diagnostic": "Intubation œsophagienne",
-     "argument": "Absence de courbe de CO2"
-    },
-    {
-     "diagnostic": "Arrêt cardiaque réanimé",
-     "argument": "Hausse brutale de l’ETCO2"
-    }
-   ]
+  ],
+  "glossaire": {
+    "CO2": "Le CO2 est le dioxyde de carbone, éliminé par les poumons.",
+    "ERC": "L’ERC est le conseil européen de réanimation, qui publie les recommandations de réanimation.",
+    "ETCO2": "L’ETCO2 est la pression partielle du CO2 mesurée en fin d’expiration."
   }
- ],
- "glossaire": {
-  "CO2": "Le CO2 est le dioxyde de carbone, éliminé par les poumons.",
-  "ERC": "L’ERC est le conseil européen de réanimation, qui publie les recommandations de réanimation.",
-  "ETCO2": "L’ETCO2 est la pression partielle du CO2 mesurée en fin d’expiration."
- }
 }

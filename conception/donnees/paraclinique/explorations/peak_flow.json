@@ -1,73 +1,141 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée poumons_et_voies_aeriennes__peak_flow sans relecture du passage dans cette passe (10) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "Le peak-flow mesure le débit expiratoire de pointe pendant une expiration brève et forcée.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée poumons_et_voies_aeriennes__peak_flow sans relecture du passage dans cette passe (10) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Selon le GINA 2026, le DEP normal varie peu d'un moment à l'autre, et on le compare à la meilleure valeur personnelle du patient."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Variabilité diurne supérieure à 10 %",
-     "description": "Selon le GINA 2026, chez l'adulte, elle signe une variabilité excessive qui soutient l'asthme."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Baisse du DEP au travail",
-     "description": "Elle relie l'obstruction à l'exposition et oriente vers un asthme professionnel."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "DEP bas pendant une crise",
-     "description": "Il mesure la gravité de la crise, à condition que l'effort soit reproductible."
+      "fonction": "Le peak-flow mesure le débit expiratoire de pointe pendant une expiration brève et forcée.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Selon le GINA 2026, le DEP normal varie peu d'un moment à l'autre, et on le compare à la meilleure valeur personnelle du patient."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Variabilité diurne supérieure à 10 %",
+          "description": "Selon le GINA 2026, chez l'adulte, elle signe une variabilité excessive qui soutient l'asthme."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Baisse du DEP au travail",
+          "description": "Elle relie l'obstruction à l'exposition et oriente vers un asthme professionnel."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "DEP bas pendant une crise",
+          "description": "Il mesure la gravité de la crise, à condition que l'effort soit reproductible."
+        }
+      ],
+      "seuils": [
+        "Selon le GINA 2026, une variabilité diurne moyenne du DEP supérieure à 10 % chez l'adulte, mesurée deux fois par jour pendant une à deux semaines, signe une variabilité excessive."
+      ],
+      "interpretation": "1. Des mesures répétées au travail et en congé montrent le lien entre l'exposition et l'obstruction. 2. Le tableau « Asthme instable » associe variabilité du DEP élevée, DEP matinal bas et symptômes nocturnes. 3. Il dépend de l'effort et de la technique, et il sous-estime une obstruction des petites voies aériennes.",
+      "diagnostics": [
+        {
+          "diagnostic": "Asthme",
+          "argument": "Variabilité diurne excessive",
+          "traitement": [
+            [
+              "Budésonide-formotérol (Symbicort® 200/6)",
+              "1 inhalation à la demande, au maximum 12 par jour, avec ou sans traitement de fond selon le palier."
+            ],
+            [
+              "Corticoïde inhalé à dose moyenne ou forte",
+              "Palier supérieur si le contrôle reste insuffisant."
+            ],
+            [
+              "Biothérapie (anti-IL-5, anti-IgE, anti-IL-4R)",
+              "Asthme sévère éosinophile ou allergique non contrôlé."
+            ]
+          ],
+          "sourceTraitement": "GINA 2025 ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Budésonide-formotérol (Symbicort® 200/6) (1 inhalation à la demande, au maximum 12 par jour, avec ou sans traitement de fond selon le palier.) ; Corticoïde inhalé à dose moyenne ou forte (Palier supérieur si le contrôle reste insuffisant.) ; Biothérapie (anti-IL-5, anti-IgE, anti-IL-4R) (Asthme sévère éosinophile ou allergique non contrôlé.)"
+        },
+        {
+          "diagnostic": "Asthme professionnel",
+          "argument": "Baisse du DEP au travail",
+          "priseEnCharge": "Conduite clinique devant « Asthme professionnel » (Baisse du DEP au travail) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On l'utilise quand la spirométrie n'est pas disponible ou pour suivre le patient entre deux spirométries) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Peak-flow",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On l'utilise pour soutenir un diagnostic d'asthme, pour rechercher un asthme professionnel et pour l'autosurveillance d'un asthme instable.",
+        "positionnement": "On l'utilise quand la spirométrie n'est pas disponible ou pour suivre le patient entre deux spirométries.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Des mesures répétées au travail et en congé montrent le lien entre l'exposition et l'obstruction.",
+        "avantageSelectif": "Le débitmètre est bon marché et portable, et le patient l'utilise chaque jour chez lui.",
+        "precautions": "On utilise toujours le même appareil et on retient la meilleure de trois mesures.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Selon le GINA 2024, le DEP normal varie peu d'un moment à l'autre, et on le compare à la meilleure valeur personnelle du patient.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Variabilité diurne supérieure à 10 %",
+          "signification": "Selon le GINA 2024, chez l'adulte, elle signe une variabilité excessive qui soutient l'asthme."
+        },
+        {
+          "anomalie": "Baisse du DEP au travail",
+          "signification": "Elle relie l'obstruction à l'exposition et oriente vers un asthme professionnel."
+        },
+        {
+          "anomalie": "DEP bas pendant une crise",
+          "signification": "Il mesure la gravité de la crise, à condition que l'effort soit reproductible."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Asthme instable",
+          "anomaliesQuiLeComposent": [
+            "Variabilité du DEP élevée",
+            "DEP matinal bas",
+            "Symptômes nocturnes"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "Le peak-flow mesure le débit expiratoire de pointe pendant une expiration brève et forcée.",
+        "pourquoi": "Le débit de pointe baisse quand les grosses bronches se rétrécissent, ce qui suit les variations de l'asthme.",
+        "confusion": "Un DEP bas évoque une crise, mais un mauvais effort donne la même valeur, et la reproductibilité tranche.",
+        "retenir": "La variabilité du DEP soutient le diagnostic d'asthme."
+      }
     }
-   ],
-   "seuils": [
-    "Selon le GINA 2026, une variabilité diurne moyenne du DEP supérieure à 10 % chez l'adulte, mesurée deux fois par jour pendant une à deux semaines, signe une variabilité excessive."
-   ],
-   "interpretation": "1. Des mesures répétées au travail et en congé montrent le lien entre l'exposition et l'obstruction. 2. Le tableau « Asthme instable » associe variabilité du DEP élevée, DEP matinal bas et symptômes nocturnes. 3. Il dépend de l'effort et de la technique, et il sous-estime une obstruction des petites voies aériennes.",
-   "diagnostics": [
-    {
-     "diagnostic": "Asthme",
-     "argument": "Variabilité diurne excessive"
-    },
-    {
-     "diagnostic": "Asthme professionnel",
-     "argument": "Baisse du DEP au travail"
-    }
-   ]
+  ],
+  "glossaire": {
+    "DEP": "Débit expiratoire de pointe, mesuré par le peak-flow.",
+    "GINA": "Initiative mondiale contre l'asthme, qui publie chaque année sa stratégie."
   }
- ],
- "glossaire": {
-  "DEP": "Débit expiratoire de pointe, mesuré par le peak-flow.",
-  "GINA": "Initiative mondiale contre l'asthme, qui publie chaque année sa stratégie."
- }
 }

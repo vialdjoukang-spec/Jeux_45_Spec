@@ -1,67 +1,123 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée nez_sinus_et_cavum__rhinomanometrie sans relecture du passage dans cette passe (150) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La rhinomanométrie mesure en même temps le débit d'air et la différence de pression à travers chaque fosse nasale.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée nez_sinus_et_cavum__rhinomanometrie sans relecture du passage dans cette passe (150) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Une rhinomanométrie normale montre une résistance basse et symétrique, exprimée sur une échelle logarithmique, selon le consensus de Riga (Vogt et al., 2018)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Résistance élevée réversible",
-     "description": "Une baisse nette après vasoconstricteur traduit une obstruction muqueuse."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Résistance élevée fixe",
-     "description": "Une résistance qui ne baisse pas après vasoconstricteur traduit un obstacle squelettique."
+      "fonction": "La rhinomanométrie mesure en même temps le débit d'air et la différence de pression à travers chaque fosse nasale.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Une rhinomanométrie normale montre une résistance basse et symétrique, exprimée sur une échelle logarithmique, selon le consensus de Riga (Vogt et al., 2018)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Résistance élevée réversible",
+          "description": "Une baisse nette après vasoconstricteur traduit une obstruction muqueuse."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Résistance élevée fixe",
+          "description": "Une résistance qui ne baisse pas après vasoconstricteur traduit un obstacle squelettique."
+        }
+      ],
+      "seuils": [
+        "Selon le consensus de Riga (Vogt et al., 2018), on exprime la résistance effective sur une échelle logarithmique et on ne calcule plus la résistance au seul point de 150 Pa."
+      ],
+      "interpretation": "1. La comparaison avant et après vasoconstricteur sépare une obstruction muqueuse réversible d'une obstruction squelettique fixe. C'est l'examen de référence pour le motif suivant : obstruction nasale objective. 2. Elle ne localise pas l'obstacle et ne peut pas être mesurée quand une fosse nasale est complètement bouchée.",
+      "diagnostics": [
+        {
+          "diagnostic": "Déviation de la cloison",
+          "argument": "Résistance élevée fixe",
+          "priseEnCharge": "Conduite clinique devant « Déviation de la cloison » (Résistance élevée fixe) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la fait en complément de l'endoscopie, car selon EPOS 2020 elle fait partie des mesures objectives du flux nasal) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Rhinite hypertrophique",
+          "argument": "Résistance élevée réversible",
+          "priseEnCharge": "Conduite clinique devant « Rhinite hypertrophique » (Résistance élevée réversible) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la fait en complément de l'endoscopie, car selon EPOS 2020 elle fait partie des mesures objectives du flux nasal) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Rhinomanométrie",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On la demande avant une chirurgie de la cloison ou des cornets, pour objectiver une obstruction nasale et en suivre l'effet.",
+        "positionnement": "On la fait en complément de l'endoscopie, car selon EPOS 2020 elle fait partie des mesures objectives du flux nasal.",
+        "referencePour": [
+          "Obstruction nasale objective"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "La comparaison avant et après vasoconstricteur sépare une obstruction muqueuse réversible d'une obstruction squelettique fixe.",
+        "avantageSelectif": "Elle chiffre la gêne respiratoire nasale, que l'examen clinique n'évalue que de façon subjective.",
+        "precautions": "On évite les vasoconstricteurs avant la mesure de base, et on les utilise ensuite pour le test de décongestion.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "La résistance effective par côté reste normale sur l'échelle logarithmique, selon le consensus de Riga (Vogt et al., 2018).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Résistance nasale augmentée",
+          "signification": "Elle objective l'obstruction de la fosse mesurée, selon Vogt et al. (2018)."
+        },
+        {
+          "anomalie": "Asymétrie entre les fosses",
+          "signification": "Elle oriente vers une cause anatomique, selon Vogt et al. (2018)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Obstruction nasale",
+          "anomaliesQuiLeComposent": [
+            "Résistance nasale augmentée"
+          ]
+        },
+        {
+          "syndrome": "Obstruction nasale objectivée",
+          "anomaliesQuiLeComposent": [
+            "Résistance nasale augmentée",
+            "Asymétrie entre les fosses"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La rhinomanométrie mesure en même temps le débit d'air et la différence de pression à travers chaque fosse nasale.",
+        "pourquoi": "La résistance est le rapport entre la pression et le débit : une fosse rétrécie demande plus de pression pour le même débit.",
+        "confusion": "Une obstruction par gonflement muqueux ressemble à une déviation de la cloison, mais elle disparaît après vasoconstricteur.",
+        "retenir": "Une résistance qui ne baisse pas après vasoconstricteur évoque un obstacle osseux ou cartilagineux."
+      }
     }
-   ],
-   "seuils": [
-    "Selon le consensus de Riga (Vogt et al., 2018), on exprime la résistance effective sur une échelle logarithmique et on ne calcule plus la résistance au seul point de 150 Pa."
-   ],
-   "interpretation": "1. La comparaison avant et après vasoconstricteur sépare une obstruction muqueuse réversible d'une obstruction squelettique fixe. C'est l'examen de référence pour le motif suivant : obstruction nasale objective. 2. Elle ne localise pas l'obstacle et ne peut pas être mesurée quand une fosse nasale est complètement bouchée.",
-   "diagnostics": [
-    {
-     "diagnostic": "Déviation de la cloison",
-     "argument": "Résistance élevée fixe"
-    },
-    {
-     "diagnostic": "Rhinite hypertrophique",
-     "argument": "Résistance élevée réversible"
-    }
-   ]
+  ],
+  "glossaire": {
+    "Rhinomanométrie": "La rhinomanométrie mesure en même temps le débit d'air et la différence de pression à travers chaque fosse nasale."
   }
- ],
- "glossaire": {
-  "Rhinomanométrie": "La rhinomanométrie mesure en même temps le débit d'air et la différence de pression à travers chaque fosse nasale."
- }
 }

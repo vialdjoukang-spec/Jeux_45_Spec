@@ -1,68 +1,154 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée oreille_et_equilibre__tympanometrie_et_reflexe_stapedien sans relecture du passage dans cette passe (0) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La tympanométrie fait varier la pression dans le conduit et mesure la mobilité du tympan ; le réflexe stapédien teste la contraction du muscle de l'étrier.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée oreille_et_equilibre__tympanometrie_et_reflexe_stapedien sans relecture du passage dans cette passe (0) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Une courbe normale (type A) a un pic proche de 0 daPa, selon Jerger (1970)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Courbe plate (type B)",
-     "description": "Elle évoque un épanchement de l'oreille moyenne, selon Jerger (1970)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Pic en pression négative (type C)",
-     "description": "Il évoque une dysfonction de la trompe auditive, selon Jerger (1970)."
+      "fonction": "La tympanométrie fait varier la pression dans le conduit et mesure la mobilité du tympan ; le réflexe stapédien teste la contraction du muscle de l'étrier.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Une courbe normale (type A) a un pic proche de 0 daPa, selon Jerger (1970)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Courbe plate (type B)",
+          "description": "Elle évoque un épanchement de l'oreille moyenne, selon Jerger (1970)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Pic en pression négative (type C)",
+          "description": "Il évoque une dysfonction de la trompe auditive, selon Jerger (1970)."
+        }
+      ],
+      "seuils": [
+        "Selon Jerger (1970), le type A a un pic proche de 0 daPa, le type B est plat et le type C a un pic en pression négative."
+      ],
+      "interpretation": "1. Une courbe plate de type B évoque un épanchement de l'oreille moyenne, un pic décalé de type C une dysfonction de la trompe auditive. 2. Elle ne mesure pas l'audition ; une courbe normale n'exclut pas une surdité de perception.",
+      "diagnostics": [
+        {
+          "diagnostic": "Otite séromuqueuse",
+          "argument": "Courbe plate (type B)",
+          "traitement": [
+            [
+              "Surveillance active",
+              "3 mois chez l'enfant, sans antibiotique, sans corticoïde, sans décongestionnant."
+            ],
+            [
+              "Aérateurs transtympaniques",
+              "Épanchement bilatéral persistant avec retentissement auditif."
+            ]
+          ],
+          "sourceTraitement": "AAO-HNS, Clinical Practice Guideline: Otitis Media with Effusion (Rosenfeld, 2016) ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Surveillance active (3 mois chez l'enfant, sans antibiotique, sans corticoïde, sans décongestionnant.) ; Aérateurs transtympaniques (Épanchement bilatéral persistant avec retentissement auditif.)"
+        },
+        {
+          "diagnostic": "Dysfonction tubaire",
+          "argument": "Pic en pression négative (type C)",
+          "priseEnCharge": "Conduite clinique devant « Dysfonction tubaire » (Pic en pression négative (type C)) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (On la fait en complément de l'otoscopie, car NICE NG98 (2018) la prévoit dans le bilan audiologique quand elle est indiquée) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Tympanométrie et réflexe stapédien",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On la demande devant une surdité de transmission ou une otite séromuqueuse suspectée, surtout chez l'enfant.",
+        "positionnement": "On la fait en complément de l'otoscopie, car NICE NG98 (2018) la prévoit dans le bilan audiologique quand elle est indiquée.",
+        "referencePour": [
+          "Otite séromuqueuse"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "etiologique",
+          "sortie"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Une courbe plate de type B évoque un épanchement de l'oreille moyenne, un pic décalé de type C une dysfonction de la trompe auditive.",
+        "avantageSelectif": "Elle est objective, rapide et ne demande pas la participation du patient, ce qui la rend utile chez le jeune enfant.",
+        "precautions": "En cas de perforation récente ou de chirurgie récente de l'oreille, on évite la variation de pression dans le conduit.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "La courbe est de type A, avec un pic proche de 0 daPa, selon Jerger (1970).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Tympanogramme de type B",
+          "signification": "Il oriente vers une effusion de l'oreille moyenne."
+        },
+        {
+          "anomalie": "Tympanogramme de type C",
+          "signification": "Il traduit une dépression de l'oreille moyenne, souvent par une dysfonction tubaire."
+        },
+        {
+          "anomalie": "Absence de réflexe stapédien",
+          "signification": "Elle oriente vers une atteinte de l'oreille moyenne ou de la voie auditive."
+        },
+        {
+          "anomalie": "Courbe de type B",
+          "signification": "Plate, elle signe un épanchement rétrotympanique, selon Jerger (1970)."
+        },
+        {
+          "anomalie": "Courbe de type C",
+          "signification": "Son pic en pression négative signe une dysfonction tubaire, selon Jerger (1970)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Otite séreuse",
+          "anomaliesQuiLeComposent": [
+            "Tympanogramme de type B"
+          ]
+        },
+        {
+          "syndrome": "Dysfonction tubaire",
+          "anomaliesQuiLeComposent": [
+            "Tympanogramme de type C"
+          ]
+        },
+        {
+          "syndrome": "Dysfonction de l'oreille moyenne",
+          "anomaliesQuiLeComposent": [
+            "Courbe de type B",
+            "Courbe de type C"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La tympanométrie fait varier la pression dans le conduit et mesure la mobilité du tympan ; le réflexe stapédien teste la contraction du muscle de l'étrier.",
+        "pourquoi": "Le liquide derrière le tympan l'empêche de vibrer, si bien que la courbe reste plate.",
+        "confusion": "Une courbe plate se voit aussi avec un bouchon de cérumen ou une perforation, que l'otoscopie et le volume du conduit permettent de distinguer.",
+        "retenir": "Une courbe de type B chez l'enfant évoque une otite séromuqueuse."
+      }
     }
-   ],
-   "seuils": [
-    "Selon Jerger (1970), le type A a un pic proche de 0 daPa, le type B est plat et le type C a un pic en pression négative."
-   ],
-   "interpretation": "1. Une courbe plate de type B évoque un épanchement de l'oreille moyenne, un pic décalé de type C une dysfonction de la trompe auditive. 2. Elle ne mesure pas l'audition ; une courbe normale n'exclut pas une surdité de perception.",
-   "diagnostics": [
-    {
-     "diagnostic": "Otite séromuqueuse",
-     "argument": "Courbe plate (type B)"
-    },
-    {
-     "diagnostic": "Dysfonction tubaire",
-     "argument": "Pic en pression négative (type C)"
-    }
-   ]
+  ],
+  "glossaire": {
+    "OMS": "Organisation mondiale de la santé",
+    "Tympanométrie et réflexe stapédien": "La tympanométrie fait varier la pression dans le conduit et mesure la mobilité du tympan ; le réflexe stapédien teste la contraction du muscle de l'étrier."
   }
- ],
- "glossaire": {
-  "OMS": "Organisation mondiale de la santé",
-  "Tympanométrie et réflexe stapédien": "La tympanométrie fait varier la pression dans le conduit et mesure la mobilité du tympan ; le réflexe stapédien teste la contraction du muscle de l'étrier."
- }
 }

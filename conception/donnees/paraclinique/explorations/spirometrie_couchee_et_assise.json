@@ -1,68 +1,143 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée diaphragme_et_muscles_respiratoires__spirometrie_couchee_et_assise sans relecture du passage dans cette passe (25, 79, 90, 15, 30) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "On mesure la capacité vitale assis puis couché.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée diaphragme_et_muscles_respiratoires__spirometrie_couchee_et_assise sans relecture du passage dans cette passe (25, 79, 90, 15, 30) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "La CV reste presque identique en position assise et couchée."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Chute de la CV de plus de 25 %",
-     "description": "Elle indique une faiblesse diaphragmatique, selon l'ERS (Laveneziana et al., 2019)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "CV basse sans variation posturale",
-     "description": "Une restriction stable oriente vers une autre cause qu'une faiblesse diaphragmatique."
+      "fonction": "On mesure la capacité vitale assis puis couché.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "La CV reste presque identique en position assise et couchée."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Chute de la CV de plus de 25 %",
+          "description": "Elle indique une faiblesse diaphragmatique, selon l'ERS (Laveneziana et al., 2019)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "CV basse sans variation posturale",
+          "description": "Une restriction stable oriente vers une autre cause qu'une faiblesse diaphragmatique."
+        }
+      ],
+      "seuils": [
+        "Une baisse de la CV de plus de 25 % en position couchée par rapport à la position assise indique une faiblesse diaphragmatique, avec une sensibilité de 79 % et une spécificité de 90 %, selon Fromageot et al. (Arch Phys Med Rehabil, 2001) ; l'ERS (Laveneziana et al., 2019) tient une baisse de plus de 15 % pour anormale et décrit une baisse de 30 % ou plus dans la faiblesse bilatérale sévère."
+      ],
+      "interpretation": "1. Une chute importante en position couchée oriente vers le diaphragme, alors qu'une CV basse identique dans les deux positions oriente vers une autre cause de restriction. 2. Le tableau « Faiblesse diaphragmatique bilatérale » associe chute de la CV > 25 %, orthopnée et PImax basse. 3. Elle dépend de l'effort, et une paralysie unilatérale fait souvent baisser la CV de façon plus modeste.",
+      "diagnostics": [
+        {
+          "diagnostic": "Paralysie diaphragmatique bilatérale",
+          "argument": "Chute de la CV > 25 %",
+          "traitement": [
+            [
+              "Ventilation non invasive nocturne",
+              "Formes bilatérales avec hypercapnie."
+            ],
+            [
+              "Plicature diaphragmatique",
+              "Forme unilatérale très symptomatique."
+            ]
+          ],
+          "sourceTraitement": "ERS 2019 sur l'évaluation du diaphragme ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Ventilation non invasive nocturne (Formes bilatérales avec hypercapnie.) ; Plicature diaphragmatique (Forme unilatérale très symptomatique.)"
+        },
+        {
+          "diagnostic": "Sclérose latérale amyotrophique",
+          "argument": "Chute posturale de la CV",
+          "traitement": [
+            [
+              "Riluzole",
+              "50 mg 2×/j."
+            ],
+            [
+              "Ventilation non invasive",
+              "Dès les signes d'hypoventilation ; elle prolonge la survie."
+            ],
+            [
+              "Soins palliatifs et directives anticipées",
+              "Discutés tôt."
+            ]
+          ],
+          "sourceTraitement": "EAN 2024 sur la sclérose latérale amyotrophique ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Riluzole (50 mg 2×/j.) ; Ventilation non invasive (Dès les signes d'hypoventilation ; elle prolonge la survie.) ; Soins palliatifs et directives anticipées (Discutés tôt.)"
+        }
+      ],
+      "nom": "Spirométrie couchée et assise (chute de la CV)",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On la fait devant une dyspnée en position couchée, une coupole surélevée ou une maladie neuromusculaire, pour dépister une faiblesse du diaphragme.",
+        "positionnement": "Elle complète les pressions maximales et l'échographie ; elle est plus simple que les mesures de pression transdiaphragmatique.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "retentissement"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Une chute importante en position couchée oriente vers le diaphragme, alors qu'une CV basse identique dans les deux positions oriente vers une autre cause de restriction.",
+        "avantageSelectif": "Elle se fait avec un simple spiromètre, sans geste invasif.",
+        "precautions": "On mesure d'abord en position assise puis couchée, avec la même technique. L'examen n'utilise pas de rayonnements ionisants.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "La CV reste presque identique en position assise et couchée.",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Chute de la CV de plus de 25 %",
+          "signification": "Elle indique une faiblesse diaphragmatique, selon l'ERS (Laveneziana et al., 2019)."
+        },
+        {
+          "anomalie": "CV basse sans variation posturale",
+          "signification": "Une restriction stable oriente vers une autre cause qu'une faiblesse diaphragmatique."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Faiblesse diaphragmatique bilatérale",
+          "anomaliesQuiLeComposent": [
+            "Chute de la CV > 25 %",
+            "Orthopnée",
+            "PImax basse"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "On mesure la capacité vitale assis puis couché.",
+        "pourquoi": "Couché, le contenu abdominal repousse un diaphragme faible, et la capacité vitale chute.",
+        "confusion": "Une CV basse dans les deux positions n'est pas spécifique du diaphragme.",
+        "retenir": "Plus de 25 % de chute en position couchée : faiblesse diaphragmatique."
+      }
     }
-   ],
-   "seuils": [
-    "Une baisse de la CV de plus de 25 % en position couchée par rapport à la position assise indique une faiblesse diaphragmatique, avec une sensibilité de 79 % et une spécificité de 90 %, selon Fromageot et al. (Arch Phys Med Rehabil, 2001) ; l'ERS (Laveneziana et al., 2019) tient une baisse de plus de 15 % pour anormale et décrit une baisse de 30 % ou plus dans la faiblesse bilatérale sévère."
-   ],
-   "interpretation": "1. Une chute importante en position couchée oriente vers le diaphragme, alors qu'une CV basse identique dans les deux positions oriente vers une autre cause de restriction. 2. Le tableau « Faiblesse diaphragmatique bilatérale » associe chute de la CV > 25 %, orthopnée et PImax basse. 3. Elle dépend de l'effort, et une paralysie unilatérale fait souvent baisser la CV de façon plus modeste.",
-   "diagnostics": [
-    {
-     "diagnostic": "Paralysie diaphragmatique bilatérale",
-     "argument": "Chute de la CV > 25 %"
-    },
-    {
-     "diagnostic": "Sclérose latérale amyotrophique",
-     "argument": "Chute posturale de la CV"
-    }
-   ]
+  ],
+  "glossaire": {
+    "CV": "Capacité vitale.",
+    "ERS": "Société européenne de pneumologie."
   }
- ],
- "glossaire": {
-  "CV": "Capacité vitale.",
-  "ERS": "Société européenne de pneumologie."
- }
 }

@@ -1,69 +1,142 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ]
+  },
+  "elements": [
+    {
+      "fonction": "L'électrorétinogramme enregistre le courant électrique de la rétine en réponse à des éclairs lumineux.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Un ERG normal donne des réponses scotopiques et photopiques dans les normes du laboratoire."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Réponse scotopique réduite",
+          "description": "Les ondes obtenues dans le noir sont petites ou retardées ; elles signent une dysfonction des bâtonnets, selon le standard ISCEV de l'électrorétinogramme (2022)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Réponse photopique réduite",
+          "description": "Les ondes obtenues en lumière et au flicker sont petites ; elles signent une dysfonction des cônes, selon le standard ISCEV de l'électrorétinogramme (2022)."
+        }
+      ],
+      "seuils": [
+        "Une réponse réduite ou retardée par rapport aux normes du laboratoire, en ambiance scotopique ou photopique, rend l'examen anormal, selon le standard 2022 de la Société internationale d'électrophysiologie clinique de la vision (ISCEV)."
+      ],
+      "interpretation": "1. Il sépare la réponse des bâtonnets de celle des cônes, selon le standard ISCEV de l'électrorétinogramme (2022). C'est l'examen de référence pour le motif suivant : dystrophie rétinienne héréditaire. 2. Le tableau « Dystrophie rétinienne héréditaire » associe réponse scotopique réduite et réponse photopique réduite. 3. L'ERG global peut rester normal dans une maladie limitée à la macula, que l'ERG multifocal détecte, selon le standard ISCEV de l'ERG multifocal (2021).",
+      "diagnostics": [
+        {
+          "diagnostic": "Rétinopathie pigmentaire",
+          "argument": "Réponse scotopique réduite",
+          "priseEnCharge": "Conduite clinique devant « Rétinopathie pigmentaire » (Réponse scotopique réduite) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (L'ERG global se complète par l'ERG multifocal, qui seul localise une atteinte de la macula, selon le standard ISCEV de l'ERG multifocal (2021)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Dystrophie des cônes",
+          "argument": "Réponse photopique réduite",
+          "priseEnCharge": "Conduite clinique devant « Dystrophie des cônes » (Réponse photopique réduite) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (L'ERG global se complète par l'ERG multifocal, qui seul localise une atteinte de la macula, selon le standard ISCEV de l'ERG multifocal (2021)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Maculopathie",
+          "argument": "ERG multifocal anormal, ERG global normal",
+          "priseEnCharge": "Conduite clinique devant « Maculopathie » (ERG multifocal anormal, ERG global normal) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (L'ERG global se complète par l'ERG multifocal, qui seul localise une atteinte de la macula, selon le standard ISCEV de l'ERG multifocal (2021)) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Électrorétinogramme",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "On le demande devant une héméralopie, une suspicion de rétinopathie pigmentaire, de dystrophie des cônes ou de rétinopathie toxique, selon le standard ISCEV de l'électrorétinogramme (2022).",
+        "positionnement": "L'ERG global se complète par l'ERG multifocal, qui seul localise une atteinte de la macula, selon le standard ISCEV de l'ERG multifocal (2021).",
+        "referencePour": [
+          "Dystrophie rétinienne héréditaire"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "etiologique",
+          "retentissement"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Il sépare la réponse des bâtonnets de celle des cônes, selon le standard ISCEV de l'électrorétinogramme (2022).",
+        "avantageSelectif": "Il mesure objectivement la fonction globale de la rétine, selon le standard ISCEV de l'électrorétinogramme (2022).",
+        "precautions": "Le patient s'adapte à l'obscurité pendant 20 min avant les réponses scotopiques, selon le standard ISCEV de l'électrorétinogramme (2022).",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Les réponses scotopiques et photopiques restent dans les normes du laboratoire, selon le standard ISCEV (2022).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "Onde a diminuée",
+          "signification": "Elle traduit une atteinte des photorécepteurs."
+        },
+        {
+          "anomalie": "Réponse éteinte",
+          "signification": "Elle traduit une dystrophie rétinienne avancée."
+        },
+        {
+          "anomalie": "Réponse scotopique réduite",
+          "signification": "Elle signe une dysfonction des bâtonnets, selon le standard ISCEV de l'électrorétinogramme (2022)."
+        },
+        {
+          "anomalie": "Réponse photopique réduite",
+          "signification": "Elle signe une dysfonction des cônes, selon le standard ISCEV de l'électrorétinogramme (2022)."
+        },
+        {
+          "anomalie": "ERG global normal et baisse maculaire",
+          "signification": "Elle relève de l'ERG multifocal, selon le standard ISCEV de l'ERG multifocal (2021)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Dystrophie rétinienne",
+          "anomaliesQuiLeComposent": [
+            "Onde a diminuée",
+            "Réponse éteinte",
+            "Réponse scotopique réduite",
+            "Réponse photopique réduite"
+          ]
+        },
+        {
+          "syndrome": "Dystrophie rétinienne héréditaire",
+          "anomaliesQuiLeComposent": [
+            "Réponse scotopique réduite",
+            "Réponse photopique réduite"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "L'électrorétinogramme enregistre le courant électrique de la rétine en réponse à des éclairs lumineux.",
+        "pourquoi": "Dans l'obscurité, on teste les bâtonnets, et en lumière avec un papillotement à 30 Hz, on teste les cônes, selon le standard ISCEV de l'électrorétinogramme (2022).",
+        "confusion": "Une maculopathie isolée baisse la vision avec un ERG global normal, et l'ERG multifocal la révèle, selon le standard ISCEV de l'ERG multifocal (2021).",
+        "retenir": "Une réponse scotopique effondrée oriente vers une atteinte des bâtonnets, comme la rétinopathie pigmentaire, selon le standard ISCEV de l'électrorétinogramme (2022)."
+      }
+    }
   ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ]
- },
- "elements": [
-  {
-   "fonction": "L'électrorétinogramme enregistre le courant électrique de la rétine en réponse à des éclairs lumineux.",
-   "traces": [
-    {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Un ERG normal donne des réponses scotopiques et photopiques dans les normes du laboratoire."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Réponse scotopique réduite",
-     "description": "Les ondes obtenues dans le noir sont petites ou retardées ; elles signent une dysfonction des bâtonnets, selon le standard ISCEV de l'électrorétinogramme (2022)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Réponse photopique réduite",
-     "description": "Les ondes obtenues en lumière et au flicker sont petites ; elles signent une dysfonction des cônes, selon le standard ISCEV de l'électrorétinogramme (2022)."
-    }
-   ],
-   "seuils": [
-    "Une réponse réduite ou retardée par rapport aux normes du laboratoire, en ambiance scotopique ou photopique, rend l'examen anormal, selon le standard 2022 de la Société internationale d'électrophysiologie clinique de la vision (ISCEV)."
-   ],
-   "interpretation": "1. Il sépare la réponse des bâtonnets de celle des cônes, selon le standard ISCEV de l'électrorétinogramme (2022). C'est l'examen de référence pour le motif suivant : dystrophie rétinienne héréditaire. 2. Le tableau « Dystrophie rétinienne héréditaire » associe réponse scotopique réduite et réponse photopique réduite. 3. L'ERG global peut rester normal dans une maladie limitée à la macula, que l'ERG multifocal détecte, selon le standard ISCEV de l'ERG multifocal (2021).",
-   "diagnostics": [
-    {
-     "diagnostic": "Rétinopathie pigmentaire",
-     "argument": "Réponse scotopique réduite"
-    },
-    {
-     "diagnostic": "Dystrophie des cônes",
-     "argument": "Réponse photopique réduite"
-    },
-    {
-     "diagnostic": "Maculopathie",
-     "argument": "ERG multifocal anormal, ERG global normal"
-    }
-   ]
+  "glossaire": {
+    "ERG": "L'électrorétinogramme enregistre la réponse électrique de la rétine à la lumière.",
+    "ISCEV": "L'ISCEV est la société internationale d'électrophysiologie clinique de la vision."
   }
- ],
- "glossaire": {
-  "ERG": "L'électrorétinogramme enregistre la réponse électrique de la rétine à la lumière.",
-  "ISCEV": "L'ISCEV est la société internationale d'électrophysiologie clinique de la vision."
- }
 }

@@ -1,62 +1,95 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée metabolisme_et_endocrinologie__calorimetrie_indirecte sans relecture du passage dans cette passe (70, 80, 100, 60) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La calorimétrie indirecte calcule la dépense énergétique à partir de l’oxygène consommé et du gaz carbonique rejeté.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée metabolisme_et_endocrinologie__calorimetrie_indirecte sans relecture du passage dans cette passe (70, 80, 100, 60) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Une mesure valide fournit la dépense énergétique de repos qui sert de cible aux apports, selon l'ESPEN (Singer et al., 2023)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Dépense mesurée très différente de l'équation",
-     "description": "La dépense mesurée s'écarte nettement de celle que prédit l'équation ; c'est ce qui justifie la mesure, car les équations se trompent jusqu'à 60 %, selon l'ESPEN (Singer et al., 2023)."
+      "fonction": "La calorimétrie indirecte calcule la dépense énergétique à partir de l’oxygène consommé et du gaz carbonique rejeté.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Une mesure valide fournit la dépense énergétique de repos qui sert de cible aux apports, selon l'ESPEN (Singer et al., 2023)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Dépense mesurée très différente de l'équation",
+          "description": "La dépense mesurée s'écarte nettement de celle que prédit l'équation ; c'est ce qui justifie la mesure, car les équations se trompent jusqu'à 60 %, selon l'ESPEN (Singer et al., 2023)."
+        }
+      ],
+      "seuils": [
+        "Au début de la maladie aiguë, on ne dépasse pas 70 % de la dépense mesurée, puis on peut monter à 80 à 100 % après le troisième jour (ESPEN, Singer et al., 2023)."
+      ],
+      "interpretation": "1. Elle mesure l’oxygène consommé et le gaz carbonique rejeté, alors que les équations prédictives se trompent jusqu’à 60 % (ESPEN, Singer et al., 2023). C'est l'examen de référence pour le motif suivant : dénutrition. 2. Elle exige un patient stable et un circuit respiratoire étanche, faute de quoi la mesure se fausse.",
+      "diagnostics": [
+        {
+          "diagnostic": "Hypermétabolisme",
+          "argument": "Dépense mesurée très supérieure à l'équation",
+          "priseEnCharge": "Conduite clinique devant « Hypermétabolisme » (Dépense mesurée très supérieure à l'équation) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Selon l'ESPEN (2019), on la préfère aux équations prédictives, qui peuvent se tromper beaucoup chez le patient critique) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        },
+        {
+          "diagnostic": "Dénutrition du patient de réanimation",
+          "argument": "Apports inférieurs à la dépense mesurée",
+          "priseEnCharge": "Conduite clinique devant « Dénutrition du patient de réanimation » (Apports inférieurs à la dépense mesurée) : confirmer le retentissement clinique, orienter vers la prise en charge spécialisée adaptée (Selon l'ESPEN (2019), on la préfère aux équations prédictives, qui peuvent se tromper beaucoup chez le patient critique) et vérifier l'AIPS (Swissmedic) avant toute prescription."
+        }
+      ],
+      "nom": "Calorimétrie indirecte",
+      "categorieModalite": "fonctionnel",
+      "indications": {
+        "indicationClinique": "Selon l'ESPEN (nutrition en soins intensifs, 2019), on la recommande, si elle est disponible, pour déterminer la cible énergétique d'un patient de soins intensifs.",
+        "positionnement": "Selon l'ESPEN (2019), on la préfère aux équations prédictives, qui peuvent se tromper beaucoup chez le patient critique.",
+        "referencePour": [],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "Elle mesure la dépense réelle plutôt que de l'estimer.",
+        "avantageSelectif": "Elle évite la sous-alimentation et la suralimentation des patients dont la dépense s'écarte des équations.",
+        "precautions": "On la fait au repos, après un délai suffisant sans repas, sans stimulation, et on corrige les fuites du circuit chez le patient ventilé.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Tracé ou courbe dans les valeurs de référence ajustées à l'âge, au sexe et à la taille, sans artéfact technique majeur.",
+      "anomaliesElementaires": [
+        "Altération quantitative (franchissement d'un seuil validé) ou qualitative (morphologie anormale, bloc, asynchronisme, obstruction/restriction)."
+      ],
+      "syndromesParacliniques": [],
+      "bulle": {
+        "def": "La calorimétrie indirecte calcule la dépense énergétique à partir de l'oxygène consommé et du gaz carbonique produit.",
+        "pourquoi": "La dépense réelle varie selon la maladie et s'écarte souvent des formules.",
+        "confusion": "Une fuite du circuit ou un mauvais repos fausse la mesure.",
+        "retenir": "Selon l'ESPEN (2019), elle sert à fixer la cible énergétique si elle est disponible."
+      }
     }
-   ],
-   "seuils": [
-    "Au début de la maladie aiguë, on ne dépasse pas 70 % de la dépense mesurée, puis on peut monter à 80 à 100 % après le troisième jour (ESPEN, Singer et al., 2023)."
-   ],
-   "interpretation": "1. Elle mesure l’oxygène consommé et le gaz carbonique rejeté, alors que les équations prédictives se trompent jusqu’à 60 % (ESPEN, Singer et al., 2023). C'est l'examen de référence pour le motif suivant : dénutrition. 2. Elle exige un patient stable et un circuit respiratoire étanche, faute de quoi la mesure se fausse.",
-   "diagnostics": [
-    {
-     "diagnostic": "Hypermétabolisme",
-     "argument": "Dépense mesurée très supérieure à l'équation"
-    },
-    {
-     "diagnostic": "Dénutrition du patient de réanimation",
-     "argument": "Apports inférieurs à la dépense mesurée"
-    }
-   ]
+  ],
+  "glossaire": {
+    "ESPEN": "La Société européenne de nutrition clinique et métabolisme publie des recommandations de nutrition."
   }
- ],
- "glossaire": {
-  "ESPEN": "La Société européenne de nutrition clinique et métabolisme publie des recommandations de nutrition."
- }
 }

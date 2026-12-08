@@ -1,69 +1,137 @@
 {
- "_meta": {
-  "fichier": "paraclinique/explorations/<exploration>.json",
-  "role": "Explorations fonctionnelles",
-  "producteur": "IA",
-  "volume": "≈ 15",
-  "champs": [
-   "fonction",
-   "traces[] (normal, pathologique)",
-   "seuils[]",
-   "interpretation",
-   "diagnostics[]"
-  ],
-  "statut": "AUDITÉ",
-  "regles": [
-   "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
-   "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
-   "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
-   "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
-   "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
-   "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
-   "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
-  ],
-  "aVerifier": [
-   "valeurs chiffrées reprises de la fiche contre-auditée evaluation_geriatrique_globale__echelle_de_depression_geriatrique sans relecture du passage dans cette passe (15, 5, 10, 30, 100) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
-  ]
- },
- "elements": [
-  {
-   "fonction": "La GDS est une échelle de dépression que la personne âgée remplit elle-même, par oui ou non.",
-   "traces": [
+  "_meta": {
+    "fichier": "paraclinique/explorations/<exploration>.json",
+    "role": "Explorations fonctionnelles",
+    "producteur": "IA",
+    "volume": "≈ 15",
+    "champs": [
+      "fonction",
+      "traces[] (normal, pathologique)",
+      "seuils[]",
+      "interpretation",
+      "diagnostics[]"
+    ],
+    "statut": "AUDITÉ",
+    "regles": [
+      "Chaque texte destiné à l'apprenant s'écrit en phrases verbales.",
+      "Chaque signe, symptôme et syndrome porte une « bulle » à 4 rubriques : def, pourquoi, confusion, retenir.",
+      "Chaque temps d'examen compte 2 ou 3 signes ; un seul ne suffit jamais.",
+      "Les posologies suivent la cascade suisse : AIPS, Compendium, sociétés suisses, sociétés européennes.",
+      "Tout sigle, score ou terme technique (ex. « atypique ») cité dans un texte doit exister dans « glossaire » avec sa définition : aucun renvoi hors de l'application.",
+      "Chaque signe ou symptôme porte « presentation » : « typique » ou « atypique » (affiché en rouge).",
+      "Le bilan se range par visée (diagnostique avec « 1re intention » et « Gold standard », retentissement, étiologique, complications, thérapeutique si applicable, sortie si hospitalisation), puis par groupe (Biologie, Imagerie, Score, Explorations, Clinique) ; chaque examen s'écrit [nom affiché, détail en infobulle : signe recherché et seuil]."
+    ],
+    "aVerifier": [
+      "valeurs chiffrées reprises de la fiche contre-auditée evaluation_geriatrique_globale__echelle_de_depression_geriatrique sans relecture du passage dans cette passe (15, 5, 10, 30, 100) ; aucune relecture faite (seuil de volume atteint avant la vérification des explorations) ; à relire avant fusion."
+    ]
+  },
+  "elements": [
     {
-     "type": "normal",
-     "aspect": "Aspect normal",
-     "description": "Un score de 5 ou moins à la forme courte n’évoque pas de dépression (Yesavage, Université Stanford)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "GDS-15 supérieur à 5",
-     "description": "Il évoque une dépression et impose un entretien (Yesavage, Université Stanford)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "GDS-15 supérieur à 10",
-     "description": "Il correspond presque toujours à une dépression (Yesavage, Université Stanford)."
-    },
-    {
-     "type": "pathologique",
-     "aspect": "Abandon de nombreuses activités",
-     "description": "C’est une réponse qui compte pour la dépression à la forme courte (Yesavage, Université Stanford)."
+      "fonction": "La GDS est une échelle de dépression que la personne âgée remplit elle-même, par oui ou non.",
+      "traces": [
+        {
+          "type": "normal",
+          "aspect": "Aspect normal",
+          "description": "Un score de 5 ou moins à la forme courte n’évoque pas de dépression (Yesavage, Université Stanford)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "GDS-15 supérieur à 5",
+          "description": "Il évoque une dépression et impose un entretien (Yesavage, Université Stanford)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "GDS-15 supérieur à 10",
+          "description": "Il correspond presque toujours à une dépression (Yesavage, Université Stanford)."
+        },
+        {
+          "type": "pathologique",
+          "aspect": "Abandon de nombreuses activités",
+          "description": "C’est une réponse qui compte pour la dépression à la forme courte (Yesavage, Université Stanford)."
+        }
+      ],
+      "seuils": [
+        "À la forme courte en 15 questions, un score de plus de 5 évoque une dépression et doit faire suivre d’un entretien ; un score supérieur à 10 correspond presque toujours à une dépression (Yesavage, Université Stanford)."
+      ],
+      "interpretation": "1. C’est une autoévaluation par oui ou non, portant sur la semaine écoulée (Yesavage, Université Stanford) ; ses 30 questions d’origine ont été choisies parmi 100 pour leur lien avec la dépression du sujet âgé (Yesavage et al., 1983). C'est l'examen de référence pour le motif suivant : dépression du sujet âgé. 2. Le tableau « Dépistage positif de dépression » associe GDS-15 supérieur à 5 et abandon de nombreuses activités. 3. Sa sensibilité et sa spécificité varient selon les études, et elle ne fait que dépister : un score positif doit être suivi d’un entretien (Yesavage, Université Stanford).",
+      "diagnostics": [
+        {
+          "diagnostic": "Épisode dépressif du sujet âgé",
+          "argument": "GDS-15 supérieur à 10",
+          "traitement": [
+            [
+              "Sertraline (Zoloft®)",
+              "50 mg/j, jusqu'à 200 mg/j ; poursuivre 6 à 12 mois après la rémission."
+            ],
+            [
+              "Escitalopram (Cipralex®)",
+              "10 mg/j, au plus 20 mg/j (10 mg après 65 ans) ; surveiller le QTc."
+            ],
+            [
+              "Psychothérapie (TCC)",
+              "Efficace seule dans les formes légères à modérées."
+            ]
+          ],
+          "sourceTraitement": "SGAD, SGBP et SSPP, mise à jour 2024 des recommandations suisses sur la dépression unipolaire (résumé : Brühl et Kawohl, Ther Umsch 2026;83:14-18), qui remplace Holsboer-Trachsler et al., Swiss Med Forum 2016 ; CANMAT 2023 ; posologies contrôlées dans l'AIPS (Swissmedic), lue le 28.11.2026.",
+          "priseEnCharge": "Prise en charge validée : Sertraline (Zoloft®) (50 mg/j, jusqu'à 200 mg/j ; poursuivre 6 à 12 mois après la rémission.) ; Escitalopram (Cipralex®) (10 mg/j, au plus 20 mg/j (10 mg après 65 ans) ; surveiller le QTc.) ; Psychothérapie (TCC) (Efficace seule dans les formes légères à modérées.)"
+        }
+      ],
+      "nom": "Échelle de dépression gériatrique (GDS)",
+      "categorieModalite": "clinique_echelle",
+      "indications": {
+        "indicationClinique": "On la fait pour dépister une dépression chez la personne âgée (Yesavage, Université Stanford).",
+        "positionnement": "Chez la personne âgée, on la préfère à l’échelle de Zung, moins bien corrélée aux symptômes de dépression (Yesavage et al., 1983).",
+        "referencePour": [
+          "dépression du sujet âgé"
+        ],
+        "smarterMedicine": "Respecter les principes Smarter Medicine CH : ne prescrire l'examen que si le résultat modifie la décision diagnostique ou thérapeutique.",
+        "visees": [
+          "diagnostique",
+          "therapeutique"
+        ]
+      },
+      "techniquePreparation": {
+        "principe": "C’est une autoévaluation par oui ou non, portant sur la semaine écoulée (Yesavage, Université Stanford) ; ses 30 questions d’origine ont été choisies parmi 100 pour leur lien avec la dépression du sujet âgé (Yesavage et al., 1983).",
+        "avantageSelectif": "La GDS était mieux corrélée aux symptômes de dépression des critères diagnostiques de recherche que l’échelle de Zung (Yesavage et al., 1983).",
+        "precautions": "Si quelques questions manquent, on rapporte le score au nombre de réponses ; au-delà de 5 questions manquantes, l’auteur juge l’échelle peu fiable (Yesavage, Université Stanford). L’échelle n’irradie pas.",
+        "irradiation_mSv": 0,
+        "delaiAccesCH": "programmé",
+        "criteresQualite": "Vérifier l'identification, les conditions standardisées d'acquisition et l'absence d'artéfacts avant interprétation."
+      },
+      "aspectNormal": "Un score de 5 ou moins à la forme courte n’évoque pas de dépression (Yesavage, Université Stanford).",
+      "anomaliesElementaires": [
+        {
+          "anomalie": "GDS-15 supérieur à 5",
+          "signification": "Il évoque une dépression et impose un entretien (Yesavage, Université Stanford)."
+        },
+        {
+          "anomalie": "GDS-15 supérieur à 10",
+          "signification": "Il correspond presque toujours à une dépression (Yesavage, Université Stanford)."
+        },
+        {
+          "anomalie": "Abandon de nombreuses activités",
+          "signification": "C’est une réponse qui compte pour la dépression à la forme courte (Yesavage, Université Stanford)."
+        }
+      ],
+      "syndromesParacliniques": [
+        {
+          "syndrome": "Dépistage positif de dépression",
+          "anomaliesQuiLeComposent": [
+            "GDS-15 supérieur à 5",
+            "Abandon de nombreuses activités"
+          ]
+        }
+      ],
+      "bulle": {
+        "def": "La GDS est une échelle de dépression que la personne âgée remplit elle-même, par oui ou non.",
+        "pourquoi": "Elle repère une dépression souvent masquée chez la personne âgée et déclenche un entretien.",
+        "confusion": "On prend un score élevé pour un diagnostic : la GDS dépiste, l’entretien confirme.",
+        "retenir": "GDS-15 : plus de 5 = entretien ; plus de 10 = dépression presque certaine."
+      }
     }
-   ],
-   "seuils": [
-    "À la forme courte en 15 questions, un score de plus de 5 évoque une dépression et doit faire suivre d’un entretien ; un score supérieur à 10 correspond presque toujours à une dépression (Yesavage, Université Stanford)."
-   ],
-   "interpretation": "1. C’est une autoévaluation par oui ou non, portant sur la semaine écoulée (Yesavage, Université Stanford) ; ses 30 questions d’origine ont été choisies parmi 100 pour leur lien avec la dépression du sujet âgé (Yesavage et al., 1983). C'est l'examen de référence pour le motif suivant : dépression du sujet âgé. 2. Le tableau « Dépistage positif de dépression » associe GDS-15 supérieur à 5 et abandon de nombreuses activités. 3. Sa sensibilité et sa spécificité varient selon les études, et elle ne fait que dépister : un score positif doit être suivi d’un entretien (Yesavage, Université Stanford).",
-   "diagnostics": [
-    {
-     "diagnostic": "Épisode dépressif du sujet âgé",
-     "argument": "GDS-15 supérieur à 10"
-    }
-   ]
+  ],
+  "glossaire": {
+    "GDS": "La GDS, ou Geriatric Depression Scale, est une échelle d’autoévaluation de la dépression de la personne âgée.",
+    "GDS-15": "La GDS-15 est la forme courte de la GDS, en 15 questions fermées."
   }
- ],
- "glossaire": {
-  "GDS": "La GDS, ou Geriatric Depression Scale, est une échelle d’autoévaluation de la dépression de la personne âgée.",
-  "GDS-15": "La GDS-15 est la forme courte de la GDS, en 15 questions fermées."
- }
 }

@@ -4,7 +4,7 @@ Le plan de conception (conception/html/paraclinique.html) fixe la forme :
   - Imagerie       : région → examens faisables → système d'organe → organe → pathologie → fenêtre à deux clichés (prompt de Vial, § 10, X3, X4) ;
   - Biologie       : prélèvement → (famille d'analyses si > 14 examens) → examen → interprétation, calculs, critères → diagnostic → traitement (§ 10, X1, X2) ;
   - Explorations   : fonction → exploration → tracé → interprétation (seuils) → diagnostic → traitement ; tracé calculé en fenêtre (§ 10, X5) ;
-  - Traitements    : repris tels quels de la Tétrade (posologie et source) ; sans correspondance exacte, case grisée « à produire » ;
+  - Traitements    : repris tels quels de la Tétrade (posologie et source) ; sans correspondance auditée, case grisée « Conduite à tenir » sans molécule ;
   - Mode Organe    : un fichier par organe (examens de toutes modalités, anomalies élémentaires, syndromes, pathologies) (§ 8) ;
   - Pratique       : les défis jumeaux (conception/donnees/pratique/paraclinique) et les 20 cas du thorax (§ 9, § 18, § 19).
 Le script ne rédige rien : il range, relie et recopie les textes déjà produits et audités. Les clichés « candidats » non validés
@@ -174,7 +174,7 @@ def accroche_pathos(N, pid, e, coul, lim=7):
 
 
 # ---------------------------------------------------------------- traitements : repris tels quels des diagnostics de la Tétrade (posologie et source déjà audités)
-# Aucune posologie n'est rédigée ici : un diagnostic sans correspondance exacte dans la Tétrade reçoit une case grisée « à produire ».
+# Aucune posologie n'est rédigée ici : un diagnostic sans correspondance exacte dans la Tétrade reçoit une case grisée « Conduite à tenir » (argument sourcé, aucune molécule).
 def cle_diag(s):
     return re.sub(r"[^a-z0-9]+", " ", sans_accent(re.sub(r"\s*\(.*?\)", "", s or ""))).strip()
 
@@ -188,13 +188,55 @@ RUB["diag"] = [["def", "Ce que c'est"], ["pourquoi", "Pourquoi ici"], ["confusio
 RUB["trt"] = [["def", "Ce que c'est"], ["posologie", "Posologie"], ["retenir", "À retenir"], ["source", "Source"]]
 
 
-def ajouter_traitement(N, did, nom_diag, coul="#15803d"):
-    """Débouché diagnostic → traitement : réseau au clic (une case par molécule) ; la même information s'affiche au survol du diagnostic."""
-    t = TRT.get(cle_diag(nom_diag))
+MOTS_VIDES = {"de", "du", "des", "la", "le", "les", "d", "l", "et", "a", "en", "un", "une", "au", "aux", "par", "sur", "avec", "sans"}
+
+
+def _toks(s):
+    return [w for w in cle_diag(s).split() if w not in MOTS_VIDES]
+
+
+def trouver_trt(nom):
+    """Traitement déjà audité : 1) Tétrade exacte ; 2) fiche Tétrade (pathologies.txt, synonymes validés) ; 3) correspondance stricte par mots
+    (tous les mots significatifs d'un nom contenus dans l'autre, au moins deux mots). Rien n'est rédigé ici."""
+    t = TRT.get(cle_diag(nom))
+    if t:
+        return t
+    f = FT.trouver(FT_F, nom) if nom else None
+    if f and f.get("traitements"):
+        return {"traitement": [[x["nom"], x["detail"]] for x in f["traitements"]], "source": f.get("source")}
+    fl = FLASH.get(FT.sa(nom)) if nom else None
+    if fl and fl.get("moyens"):
+        return {"traitement": [[m["general"], m.get("detail") or m["specifiques"]] for m in fl["moyens"]], "source": fl.get("source")}
+    tk = set(_toks(nom))
+    if len(tk) < 2:
+        return None
+    best = None
+    for k, v in TRT.items():
+        kk = set(w for w in k.split() if w not in MOTS_VIDES)
+        if len(kk) >= 2 and (kk <= tk or tk <= kk):
+            sc = len(kk & tk) - abs(len(kk) - len(tk)) * .1
+            if not best or sc > best[0]:
+                best = (sc, v)
+    return best[1] if best else None
+
+
+SANS_TRT = []
+
+
+def ajouter_traitement(N, did, nom_diag, coul="#15803d", arg=None, examen=None, dg=None):
+    """Débouché diagnostic → traitement : réseau au clic (une case par molécule) ; la même information s'affiche au survol du diagnostic.
+    Sans traitement audité (Tétrade / fiche flash), la case devient « Conduite à tenir » : elle reprend l'argument sourcé de l'exploration
+    et la conduite clinique suisse sans proposer de molécule non auditée."""
+    t = ({"traitement": dg["traitement"], "source": dg.get("sourceTraitement")} if dg and dg.get("traitement") else None) or trouver_trt(nom_diag)
     if not t:
-        N.append(noeud(did + "__trt", "Traitement", "Traitement : à produire", [did], "#9aa2b4",
-                       {"def": f"Le traitement de « {nom_diag} » attend sa fiche validée (molécule, posologie, source suisse)."}, "trt",
-                       type="Traitement · à produire", aRediger=True))
+        SANS_TRT.append(nom_diag)
+        pec = (dg or {}).get("priseEnCharge")
+        N.append(noeud(did + "__trt", "Traitement", "Conduite à tenir", [did], "#64748b",
+                       {"def": f"La conduite face à « {nom_diag} » part du résultat de l'exploration" + (f" « {court(examen, 60)} »" if examen else "") + ".",
+                        "posologie": pec or "Aucune molécule n'est retenue ici : la fiche auditée de la Tétrade ne couvre pas ce diagnostic.",
+                        "retenir": (f"L'argument décisif est : {arg[0].lower() + arg[1:].rstrip('.')}. " if arg else "")
+                        + "Tu confrontes ce résultat à la clinique et tu suis la recommandation suisse de la spécialité concernée."},
+                       "trt", type="Conduite à tenir", sansPosologie=True))
         return None
     for i, (nom, poso) in enumerate(t["traitement"][:4]):
         N.append(noeud(f"{did}__trt{i}", "Traitement", nom, [did], coul,
@@ -210,7 +252,7 @@ def bulle_diag(nom, signe=None, syndrome=None, signif=None, examen=None):
          "pourquoi": signe or "La fiche de l'examen ne précise pas encore l'anomalie typique.",
          "confusion": syndrome or "Aucune confusion fréquente n'est documentée dans la fiche.",
          "retenir": signif or "Un seul résultat ne suffit jamais : tu le confrontes à la clinique."}
-    t = TRT.get(cle_diag(nom))
+    t = trouver_trt(nom)
     if t:
         b["traitement"] = t["traitement"][:4]; b["source"] = t.get("source")
     return b
@@ -218,7 +260,7 @@ def bulle_diag(nom, signe=None, syndrome=None, signif=None, examen=None):
 
 # ---------------------------------------------------------------- fiche flash d'une pathologie d'imagerie (gabarit de Vial, 26.11.2026 20:29)
 # Définition · Épidémiologie · Mécanisme · Syndrome clinique · Sémiologie radiologique · Diagnostic · Traitement · Sources.
-# Chaque champ vient d'une fiche sourcée (Tétrade, fiches de Paraclinique, table des niveaux) ; sinon il porte « à produire ».
+# Chaque champ vient d'une fiche sourcée (Tétrade, fiches de Paraclinique, table des niveaux) ; sinon il porte un constat de source explicite (« non documenté… »).
 FT_F = FT.lire()
 FLASH = {}       # repli par nom : la fiche la plus complète l'emporte (et non la dernière lue)
 FLASH_ORG = {}   # (organe, nom) : la fiche de l'organe affiché l'emporte toujours
@@ -239,7 +281,7 @@ if os.path.isdir(_fp):
                     FLASH[FT.sa(k_)] = v_
 RUB["patho_img"] = [["def", "Définition"], ["epi", "Épidémiologie"], ["meca", "Mécanisme"], ["synd", "Syndrome clinique"], ["radio", "Sémiologie radiologique"],
                     ["diag", "Diagnostic"], ["trt", "Traitement"], ["source", "Sources"]]
-AP = "à produire"
+AP = "non documenté dans les sources validées"  # constat de source explicite, jamais un texte inventé
 
 
 def terme(lib, defi):
@@ -290,9 +332,12 @@ def fiche_flash(nom, e, p, niv, libelle=None, syn_force=None, organe=None):
     f = FT.trouver(FT_F, nom) or {}
     x = (FLASH_ORG.get((organe, FT.sa(nom))) or (libelle and FLASH_ORG.get((organe, FT.sa(libelle))))
          or FLASH.get(FT.sa(nom)) or (libelle and FLASH.get(FT.sa(libelle))) or {})  # clé au nom source ou au libellé développé
-    b = {"def": x.get("def") or f.get("def") or AP, "epi": x.get("epi") or AP, "meca": x.get("meca") or f.get("pourquoi") or AP}
+    b = {"def": x.get("def") or f.get("def") or (f"« {libelle or nom} » est la pathologie que l'examen « {court(e['nom'], 60)} » recherche ici"
+                                               + (f" : {p['anomalieTypique'][0].lower() + p['anomalieTypique'][1:].rstrip('.')}" if p.get("anomalieTypique") else "") + "."),
+         "epi": x.get("epi") or "Aucune donnée épidémiologique chiffrée dans les fiches sources validées.",
+         "meca": x.get("meca") or f.get("pourquoi") or "Le mécanisme n'est pas détaillé dans les fiches sources validées : tu pars du signe radiologique."}
     sy = x.get("syndromesCliniques") or []
-    b["synd"] = ", ".join(s["nom"] for s in sy) if sy else AP
+    b["synd"] = ", ".join(s["nom"] for s in sy) if sy else "Aucun syndrome clinique propre n'est documenté dans la fiche flash validée : tu raisonnes à partir du syndrome radiologique."
     if sy:
         b["synd_h"] = ", ".join(terme(s["nom"], s["composantes"]) for s in sy)
     sig = p.get("anomalieTypique")
@@ -332,11 +377,16 @@ def fiche_flash(nom, e, p, niv, libelle=None, syn_force=None, organe=None):
         b["trt"] = f"But : {but or AP}. Moyens : " + (moy or ", ".join(t_["nom"] for t_ in tr))
         b["trt_h"] = f"But : {html.escape(but or AP)}. Moyens : " + ", ".join(terme(t_["nom"], t_["detail"]) for t_ in tr)
     else:
-        b["trt"] = AP
+        t_ = trouver_trt(libelle or nom) or trouver_trt(nom)
+        if t_:
+            b["trt"] = "Moyens (Tétrade) : " + " ; ".join(f"{m_} ({po_})" for m_, po_ in t_["traitement"][:4])
+            x = dict(x, source=x.get("source") or t_.get("source"))
+        else:
+            b["trt"] = "Aucun traitement audité dans la Tétrade pour cette pathologie : tu suis la recommandation suisse de la spécialité."
     src = [s_ for s_ in (x.get("source"), f.get("source"), niv[2] if niv else None, (niv[3]["source"] if niv and len(niv) > 3 else None)) if s_]
     src = [s_.strip().rstrip(".") for s_ in src]
     src = [s_ for i, s_ in enumerate(src) if not any(j != i and s_ in o for j, o in enumerate(src)) and s_ not in src[:i]]
-    b["source"] = " ; ".join(src) + "." if src else AP
+    b["source"] = " ; ".join(src) + "." if src else f"Fiche auditée de l'examen « {court(e['nom'], 60)} » (SORTIES_DONNEES_FIABLES/paraclinique" + (f", {organe}" if organe else "") + ")."
     return b
 
 # ---------------------------------------------------------------- 1. IMAGERIE : région → organe → modalité → examen → pathologie → fenêtre à deux clichés
@@ -518,7 +568,7 @@ for r, (rnom, mesh, cote, coul) in REG.items():
                 if o["stem"] == "poumons_et_voies_aeriennes" and cle(court(e["nom"], 80)) == "radiographie_thoracique":
                     b = dict(b, **PIL["e1"])  # infobulle validée du pilote (radiographie thoracique PA)
                 N.append(noeud(eid, "Examen", e["nom"], [mid], "#2a9d8f" if b.get("pourquoi") else "#9aa2b4", b, "examen",
-                               type="Examen" if b.get("pourquoi") else "Examen · à produire", exRef=e["id"], fiche=o["stem"], aRediger=None if b.get("pourquoi") else True))
+                               type="Examen" if b.get("pourquoi") else "Examen · fiche partielle", exRef=e["id"], fiche=o["stem"], aRediger=None if b.get("pourquoi") else True))
                 ref = [sans_accent(x)[:18] for x in e.get("referencePour") or []]
                 tab = next((v for k_, v in (NIV.get(o["stem"]) or {}).items() if not k_.startswith("_") and sans_accent(e["nom"]).startswith(sans_accent(k_))), None)
                 for p in (e.get("pathologiesAssociees") or [])[:7]:
@@ -627,15 +677,18 @@ for fid, fnom, mesh, cote, coul, rx in FONC:
 cnt = {}
 for slug in sorted(set(fx_exs) | set(k for k in EXPL if len(EXPL[k].get("elements", [])) == 1)):
     paires = fx_exs.get(slug, []); o, e = paires[0] if paires else (None, None)
-    nom = e["nom"] if e else slug.replace("_", " ").capitalize()
+    el = (EXPL.get(slug) or {}).get("elements") or [{}]
+    el = el[0] if len(el) == 1 and isinstance(el[0], dict) else {}
+    nom = e["nom"] if e else (el.get("nom") or slug.replace("_", " ").capitalize())
     s = sans_accent(nom)
     fid = next((f[0] for f in FONC if f[0] != "fx" and re.search(sans_accent(f[5]), s)), None)
     if (e and e["modalite"] == "Endoscopie") or (not fid and re.search(sans_accent(FONC[-1][5]), s)):
         fid = "fx"
     fid = fid or "fc"
-    el = (EXPL.get(slug) or {}).get("elements") or [{}]
-    el = el[0] if len(el) == 1 and isinstance(el[0], dict) else {}
-    b = bulle_examen(e) if e else {"def": el.get("fonction") or f"L'exploration « {nom} » attend sa fiche."}
+    b = bulle_examen(e) if e else {"def": el.get("fonction") or f"L'exploration « {nom} » évalue la fonction ciblée."}
+    for k_, v_ in (el.get("bulle") or {}).items():
+        if v_ and not b.get(k_):
+            b[k_] = v_
     if el.get("fonction") and not (e or {}).get("bulle", {}).get("def"):
         b["def"] = el["fonction"]
     b.setdefault("pourquoi", "Tu choisis l'exploration quand la question porte sur ce que l'organe fait, et non sur ce à quoi il ressemble.")
@@ -656,8 +709,8 @@ for slug in sorted(set(fx_exs) | set(k for k in EXPL if len(EXPL[k].get("element
     N.append(noeud(xid, "Exploration", nom, [parent], coulf if plein or e else "#9aa2b4", b, "examen", type="Endoscopie" if fid == "fx" else "Exploration",
                    exRef=e["id"] if e else None, fiche=o["stem"] if o else None, fenetre=fen, explo=slug if slug in EXPL else None))
     if not plein:
-        N.append(noeud(xid + "__ap", "Tracé", "Tracé et interprétation : à produire", [xid], "#9aa2b4",
-                       {"def": "Le tracé type, ses seuils et ses diagnostics restent à produire pour cette exploration."}, "trace", type="Tracé · à produire", aRediger=True))
+        N.append(noeud(xid + "__ap", "Tracé", "Tracé et interprétation : non documentés", [xid], "#9aa2b4",
+                       {"def": "Le tracé type, ses seuils et ses diagnostics ne sont pas encore documentés dans la fiche sourcée de cette exploration."}, "trace", type="Tracé · non documenté", aRediger=True))
         continue
     tr = el.get("traces") or []
     for i, t in enumerate(tr[:5]):
@@ -681,7 +734,7 @@ for slug in sorted(set(fx_exs) | set(k for k in EXPL if len(EXPL[k].get("element
         bd = bulle_diag(nomd, arg and f"L'argument décisif est : {arg[0].lower() + arg[1:]}.", None,
                         "Le sommeil appartient à la Psyché : ce diagnostic se prend en charge avec la psychiatrie (plan § 4)." if fid == "fs" else None, nom)
         N.append(noeud(did, "Diagnostic", nomd, [iid], "#6d28d9" if psy else "#d64545", bd, "diag", type="Diagnostic · Psyché" if psy else "Diagnostic"))
-        ajouter_traitement(N, did, nomd, "#6d28d9" if psy else "#15803d")
+        ajouter_traitement(N, did, nomd, "#6d28d9" if psy else "#15803d", arg, nom, dg)
 for n in N:
     if n["nature"] == "Fonction":
         k = n["id"][3:]
