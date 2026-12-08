@@ -1,6 +1,6 @@
 # Jauges « jouable » des 4 jeux
 
-Mesure automatique du dépôt, mise à jour toutes les 5 minutes environ. Dernière mesure : **08.12.2026 13:24**.
+Mesure automatique du dépôt, mise à jour toutes les 5 minutes environ. Dernière mesure : **08.12.2026 14:12**.
 
 ## Tétrade Fondation — 100 %
 
@@ -36,19 +36,20 @@ Mesure automatique du dépôt, mise à jour toutes les 5 minutes environ. Derni�
 | leçons avec QCM | 228 | 228 | 20 |
 | paquet jouable dans l'arène | 1 | 1 | 15 |
 
-## 45 Spec — 53 % (+1)
+## 45 Spec — 54 % (+1)
 
 `██████████░░░░░░░░░░`
 
 | Critère | Fait | Cible | Poids |
 |---|---:|---:|---:|
 | pathologies traitées (groupes A à D) | 1336 | 2525 | 70 |
-| QCM jouables dans l'arène (20 par pathologie) | 26708 | 50500 | 30 |
+| QCM jouables dans l'arène (20 par pathologie) | 28959 | 50500 | 30 |
 
 ## Historique
 
 | Date | Tétrade | Paraclinique | Transversal | 45 Spec |
 |---|---:|---:|---:|---:|
+| 08.12.2026 14:12 | 100 % | 100 % | 100 % | 54 % |
 | 28.11.2026 07:54 | 100 % | 100 % | 100 % | 53 % |
 | 28.11.2026 06:23 | 100 % | 100 % | 100 % | 52 % |
 | 28.11.2026 05:05 | 100 % | 100 % | 100 % | 51 % |
@@ -68,6 +69,5 @@ Mesure automatique du dépôt, mise à jour toutes les 5 minutes environ. Derni�
 | 26.11.2026 08:04 | 97 % | 100 % | 100 % | 39 % |
 | 26.11.2026 06:41 | 97 % | 100 % | 100 % | 38 % |
 | 26.11.2026 06:35 | 97 % | 100 % | 100 % | 37 % |
-| 26.11.2026 06:31 | 97 % | 100 % | 100 % | 36 % |
 
 Signature : AAI (Anthropic AI)
