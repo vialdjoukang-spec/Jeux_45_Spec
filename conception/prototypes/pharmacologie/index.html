@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacologie par régions, systèmes et organes</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = document.createElement("script");
+  s.src = q.get("barre") || "https://vialdjoukang-spec.github.io/organigramme-examen-federal/reseau/barre-commune.js";
+  s.setAttribute("data-compacte", "1");
+  s.defer = true;
+  document.body.appendChild(s);
+})();
+</script>
+<header id="entete">
+  <div class="ligne-haut">
+    <button type="button" id="retour" class="btn-retour">← Retour</button>
+    <nav id="ariane" aria-label="Fil d'Ariane"></nav>
+  </div>
+  <h1 id="titre"></h1>
+  <div id="bande" class="bande" role="status" aria-live="polite" hidden></div>
+</header>
+<main id="page"></main>
+<dialog id="fenetre" aria-labelledby="fen-titre">
+  <div class="fen-tete">
+    <h2 id="fen-titre"></h2>
+    <span id="fen-statut"></span>
+    <button type="button" id="fen-ferme" class="btn-ferme" aria-label="Fermer la fenêtre">✕</button>
+  </div>
+  <div id="fen-onglets" class="onglets" role="tablist"></div>
+  <div id="fen-corps" class="fen-corps" role="tabpanel"></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
