@@ -22,3 +22,7 @@ Signature : AAI (Anthropic AI)
 - **Épreuve Clinical Skills (CS) 2027** : `None` → `['2027-09-06', '2027-09-08']` ([source](https://www.bag.admin.ch/dam/fr/sd-web/288COTC16Hkv/Tableau%20des%20d%C3%A9lais%20Examen%20f%C3%A9d%C3%A9ral%20m%C3%A9decine%20humaine%202027.pdf))
 - 2026-12-09 : le contenu de la source a changé : https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine
 - 2026-12-09 : le contenu de la source a changé : https://www.bag.admin.ch/dam/fr/sd-web/288COTC16Hkv/Tableau%20des%20d%C3%A9lais%202026%20pour%20les%20examens%20f%C3%A9d%C3%A9raux%20en%20m%C3%A9decine%20humaine.pdf
+
+## 2026-12-10
+- 2026-12-10 : le contenu de la source a changé : https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine
+- 2026-12-10 : le contenu de la source a changé : https://www.bag.admin.ch/dam/fr/sd-web/288COTC16Hkv/Tableau%20des%20d%C3%A9lais%202026%20pour%20les%20examens%20f%C3%A9d%C3%A9raux%20en%20m%C3%A9decine%20humaine.pdf
