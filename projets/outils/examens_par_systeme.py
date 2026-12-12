@@ -19,8 +19,8 @@ SYSTEMES = [  # numérotation S1–S12 de la Paraclinique V2 (catalogue.json, pi
     ("S9", "Hématologie et Hémostase", ["hematologique_oncologique"]), ("S10", "Infectiologie et Immunologie", ["infectieux_immunitaire"]),
     ("S11", "Rhumatologie et Locomoteur", ["locomoteur_rhumatologique"]), ("S12", "Dermatologie et ORL", ["dermatologique", "ophtalmologique_orl"]),
 ]
-# Périmètre de Claude (paraclinique-secours, branche relais/claude) : seul S6 est attesté le 12.12.2026 (pilote « Créatinine, DFG, urée »).
-# Les autres systèmes s'affichent par leur nom seulement. Ajouter ici un code dès que Lumina attribue un nouveau système à Claude.
+# Périmètre de Claude (paraclinique-secours, branche relais/claude) : S6 Néphrologie et Urologie seulement, confirmé par Lumina via Vial le 12.12.2026.
+# Les autres systèmes s'affichent par leur nom seulement ; n'ajouter un code que sur nouvelle attribution de Lumina.
 PERIMETRE_CLAUDE = {"S6"}
 CATEGORIES = ["Imagerie", "Biologie", "Explorations fonctionnelles", "Endoscopie et exploration chirurgicale", "Anatomopathologie et ponctions", "Autres"]
 USUELS = ("Très fréquentes", "Fréquentes")
