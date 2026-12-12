@@ -162,6 +162,11 @@
     if (!sys.perimetre) {
       const c = el("section", "hors-card"); c.append(el("div", "sur", sys.code), el("h1", "", sys.nom)); B.append(c); return;
     }
+    const P = D.systemes.filter((s) => s.perimetre);
+    const tot = el("section", "panel"), th = el("div", "panel-h");
+    th.append(el("h2", "", "Systèmes alloués à Claude au total : " + P.length + " sur " + D.systemes.length),
+      el("span", "", P.map((s) => s.code + " · " + s.nom).join(" ; ") + " (attribution confirmée par Lumina)"));
+    tot.append(th); B.append(tot);
     const h = el("section", "ex-head"), g = el("div");
     g.append(el("div", "sur", sys.code + " · Paraclinique · Examens complémentaires"), el("h1", "", sys.nom),
       el("p", "", "Le tableau classe les examens complémentaires demandés dans les bilans des " + sys.pathologies +
