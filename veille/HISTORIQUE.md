@@ -31,3 +31,8 @@ Signature : AAI (Anthropic AI)
 - **Épreuve QCM (CK) 2027** : `['2027-08-10', '2027-08-12']` → `None` ([source](https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine))
 - 2026-12-14 : le contenu de la source a changé : https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine
 - 2026-12-14 : le contenu de la source a changé : https://www.bag.admin.ch/dam/fr/sd-web/288COTC16Hkv/Tableau%20des%20d%C3%A9lais%202026%20pour%20les%20examens%20f%C3%A9d%C3%A9raux%20en%20m%C3%A9decine%20humaine.pdf
+
+## 2026-12-16
+- 2026-12-16 : le contenu de la source a changé : https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine
+- 2026-12-16 : le contenu de la source a changé : https://www.bag.admin.ch/fr/inscription-a-lexamen-federal
+- 2026-12-16 : le contenu de la source a changé : https://www.bag.admin.ch/fr/deposer-une-demande-de-reconnaissance-dun-diplome-de-profession-medicale-delivre-dans-un-etat-tiers-hors-de-lueaele

@@ -14,7 +14,7 @@ window.VEILLE={
    "cle": "examen",
    "url": "https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine",
    "titre": "Page OFSP : examen fédéral en médecine humaine",
-   "sha256": "9f38cced7da1c86044a419886509dece8911dd4936901451dd3bf46b5a913eff",
+   "sha256": "b9f78137ec0c17742037cc92d106d79c7a922bcd616eba1b31885f6fd1f13527",
    "statut_http": 200,
    "consulte_le": "2026-12-16"
   },
@@ -54,7 +54,7 @@ window.VEILLE={
    "cle": "inscription",
    "url": "https://www.bag.admin.ch/fr/inscription-a-lexamen-federal",
    "titre": "Page OFSP : inscription à l'examen fédéral",
-   "sha256": "5b620d770014c325ca7122678bce1f1b648ac46658f47ce0144fa63f068267a5",
+   "sha256": "eedc004ff0ccc9a277a1ef34bb10646084006e8ddf5797ada57e7856d92f13c3",
    "statut_http": 200,
    "consulte_le": "2026-12-16"
   },
@@ -62,7 +62,7 @@ window.VEILLE={
    "cle": "hors_ue",
    "url": "https://www.bag.admin.ch/fr/deposer-une-demande-de-reconnaissance-dun-diplome-de-profession-medicale-delivre-dans-un-etat-tiers-hors-de-lueaele",
    "titre": "Page OFSP : diplômes hors UE/AELE",
-   "sha256": "25ec239deb5d169caf548a212966fc64cbaa6a71181ff2006e95ab8039cbebc0",
+   "sha256": "812cab0d9043d1a1ce8d86927d37e47ac597ca5532e9a6b3a9245cb9b2139e90",
    "statut_http": 200,
    "consulte_le": "2026-12-16"
   },
@@ -181,7 +181,7 @@ window.VEILLE={
    "statut": "non_publie",
    "source": "https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine",
    "consulte_le": "2026-12-16",
-   "sha256": "9f38cced7da1c86044a419886509dece8911dd4936901451dd3bf46b5a913eff",
+   "sha256": "b9f78137ec0c17742037cc92d106d79c7a922bcd616eba1b31885f6fd1f13527",
    "verifie_auto": false,
    "extrait": "Non publié.",
    "attendu": "début août 2027",
@@ -350,7 +350,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/inscription-a-lexamen-federal",
    "consulte_le": "2026-12-16",
-   "sha256": "5b620d770014c325ca7122678bce1f1b648ac46658f47ce0144fa63f068267a5",
+   "sha256": "eedc004ff0ccc9a277a1ef34bb10646084006e8ddf5797ada57e7856d92f13c3",
    "verifie_auto": true,
    "extrait": "Inscription à l'examen fédéral Aller au contenu principal Toutes l",
    "infobulle": "Une inscription après le délai entraîne la non-admission : l'examen est reporté d'un an."
@@ -363,7 +363,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/inscription-a-lexamen-federal",
    "consulte_le": "2026-12-16",
-   "sha256": "5b620d770014c325ca7122678bce1f1b648ac46658f47ce0144fa63f068267a5",
+   "sha256": "eedc004ff0ccc9a277a1ef34bb10646084006e8ddf5797ada57e7856d92f13c3",
    "verifie_auto": true,
    "extrait": "te du candidat. Conséquence: report de l'examen fédéral à l'année suivante. Informations sur chaque examen des diverses professions In"
   },
@@ -375,7 +375,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/inscription-a-lexamen-federal",
    "consulte_le": "2026-12-16",
-   "sha256": "5b620d770014c325ca7122678bce1f1b648ac46658f47ce0144fa63f068267a5",
+   "sha256": "eedc004ff0ccc9a277a1ef34bb10646084006e8ddf5797ada57e7856d92f13c3",
    "verifie_auto": false,
    "extrait": "Les informations sur les pièces à joindre sont accessibles via les icônes « i » du formulaire d'inscription.",
    "infobulle": "La confirmation arrive par courriel automatique ; sans elle, vérifie le dossier spam puis contacte le secrétariat MEBEKO."
@@ -462,7 +462,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/inscription-a-lexamen-federal",
    "consulte_le": "2026-12-16",
-   "sha256": "5b620d770014c325ca7122678bce1f1b648ac46658f47ce0144fa63f068267a5",
+   "sha256": "eedc004ff0ccc9a277a1ef34bb10646084006e8ddf5797ada57e7856d92f13c3",
    "verifie_auto": true,
    "extrait": "es connaissances linguistiques est soumise à émoluments (de 50.00 à 100.00 francs). Les connaissances linguistiques peuven"
   },
@@ -499,7 +499,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/inscription-a-lexamen-federal",
    "consulte_le": "2026-12-16",
-   "sha256": "5b620d770014c325ca7122678bce1f1b648ac46658f47ce0144fa63f068267a5",
+   "sha256": "eedc004ff0ccc9a277a1ef34bb10646084006e8ddf5797ada57e7856d92f13c3",
    "verifie_auto": true,
    "extrait": "ur l'inscription et des informations complémentaires sur ce site web. Exigences de l'inscription et lien pour l'inscription"
   },
@@ -584,7 +584,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/deposer-une-demande-de-reconnaissance-dun-diplome-de-profession-medicale-delivre-dans-un-etat-tiers-hors-de-lueaele",
    "consulte_le": "2026-12-16",
-   "sha256": "25ec239deb5d169caf548a212966fc64cbaa6a71181ff2006e95ab8039cbebc0",
+   "sha256": "812cab0d9043d1a1ce8d86927d37e47ac597ca5532e9a6b3a9245cb9b2139e90",
    "verifie_auto": true,
    "extrait": "’examen fédéral. L’examen fédéral doit être réussi dans son intégralité. L’autorisation de pratiquer une activité salariée dans le"
   },
@@ -596,7 +596,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/deposer-une-demande-de-reconnaissance-dun-diplome-de-profession-medicale-delivre-dans-un-etat-tiers-hors-de-lueaele",
    "consulte_le": "2026-12-16",
-   "sha256": "25ec239deb5d169caf548a212966fc64cbaa6a71181ff2006e95ab8039cbebc0",
+   "sha256": "812cab0d9043d1a1ce8d86927d37e47ac597ca5532e9a6b3a9245cb9b2139e90",
    "verifie_auto": true,
    "extrait": "ées en termes de nombre d’heures et d’années d’enseignement théorique et pratique dans une université ou une haute école d’un niv",
    "infobulle": "Le volet théorique seul vaut donc uniquement pour la voie à 60 mois ; la voie à 36 mois exige l'examen complet."
@@ -609,7 +609,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/deposer-une-demande-de-reconnaissance-dun-diplome-de-profession-medicale-delivre-dans-un-etat-tiers-hors-de-lueaele",
    "consulte_le": "2026-12-16",
-   "sha256": "25ec239deb5d169caf548a212966fc64cbaa6a71181ff2006e95ab8039cbebc0",
+   "sha256": "812cab0d9043d1a1ce8d86927d37e47ac597ca5532e9a6b3a9245cb9b2139e90",
    "verifie_auto": true,
    "extrait": "nvoyées par e-mail en règle générale dans un délai de 3 à 4 semaines après réception Les demandes sont traitées dans l’ordre de"
   },
@@ -621,7 +621,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/deposer-une-demande-de-reconnaissance-dun-diplome-de-profession-medicale-delivre-dans-un-etat-tiers-hors-de-lueaele",
    "consulte_le": "2026-12-16",
-   "sha256": "25ec239deb5d169caf548a212966fc64cbaa6a71181ff2006e95ab8039cbebc0",
+   "sha256": "812cab0d9043d1a1ce8d86927d37e47ac597ca5532e9a6b3a9245cb9b2139e90",
    "verifie_auto": true,
    "extrait": "ur être inscrit au MedReg, il faut avoir au moins un niveau B2 dans la langue correspondante, attesté par : un diplôme de"
   },
@@ -732,7 +732,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine",
    "consulte_le": "2026-12-16",
-   "sha256": "9f38cced7da1c86044a419886509dece8911dd4936901451dd3bf46b5a913eff",
+   "sha256": "b9f78137ec0c17742037cc92d106d79c7a922bcd616eba1b31885f6fd1f13527",
    "verifie_auto": true,
    "extrait": "catalogue pour la médecine humaine conformément à la LPMéd (PROFILES) en vigueur depuis le 01.01.2018. La mise en place de PROFI"
   },
@@ -744,7 +744,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine",
    "consulte_le": "2026-12-16",
-   "sha256": "9f38cced7da1c86044a419886509dece8911dd4936901451dd3bf46b5a913eff",
+   "sha256": "b9f78137ec0c17742037cc92d106d79c7a922bcd616eba1b31885f6fd1f13527",
    "verifie_auto": true,
    "extrait": "éroulement général de l’épreuve Clinical skills Lien sur le self assessment de l’épreuve QCM Self-Assessment épreuve QCM Inf"
   },
@@ -756,7 +756,7 @@ window.VEILLE={
    "statut": "officiel",
    "source": "https://www.bag.admin.ch/fr/examen-federal-en-medecine-humaine",
    "consulte_le": "2026-12-16",
-   "sha256": "9f38cced7da1c86044a419886509dece8911dd4936901451dd3bf46b5a913eff",
+   "sha256": "b9f78137ec0c17742037cc92d106d79c7a922bcd616eba1b31885f6fd1f13527",
    "verifie_auto": true,
    "extrait": "pensation peut être déposé par courrier postal auprès de la MEBEKO, section formation universitaire, jusqu'au 31 mars 2027. Ta"
   }
