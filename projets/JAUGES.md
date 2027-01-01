@@ -1,6 +1,6 @@
 # Jauges « jouable » des 4 jeux
 
-Mesure automatique du dépôt, mise à jour toutes les 5 minutes environ. Dernière mesure : **01.01.2027 10:10**.
+Mesure automatique du dépôt, mise à jour toutes les 5 minutes environ. Dernière mesure : **01.01.2027 18:28**.
 
 ## Tétrade Fondation — 100 %
 
